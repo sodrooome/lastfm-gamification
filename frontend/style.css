@@ -100,6 +100,7 @@ body {
 .editorial-page,
 .dashboard-view,
 .not-found-view,
+.support-page,
 .ach-dialog {
   --paper: #f3f0e6;
   --canvas: #fffdf9;
@@ -435,30 +436,124 @@ body {
   margin: -10px 0 0;
 }
 
+/* Stat proof as admission tickets: a main panel (label, count, barcode)
+   and a perforated stub carrying a rotated serial number. The notches on
+   the perforation are paper-colored circles that bite into the border. */
 .landing-view .stat-proof-row {
   justify-content: flex-start;
-  gap: var(--spacing-xl);
-  margin-top: var(--spacing-sm);
-  padding-top: 20px;
-  border-top: 1px solid var(--hairline);
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
 }
 
-.landing-view .stat-proof {
+.stat-ticket {
+  flex: 1 1 170px;
+  min-width: 0;
+  display: flex;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-ticket-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  padding: 12px 14px 12px 16px;
 }
 
-.landing-view .stat-proof-value {
+.landing-view .stat-ticket .stat-proof-label {
   font-family: var(--mono);
-  font-size: 26px;
-  font-weight: 500;
-}
-
-.landing-view .stat-proof-label {
-  font-family: var(--mono);
+  font-size: 10px;
   letter-spacing: 0.14em;
+  color: var(--ach-accent);
+}
+
+.landing-view .stat-ticket .stat-proof-value {
+  display: block;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.landing-view .stat-ticket .stat-proof-value::first-letter {
+  color: var(--brand-red);
+}
+
+/* Faux barcode: irregular bar widths from a repeating gradient. */
+.stat-ticket-barcode {
+  display: block;
+  width: 100%;
+  max-width: 132px;
+  height: 10px;
+  margin-top: 4px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--muted) 0 1px,
+    transparent 1px 3px,
+    var(--muted) 3px 5px,
+    transparent 5px 6px,
+    var(--muted) 6px 7px,
+    transparent 7px 10px,
+    var(--muted) 10px 11px,
+    transparent 11px 12px,
+    var(--muted) 12px 14px,
+    transparent 14px 16px
+  );
+}
+
+.stat-ticket-stub {
+  position: relative;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ach-accent-tint);
+  border-left: 1.5px dashed var(--hairline);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+/* Each notch is a circle centred on the ticket's outer border, clipped to
+   the half inside the ticket so it reads as a bite, not a bump. */
+.stat-ticket-stub::before,
+.stat-ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -7.75px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rounded-full);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+}
+
+.stat-ticket-stub::before {
+  top: -8px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.stat-ticket-stub::after {
+  bottom: -8px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.stat-ticket-stub span {
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ach-accent);
 }
 
 /* Rotating sample card (ink "pulled quote") */
@@ -3740,13 +3835,27 @@ tr.guide-level-max .guide-level-pill {
   padding: 0 4px;
 }
 
-.compare-button {
+/* Same round coral arrow as the landing search's .search-send-btn, but
+   laid out inline in the flex row instead of absolutely positioned. */
+.compare-search-window .compare-button {
+  position: static;
   flex-shrink: 0;
-  margin-left: 4px;
-  height: 36px;
-  padding: 0 18px;
-  font-size: 13px;
-  border-radius: var(--r-sm);
+  margin: 0 4px 0 0;
+}
+
+.compare-search-window .compare-button:hover {
+  background: var(--brand-red-hover, #d8442f);
+}
+
+/* Label only appears on the stacked mobile layout, where a bare arrow in a
+   full-width bar reads as empty. */
+.compare-button-label {
+  display: none;
+}
+
+.compare-search-window .compare-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* ── How it works: joined hairline grid ── */
@@ -4104,6 +4213,12 @@ tr.guide-level-max .guide-level-pill {
   gap: 2px;
 }
 
+.compare-user-stat + .compare-user-stat {
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
+}
+
 .compare-user-stat-label {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -4255,6 +4370,12 @@ tr.guide-level-max .guide-level-pill {
   background: var(--paper);
 }
 
+.compare-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .compare-roast-btn:disabled {
   background: var(--hairline);
   color: var(--muted);
@@ -4386,8 +4507,17 @@ tr.guide-level-max .guide-level-pill {
 
   .compare-search-window .compare-button {
     width: 100%;
-    margin-left: 0;
-    margin-top: 4px;
+    height: 44px;
+    margin: 4px 0 0;
+    gap: 8px;
+    border-radius: var(--rounded-lg);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .compare-button-label {
+    display: inline;
   }
 
   .compare-how {
@@ -4947,4 +5077,670 @@ tr.guide-level-max .guide-level-pill {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+/* ─── Support page (support.html) ───
+   Refined Editorial tokens come from the shared scope near the top of this
+   file (.support-page is listed there). Desktop puts the hero and the
+   "Where it goes" cards side by side; below 900px they stack, and below
+   600px the cost cards, promises and "other ways" collapse into rows. */
+
+/* Nav: Support link with the cup icon, last item in every page's nav
+   (.has-support). Collapses to an icon-only circle below 600px. */
+.landing-nav-links .nav-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-support .support-cup {
+  font-size: 12px;
+  color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+.support-page {
+  max-width: 1144px;
+  margin: 0 auto;
+  padding: 56px var(--spacing-lg) 80px;
+  color: var(--body-text);
+}
+
+.support-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.support-section-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--ink);
+  margin: 10px 0 24px;
+}
+
+.support-section-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin: -16px 0 22px;
+}
+
+/* ── Hero ── */
+.support-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+  align-items: start;
+}
+
+.support-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 12px 0 14px;
+}
+
+.support-title em {
+  font-weight: 400;
+}
+
+.support-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 460px;
+  margin-bottom: 28px;
+}
+
+.support-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.support-kofi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.support-kofi-btn:hover {
+  background: var(--primary-active);
+}
+
+.support-kofi-btn .support-cup {
+  font-size: 15px;
+  color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+.support-kofi-btn.coral {
+  background: var(--brand-red);
+}
+
+.support-kofi-btn.coral .support-cup {
+  color: #ffffff;
+}
+
+.support-kofi-btn.coral:hover {
+  background: #d8442f;
+}
+
+/* "Or help for free": a coral highlighter stroke brushes in left-to-right
+   once on load, then thickens on hover. */
+.support-brush-link {
+  position: relative;
+  display: inline-block;
+  padding: 2px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.support-brush {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 2px;
+  height: 52%;
+  background: rgba(232, 80, 58, 0.28);
+  border-radius: 4px 10px 5px 12px / 8px 4px 10px 5px;
+  transform: scaleX(0) skewX(-10deg);
+  transform-origin: left center;
+  animation: support-brush-in 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+  transition:
+    height 0.2s ease,
+    background 0.2s ease;
+}
+
+.support-brush-text {
+  position: relative;
+}
+
+.support-brush-link:hover .support-brush,
+.support-brush-link:focus-visible .support-brush {
+  height: 88%;
+  background: rgba(232, 80, 58, 0.36);
+}
+
+@keyframes support-brush-in {
+  from {
+    transform: scaleX(0) skewX(-10deg);
+  }
+  to {
+    transform: scaleX(1) skewX(-10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-brush {
+    animation: none;
+    transform: skewX(-10deg);
+  }
+}
+
+/* Achievement red (not coral) so 11px text passes contrast on paper. */
+.support-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ach-accent);
+  margin-top: var(--spacing-md);
+}
+
+.support-meta-dot {
+  color: var(--muted);
+}
+
+/* ── Where it goes: staggered cost cards ── */
+.support-costs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.support-cost-card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+  margin-right: 56px;
+  box-shadow: var(--shadow-card);
+}
+
+.support-cost-card.offset {
+  margin-right: 0;
+  margin-left: 56px;
+}
+
+.support-cost-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.support-cost-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.support-cost-icon.accent {
+  color: var(--brand-red);
+  font-size: 20px;
+}
+
+.support-cost-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.support-cost-pill {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--brand-red);
+  border-radius: var(--rounded-pill);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.support-cost-card > p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0 34px;
+}
+
+/* ── Sections below the hero ── */
+.support-section {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+}
+
+.support-promise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.support-promise-icon {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--brand-red);
+}
+
+.support-promise h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 10px 0 6px;
+}
+
+.support-promise p {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Joined hairline grid, same recipe as about.html's feature cards. */
+.support-ways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.support-way {
+  display: block;
+  background: var(--canvas);
+  padding: 24px;
+  color: var(--body-text);
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.support-way:hover {
+  background: var(--paper);
+}
+
+.support-way-icon {
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.support-way h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 14px 0 6px;
+}
+
+.support-way p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.support-way-cta {
+  font-size: 12.5px;
+  color: var(--brand-red);
+}
+
+.support-way-cta i {
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+/* Only shown in the mobile row layout. Scoped under .support-way so it
+   beats Font Awesome's own `.fa-solid { display: inline-block }`, which
+   loads after style.css. */
+.support-way .support-way-arrow {
+  display: none;
+}
+
+.support-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 20px;
+}
+
+.support-faq h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.support-faq p {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.support-closing {
+  margin-top: 72px;
+  background: var(--ink);
+  border-radius: var(--r-lg);
+  padding: 40px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.support-closing-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.support-closing-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .support-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .support-promise-grid,
+  .support-ways-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-faq {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Nav: Support collapses to a round cup icon. */
+  .landing-nav-links .nav-support {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-pill);
+    background: var(--canvas);
+  }
+
+  .nav-support .support-cup {
+    font-size: 14px;
+  }
+
+  .nav-support-label {
+    display: none;
+  }
+
+  .support-page {
+    padding: 36px var(--spacing-md) 48px;
+  }
+
+  .support-title {
+    font-size: 40px;
+    margin: 10px 0 12px;
+  }
+
+  .support-tagline {
+    font-size: 16.5px;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .support-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-cta-row .support-kofi-btn {
+    height: 48px;
+    border-radius: var(--r-lg);
+    font-size: 14.5px;
+  }
+
+  /* The mobile design keeps the hero to the Ko-fi button only. */
+  .support-brush-link {
+    display: none;
+  }
+
+  .support-meta {
+    text-align: center;
+    letter-spacing: 0.06em;
+    margin-top: var(--spacing-sm);
+  }
+
+  .support-section-title {
+    font-size: 23px;
+    margin: 8px 0 18px;
+  }
+
+  .support-section-desc {
+    margin: -10px 0 18px;
+  }
+
+  /* Cost cards become one joined list, no stagger or shadow. */
+  .support-costs {
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  .support-cost-card,
+  .support-cost-card.offset {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 18px;
+  }
+
+  .support-cost-head h3 {
+    font-size: 14.5px;
+  }
+
+  .support-cost-card > p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .support-section {
+    margin-top: 44px;
+    padding-top: var(--spacing-lg);
+  }
+
+  .support-promise-grid {
+    gap: 22px;
+  }
+
+  .support-promise {
+    display: flex;
+    gap: 14px;
+  }
+
+  .support-promise-icon {
+    flex-shrink: 0;
+    width: 20px;
+    font-size: 17px;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .support-promise h3 {
+    font-size: 14.5px;
+    margin: 0 0 4px;
+  }
+
+  .support-promise p {
+    font-size: 13px;
+  }
+
+  /* Other ways: icon · text · arrow rows. */
+  .support-way {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    min-height: 44px;
+  }
+
+  .support-way-icon {
+    flex-shrink: 0;
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+  }
+
+  .support-way-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .support-way h3 {
+    font-size: 14.5px;
+    margin: 0 0 2px;
+  }
+
+  .support-way p {
+    font-size: 12.5px;
+    margin: 0;
+  }
+
+  .support-way-cta {
+    display: none;
+  }
+
+  .support-way .support-way-arrow {
+    display: inline-block;
+    color: var(--brand-red);
+    font-size: 14px;
+  }
+
+  .support-faq {
+    gap: 20px;
+    margin-top: var(--spacing-md);
+  }
+
+  .support-faq h3 {
+    font-size: 17.5px;
+    margin-bottom: 4px;
+  }
+
+  .support-faq p {
+    font-size: 13px;
+  }
+
+  .support-closing {
+    margin-top: 44px;
+    padding: 28px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .support-closing-title {
+    font-size: 23px;
+  }
+
+  .support-closing .support-kofi-btn {
+    height: 48px;
+    border-radius: var(--r-lg);
+  }
+}
+
+@media (max-width: 440px) {
+  /* Logo + four nav items stop fitting around 410px, so drop "How it
+     works" a little earlier than the shared ≤400px rule. That rule hides
+     the nav's last link; keep the Support icon visible instead
+     (Compare · About · cup). */
+  .landing-nav-links.has-support a:last-child {
+    display: inline-flex;
+  }
+
+  .landing-nav-links.has-support a:first-child {
+    display: none;
+  }
+}
+
+/* ─── Footer: Support link + mobile two-line layout ─── */
+.page-footer .footer-support {
+  color: var(--brand-red);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.page-footer .footer-support:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  /* Two left-aligned lines:
+       Powered by [Last.fm] · © 2026 All Rights Reserved
+       About · Privacy · Terms · Release Notes · Support
+     .footer-meta dissolves (display: contents) so the © line can sit
+     beside the Last.fm credit, and .footer-legal wraps onto its own row. */
+  .page-footer.page-footer-split p {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-xs) 0;
+    text-align: left;
+  }
+
+  .page-footer-split .footer-meta {
+    display: contents;
+  }
+
+  .page-footer-split .lastfm-link::after {
+    content: "·";
+    margin: 0 8px;
+    color: var(--muted);
+  }
+
+  .page-footer-split .footer-legal {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  /* "Privacy Policy" → "Privacy", "Terms and Conditions" → "Terms". */
+  .page-footer .footer-long {
+    display: none;
+  }
 }
