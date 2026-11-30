@@ -97,6 +97,8 @@ function getCurrentPage() {
       return "privacy";
     case "terms":
       return "terms";
+    case "support":
+      return "support";
     case "404":
       return "not-found";
     default:

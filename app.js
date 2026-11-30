@@ -18,8 +18,8 @@ var roastStatusInterval = null;
 var roastStatusIdx = 0;
 
 // ─── Hero example bubble ───
-const SOCIAL_PROOF_SEARCHED = 290;
-const SOCIAL_PROOF_ROASTED = 170;
+const SOCIAL_PROOF_SEARCHED = 330;
+const SOCIAL_PROOF_ROASTED = 210;
 
 const HERO_EXAMPLES = [
   {
