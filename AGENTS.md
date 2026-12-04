@@ -23,13 +23,15 @@ lastfm-gamification/
 │   ├── lastfm.py         # Async Last.fm API client (httpx)
 │   ├── llm.py            # AI roast generation (OpenRouter) + per-key daily rate limit/cache
 │   ├── exceptions.py     # RoastLimitExceededError, RoastNotConfiguredError, RoastServiceUnavailableError
+│   ├── helpers.py        # Small route helpers: raise_if_lastfm_unavailable(), safe_int()
 │   ├── _logging.py       # Logging setup
-│   └── tests/            # Pytest suite (test_achievements.py, test_lastfm.py, test_llm.py, test_user_routes.py)
+│   └── tests/            # Pytest suite (test_achievements.py, test_helpers.py, test_lastfm.py, test_llm.py, test_roast_prompt.py, test_user_routes.py)
 ├── frontend/
 │   ├── index.html        # Landing + dashboard (profile card, achievement grids)
 │   ├── compare.html      # Two-user compare + joint roast
 │   ├── how-to.html       # Achievement guide
 │   ├── about.html        # About page
+│   ├── support.html      # Support / Ko-fi donation page
 │   ├── privacy.html, terms.html, 404.html
 │   ├── style.css         # Design tokens, layout, components, responsive breakpoints
 │   ├── config.js         # Shared API_BASE resolution (loaded before app.js/compare.js)
@@ -85,12 +87,14 @@ npm run report    # opens the HTML report
 - **Formatter:** Black. Run `make format` before committing
 - **Imports:** Standard library → third-party → local. Use absolute imports for local modules (e.g., `from achievements import ...`)
 - **Async:** All Last.fm API calls are async using `httpx.AsyncClient`
+- **Helpers:** Small reusable route helpers go in `helpers.py`, not in `main.py`, so `main.py` stays routes only
 - **Error handling:** Wrap route handlers in try/except, raise `HTTPException(status_code=500)` on failure
+- **Last.fm outages:** `raise_if_lastfm_unavailable()` in `helpers.py` turns account-level Last.fm errors (`LASTFM_UNAVAILABLE_ERRORS`: 8, 11, 16, 26, 29, 33 — e.g. 33 "Pro Required" since 1 Dec 2026) on the first `user.getinfo` call into a 503 with `LASTFM_UNAVAILABLE_DETAIL`, instead of a `KeyError`/500 on the next call. Used by `/user`, `/roast` and `/compare`; `/compare/roast` only uses user info for account age, so it still works without Last.fm. The frontend shows "Last.fm isn't responding right now" on a 503 (roast reads `detail` to tell it apart from an AI outage)
 - **No type hints required** but preferred for route parameters
 
 ### API Client (`lastfm.py`)
 
-- Each function creates its own `httpx.AsyncClient` context manager
+- Each function creates its own `httpx.AsyncClient(timeout=LASTFM_TIMEOUT)` context manager — `LASTFM_TIMEOUT` is 10s to connect, 15s overall, since connecting to Last.fm can take 2-3s on a slow network and httpx's 5s default was tripping `ConnectTimeout`
 - All endpoints return raw JSON dicts from the Last.fm API
 - `fetch_user_all_top_artists()` paginates across all pages (default limit: 10,000 artists), returns a `set` of artist names plus first page data
 - `fetch_user_recent_tracks()` requests `limit=200` (Last.fm's max page size for this endpoint) so the "100+ scrobbles today" daily achievement is reachable; the rarely-hit 1,000/day achievement still can't trigger off a single page — pagination would be needed for that
@@ -99,6 +103,7 @@ npm run report    # opens the HTML report
 
 - `get_or_cache_roast(key, context_builder, listener=roast_listener)` enforces a shared daily quota (`ROAST_LIMIT_PER_USER = 3`) per string key, caching the most recent result and raising `RoastLimitExceededError` (→ HTTP 429) once exhausted
 - Solo roasts (`GET /roast/{username}`) key on the plain username; joint roasts (`POST /compare/roast`) key on `"joint:" + "|".join(sorted([user1, user2]))` so either ordering of the pair shares one quota, and pass `listener=roast_joint_listener` to reuse the same counter/cache against a different LLM prompt
+- The solo roast prompt is built from the past-365-days top 50 artists with play counts (`fetch_user_top_artists_with_playcount()`, Last.fm `period=12month`) cross-referenced with the all-time top artist; `_summarize_yearly_taste()` pre-computes the angles (where the all-time #1 ranks this year, the #1 / top-5 share of plays) so the model doesn't do arithmetic. A failed past-year fetch is non-fatal — the context carries `yearly_top_artists: None` and the prompt says "unavailable"
 - The counters are in-memory and single-process — see Notable Gaps below
 - `GET /roast/{username}` responds with `remaining` (quota left after this call); `app.js`'s `updateRoastRemainingUI()` reflects it as a status chip in the result dialog and enables/disables the Retake button (`#roastResultRetake`, wired to re-run `confirmRoast()` without re-showing consent) accordingly
 
@@ -160,7 +165,7 @@ LASTFM_API_KEY=your_api_key_here
 LASTFM_SHARED_SECRET=your_shared_secret_here
 ```
 
-Get API credentials at https://www.last.fm/api/account/create
+Get API credentials at https://www.last.fm/api/account/create. Since 1 December 2026 the account that owns the key needs an active Last.fm Pro subscription, otherwise every call returns error 33 ("Pro Required") and the routes answer 503
 
 ### Design System
 
@@ -185,4 +190,4 @@ Refer to LEVELS.md for complete threshold tables, formulas, and examples. Core r
 - `API_BASE` still falls back to a hardcoded production URL when not running on localhost (now centralized in `config.js` instead of duplicated, but the tradeoff is unchanged — there's no build step to inject an env-specific value)
 - No linting configured for frontend (ESLint, Prettier)
 - The AI roast in-memory cache/counters (`llm.py`, shared by solo and joint roasts) are single-process and non-persistent; a multi-process store (Redis/SQLite) would be needed for gunicorn deployments
-- Backend test coverage is uneven (~85% overall as of this writing). `lastfm.py`, `/health`+`/ready`, the 404/500 branches on `/user`/`/roast`/`/compare`/`/compare/roast`, all `/compare` tagline tiers, the joint-roast path (`roast_joint_listener`, `_format_joint_roast_prompt`), the `_clean_roast_output`/`_is_reasoning_line` edge cases, and the achievement/`_compute_avg_listen` edge cases are all covered now. No known route-level or unit-level gaps remain — only the real OpenRouter integration is unexercised (every LLM test mocks the HTTP call)
+- Backend test coverage is uneven (~85% overall as of this writing). `lastfm.py`, `/health`+`/ready`, the 404/500 branches on `/user`/`/roast`/`/compare`/`/compare/roast`, all `/compare` tagline tiers, the joint-roast path (`roast_joint_listener`, `_format_joint_roast_prompt`), the `_clean_roast_output`/`_is_reasoning_line` edge cases, and the achievement/`_compute_avg_listen` edge cases are all covered now. The roast prompt inputs (past-year top 50, all-time cross-reference, `_summarize_yearly_taste`), the Last.fm outage 503s (`helpers.py`), and the explicit Last.fm timeout are covered too. No known route-level or unit-level gaps remain — only the real OpenRouter integration is unexercised (every LLM test mocks the HTTP call)

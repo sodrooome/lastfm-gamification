@@ -37,7 +37,7 @@ We just launched on Product Hunt and Peerlist. Come say hi, and an upvote is alw
 
 - **12 lifetime achievements** across three categories: scrobbles, unique artists, and profile completeness
 - **10-level XP progression** earned from scrobbles, achievements (150 XP each), and unique artists
-- **AI "Roast Me"**: a playful, opt-in roast of your listening habits (Gemini 2.5 Flash via OpenRouter)
+- **AI "Roast Me"**: an opt-in roast of your listening habits, Casual or Savage, built from your top 50 artists of the past 365 days cross-referenced with your all-time top artist (Gemini 2.5 Flash via OpenRouter)
 - **Shareable roast cards**: turn a roast result into a downloadable/shareable image card, generated entirely client-side
 - **Profile comparison**: a compatibility score, shared artists, and a joint roast for any two users
 - **Design Responsive**: a warm paper canvas with a single ink + coral accent system and gamified badge components, see [DESIGN.md](DESIGN.md)
@@ -62,7 +62,7 @@ We just launched on Product Hunt and Peerlist. Come say hi, and an upvote is alw
 ### Prerequisites
 
 - Python 3.10+
-- A [Last.fm API key](https://www.last.fm/api/account/create)
+- A [Last.fm API key](https://www.last.fm/api/account/create). Since 1 December 2026, the account that owns the key needs an active **Last.fm Pro** subscription: without it every call returns error 33 ("Pro Required"), which the backend reports as a 503 "Last.fm is unavailable"
 
 ### Backend
 
@@ -101,6 +101,7 @@ backend/
 ├── achievements.py  # Achievement conditions, XP, level thresholds
 ├── lastfm.py        # Async Last.fm API client
 ├── llm.py           # AI roast (OpenRouter) + in-memory caching
+├── helpers.py       # Small route helpers (Last.fm outage → 503, safe_int)
 ├── config.py        # Environment variable loading
 └── tests/           # Pytest suite
 
@@ -109,6 +110,7 @@ frontend/
 ├── compare.html     # Profile comparison
 ├── how-to.html      # Achievement guide
 ├── about.html       # About page
+├── support.html     # Support / Ko-fi donation page
 ├── release.html     # Release notes / changelog
 ├── privacy.html     # Privacy policy
 ├── terms.html       # Terms of service
