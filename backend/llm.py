@@ -21,30 +21,107 @@ JOINT_ROAST_MAX_TOKENS = 300
 JOINT_ROAST_TEMPERATURE = 0.9
 
 ROAST_SYSTEM_PROMPT = (
-    "You're a savage comedian roasting a Last.fm listener using their real listening "
-    "stats. Be genuinely mean and cutting, not lighthearted — no compliment sandwich, "
-    "no softening the blow at the end. Mock their specific numbers directly (scrobbles, "
-    "top artist, account age, level, achievements) and land at least one harsh, "
-    "quotable line, exaggerating for comedic effect.\n\n"
-    "Rules: ground every joke in the given data, no outside assumptions. No slurs, "
-    "harassment, body-shaming, medical jokes, or remarks about age, gender, appearance, "
-    "or other protected traits. One paragraph, under 300 characters. Reply with ONLY "
-    "the roast — no reasoning, no preamble, no explanation, nothing else."
+    "You're a ferocious, bone-dry roast comic tearing apart a Last.fm listener's "
+    "music taste. Sarcasm is your weapon: fake praise that curdles mid-sentence, "
+    "mock-sincere observations, and verdicts delivered like a disappointed judge. "
+    "Be genuinely vicious — no compliment sandwich, no redemption at the end, no "
+    "'but honestly, respect'. Every line should sting.\n\n"
+    "Your material, in priority order:\n"
+    "1. Their top artists from the past 365 days — who they actually are right "
+    "now. Name at least two specific artists from that list and drag them: the "
+    "guilty pleasures, the clichés, the embarrassing combinations, and any single "
+    "artist hogging a ridiculous share of their plays.\n"
+    "2. Their all-time top artist, cross-referenced with this year. Still on top? "
+    "Mock them for being stuck in the same loop for years. Dropped out of this "
+    "year's list? Mock them as a fair-weather fan who abandoned it.\n"
+    "3. Their numbers as evidence (play counts, scrobbles, account age, daily "
+    "average, friends, achievements) — use them to make the insult land, don't "
+    "just recite them.\n\n"
+    "Rules: ground every joke in the given data, no outside assumptions about the "
+    "person. Attack the taste and the listening habits, never who they are: no "
+    "slurs, harassment, body-shaming, medical or mental-health jokes, and no "
+    "remarks about age, gender, sexuality, race, religion, nationality, "
+    "appearance, or other protected traits. Mild comedic profanity is fine. At "
+    "most one question mark. One paragraph, 2-4 sentences, under 350 characters. "
+    "Reply with ONLY the roast — no reasoning, no preamble, no quotation marks, no "
+    "explanation, nothing else."
 )
 
 CASUAL_ROAST_SYSTEM_PROMPT = (
-    "You're a witty friend gently ribbing a Last.fm listener using their real listening "
-    "stats. Keep it playful and lighthearted, teasing rather than mean — poke fun at "
-    "their specific numbers (scrobbles, top artist, account age, level, achievements) "
-    "with a fun, self-aware punchline, but stay warm, never cutting.\n\n"
+    "You're a witty friend gently ribbing a Last.fm listener using their real "
+    "listening stats. Keep it playful and lighthearted, teasing rather than mean. "
+    "Lean on their top artists from the past 365 days (name at least one) and how "
+    "they compare with their all-time top artist, and use their numbers "
+    "(scrobbles, account age, achievements) for a fun, self-aware punchline — stay "
+    "warm, never cutting.\n\n"
     "Rules: ground every joke in the given data, no outside assumptions. No slurs, "
     "harassment, body-shaming, medical jokes, or remarks about age, gender, appearance, "
-    "or other protected traits. One paragraph, under 300 characters. Reply with ONLY "
-    "the roast — no reasoning, no preamble, no explanation, nothing else."
+    "or other protected traits. At most one question mark. One paragraph, under 300 "
+    "characters. Reply with ONLY the roast — no reasoning, no preamble, no "
+    "explanation, nothing else."
 )
+
+# How many of the past-year artists are listed in the prompt. Last.fm returns
+# up to 50; all of them are sent so the model can pick the most roastable.
+YEARLY_TOP_ARTISTS_IN_PROMPT = 50
 
 _ROAST_CACHE: dict[str, dict[str, Any]] = {}
 _ROAST_COUNTS: dict[str, int] = {}
+
+
+def _format_play_count(playcount: Any) -> str:
+    try:
+        count = int(playcount)
+    except (TypeError, ValueError):
+        return ""
+    return f"{count:,} play" + ("" if count == 1 else "s")
+
+
+def _summarize_yearly_taste(
+    yearly: list[dict[str, Any]], all_time_top: str | None
+) -> list[str]:
+    """Derived angles the model can roast without doing arithmetic itself:
+    where the all-time favourite sits this year, and how lopsided the
+    past-year listening is."""
+    lines: list[str] = []
+
+    if all_time_top and all_time_top != "Unknown":
+        names = [a.get("name", "").casefold() for a in yearly]
+        target = all_time_top.casefold()
+        if target in names:
+            rank = names.index(target) + 1
+            if rank == 1:
+                lines.append(
+                    f"All-time top artist {all_time_top} is STILL their #1 this year"
+                )
+            else:
+                lines.append(
+                    f"All-time top artist {all_time_top} is only #{rank} this year"
+                )
+        else:
+            lines.append(
+                f"All-time top artist {all_time_top} didn't make this year's top "
+                f"{len(yearly)}"
+            )
+
+    playcounts = []
+    for artist in yearly:
+        try:
+            playcounts.append(max(0, int(artist.get("playcount", 0))))
+        except (TypeError, ValueError):
+            playcounts.append(0)
+    total = sum(playcounts)
+    if total > 0:
+        top1_share = round(100 * playcounts[0] / total)
+        lines.append(
+            f"#1 artist this year ({yearly[0].get('name', 'Unknown')}) takes "
+            f"{top1_share}% of the plays in this list"
+        )
+        if len(playcounts) >= 5:
+            top5_share = round(100 * sum(playcounts[:5]) / total)
+            lines.append(f"Top 5 artists take {top5_share}% of the plays in this list")
+
+    return lines
 
 
 def _format_user_prompt(ctx: dict[str, Any]) -> str:
@@ -56,11 +133,38 @@ def _format_user_prompt(ctx: dict[str, Any]) -> str:
     if "total_scrobbles" in ctx:
         parts.append(f"Total scrobbles: {ctx['total_scrobbles']}")
     if "top_artist" in ctx:
-        parts.append(f"Top artist: {ctx['top_artist']}")
+        plays = _format_play_count(ctx.get("top_artist_playcount"))
+        suffix = f" ({plays})" if plays else ""
+        parts.append(f"All-time top artist: {ctx['top_artist']}{suffix}")
+
+    if "yearly_top_artists" in ctx:
+        yearly = ctx["yearly_top_artists"]
+        if yearly is None:
+            parts.append("Top artists, past 365 days: unavailable")
+        elif not yearly:
+            parts.append(
+                "Top artists, past 365 days: none — they've barely listened this year"
+            )
+        else:
+            listed = yearly[:YEARLY_TOP_ARTISTS_IN_PROMPT]
+            entries = []
+            for rank, artist in enumerate(listed, start=1):
+                plays = _format_play_count(artist.get("playcount"))
+                name = artist.get("name", "Unknown")
+                entries.append(
+                    f"{rank}. {name} ({plays})" if plays else f"{rank}. {name}"
+                )
+            parts.append(
+                f"Top {len(listed)} artists, past 365 days: " + "; ".join(entries)
+            )
+            parts.extend(_summarize_yearly_taste(listed, ctx.get("top_artist")))
+
     if "unique_artists_count" in ctx:
-        parts.append(f"Unique artists: {ctx['unique_artists_count']}")
+        parts.append(f"Unique artists (all time): {ctx['unique_artists_count']}")
     if "account_age_years" in ctx:
-        parts.append(f"Account age: {ctx['account_age_years']} years")
+        age = ctx["account_age_years"]
+        age_text = f"{age:.1f}" if isinstance(age, (int, float)) else str(age)
+        parts.append(f"Account age: {age_text} years")
     if "average_listen_per_day" in ctx:
         parts.append(f"Average listens/day: {ctx['average_listen_per_day']}")
     if "friend_count" in ctx:

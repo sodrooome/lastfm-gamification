@@ -1,6 +1,10 @@
 import httpx
 from config import LASTFM_API_KEY, LASTFM_BASE_URL
 
+# Connecting to Last.fm can take 2-3s on a slow network path, close to httpx's
+# 5s default, so give it explicit headroom: 10s to connect, 15s overall.
+LASTFM_TIMEOUT = httpx.Timeout(15.0, connect=10.0)
+
 
 async def fetch_user_information(username: str):
     params = {
@@ -10,7 +14,7 @@ async def fetch_user_information(username: str):
         "format": "json",
     }
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
         response = await client.get(url=LASTFM_BASE_URL, params=params)
         return response.json()
 
@@ -26,7 +30,7 @@ async def fetch_user_top_artists(username: str, period: str = "overall"):
         "limit": 5,
     }
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
         response = await client.get(url=LASTFM_BASE_URL, params=params)
         return response.json()
 
@@ -42,12 +46,49 @@ async def fetch_user_top_artists_12month(username: str, limit=50):
         "limit": limit,
     }
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
         response = await client.get(url=LASTFM_BASE_URL, params=params)
         data = response.json()
         return [
             artist["name"] for artist in data.get("topartists", {}).get("artist", [])
         ]
+
+
+async def fetch_user_top_artists_with_playcount(
+    username: str, period: str = "12month", limit: int = 50
+):
+    """Top artists for a period with their play counts, for the roast prompt.
+
+    "12month" is Last.fm's rolling past-365-days window. Returns a list of
+    {"name": str, "playcount": int}, ranked; an empty list when the user has
+    no plays in that window. Returns None when Last.fm errors (e.g. a private
+    profile), so callers can tell "no data" apart from "no listening".
+    """
+    params = {
+        "method": "user.gettopartists",
+        "user": username,
+        "period": period,
+        "api_key": LASTFM_API_KEY,
+        "format": "json",
+        "page": 1,
+        "limit": limit,
+    }
+
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
+        response = await client.get(url=LASTFM_BASE_URL, params=params)
+
+    data = response.json()
+    if response.status_code != 200 or "error" in data:
+        return None
+
+    artists = []
+    for artist in data.get("topartists", {}).get("artist", []):
+        try:
+            playcount = int(artist.get("playcount", 0))
+        except (TypeError, ValueError):
+            playcount = 0
+        artists.append({"name": artist.get("name", ""), "playcount": playcount})
+    return artists
 
 
 async def fetch_user_recent_tracks(username: str):
@@ -61,7 +102,7 @@ async def fetch_user_recent_tracks(username: str):
         "format": "json",
     }
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
         response = await client.get(url=LASTFM_BASE_URL, params=params)
 
     data = response.json()
@@ -88,7 +129,7 @@ async def fetch_user_all_top_artists(username: str, limit=10000):
             "format": "json",
         }
 
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
             response = await client.get(url=LASTFM_BASE_URL, params=params)
             data = response.json()
 
@@ -117,7 +158,7 @@ async def fetch_user_friends(username: str):
         "limit": 1,
     }
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=LASTFM_TIMEOUT) as client:
         response = await client.get(url=LASTFM_BASE_URL, params=params)
         data = response.json()
 

@@ -19,6 +19,7 @@ from lastfm import (
     fetch_user_all_top_artists,
     fetch_user_top_artists,
     fetch_user_top_artists_12month,
+    fetch_user_top_artists_with_playcount,
     fetch_user_friends,
 )
 from llm import (
@@ -27,6 +28,7 @@ from llm import (
     roast_listener,
     roast_joint_listener,
 )
+from helpers import raise_if_lastfm_unavailable, safe_int
 from exceptions import (
     RoastServiceUnavailableError,
     RoastNotConfiguredError,
@@ -116,6 +118,7 @@ async def readiness_check():
 async def get_user_profile(username: str):
     try:
         user_info = await fetch_user_information(username=username)
+        raise_if_lastfm_unavailable(user_info)
 
         if "error" in user_info and user_info["error"] == 6:
             raise HTTPException(
@@ -235,6 +238,7 @@ async def get_user_roast(username: str, consent: bool = False, tone: str = "sava
 
     try:
         user_info = await fetch_user_information(username=username)
+        raise_if_lastfm_unavailable(user_info)
 
         if "error" in user_info and user_info["error"] == 6:
             raise HTTPException(
@@ -247,11 +251,29 @@ async def get_user_roast(username: str, consent: bool = False, tone: str = "sava
         recent_tracks = await fetch_user_recent_tracks(username=username)
 
         total_scrobbles = int(user_info["user"]["playcount"])
-        top_artist = (
-            top_artists_response["topartists"]["artist"][0]["name"]
+        all_time_artists = (
+            top_artists_response["topartists"]["artist"]
             if top_artists_response and top_artists_response["topartists"]["artist"]
-            else "Unknown"
+            else []
         )
+        top_artist = all_time_artists[0]["name"] if all_time_artists else "Unknown"
+        top_artist_playcount = safe_int(
+            all_time_artists[0].get("playcount") if all_time_artists else None
+        )
+
+        # The roast leans on what they've played in the past 365 days. A
+        # failure here shouldn't sink the whole roast, so fall back to None
+        # ("unavailable") and let the prompt work from lifetime stats.
+        try:
+            yearly_top_artists = await fetch_user_top_artists_with_playcount(
+                username=username
+            )
+        except Exception:
+            logger.warning(
+                f"Could not fetch past-year top artists for: {username}",
+                extra={"endpoint": f"/roast/{username}", "username": username},
+            )
+            yearly_top_artists = None
 
         lifetime_achievements = calculate_achievements(
             user_info=user_info,
@@ -285,6 +307,8 @@ async def get_user_roast(username: str, consent: bool = False, tone: str = "sava
             "username": username,
             "total_scrobbles": total_scrobbles,
             "top_artist": top_artist,
+            "top_artist_playcount": top_artist_playcount,
+            "yearly_top_artists": yearly_top_artists,
             "unique_artists_count": len(top_artists_set),
             "account_age_years": account_age_years,
             "average_listen_per_day": average_listen_per_day,
@@ -328,6 +352,8 @@ async def compare_users(first_user: str, second_user: str):
     try:
         user1_info = await fetch_user_information(username=first_user)
         user2_info = await fetch_user_information(username=second_user)
+        raise_if_lastfm_unavailable(user1_info)
+        raise_if_lastfm_unavailable(user2_info)
 
         for user_info, _ in [(user1_info, first_user), (user2_info, second_user)]:
             if "error" in user_info and user_info["error"] == 6:
