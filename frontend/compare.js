@@ -322,6 +322,9 @@ async function fetchAndRender(user1, user2) {
           "One or both users not found. Check the usernames and try again.",
         );
       }
+      if (res.status === 503) {
+        throw new Error("Last.fm isn't responding right now. Please try again later.");
+      }
       throw new Error("Server error. Please try again later.");
     }
 

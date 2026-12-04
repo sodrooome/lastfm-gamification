@@ -164,6 +164,10 @@ async function _fetchAndRender(username) {
         showUserNotFound(username);
         return;
       }
+      if (res.status === 503) {
+        showError("Last.fm isn't responding right now. Please try again later.");
+        return;
+      }
       throw new Error("Server error");
     }
 
@@ -648,8 +652,15 @@ async function confirmRoast() {
     } else if (res.status === 400) {
       resultText.textContent = "Consent required, please try again";
     } else {
-      resultText.textContent =
-        "Couldn't roast you right now, the AI is busy. Please try again later.";
+      // 503 is shared by an AI outage and a Last.fm outage; the backend's
+      // detail says which one it was.
+      let detail = "";
+      try {
+        detail = (await res.json()).detail || "";
+      } catch (_) {}
+      resultText.textContent = detail.startsWith("Last.fm")
+        ? "Last.fm isn't responding right now. Please try again later."
+        : "Couldn't roast you right now, the AI is busy. Please try again later.";
     }
 
     loadingDialog.close();
