@@ -12,20 +12,20 @@
   <meta property="og:title" content="tastecheck.me — Turn your listening into identity" />
   <meta property="og:description" content="Turn your Last.fm listening history into gamified achievements and XP. Enter your username to see your scrobble stats, unlockable badges, and level progression." />
   <meta property="og:url" content="https://tastecheck.me/" />
-  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="tastecheck.me — Turn your listening into identity" />
   <meta name="twitter:description" content="Turn your Last.fm listening history into gamified achievements and XP. Enter your username to see your scrobble stats, unlockable badges, and level progression." />
-  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./revamp.css?v=10" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,66 +41,53 @@
   </script>
 </head>
 
-  <body>
-    <!-- ── Landing / Search State ── -->
+<body class="rv">
+  <div class="ticker" role="region" aria-label="Announcement">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span><b>tastecheck.me is back.</b></span>
+        <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
+        <span>Still free for you. No login needed.</span>
+      </div>
+      <div class="ticker-set" aria-hidden="true">
+        <span><b>tastecheck.me is back.</b></span>
+        <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
+        <span>Still free for you. No login needed.</span>
+      </div>
+    </div>
+  </div>
+    <!-- ── Landing ── -->
     <div id="landingView" class="landing-view">
-      <div class="landing-shell">
-        <header class="landing-nav">
-          <a href="./index.html" class="landing-logo">
-            <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-            <span class="logo-text">tastecheck.me</span>
+      <div class="shell">
+        <header class="site-header">
+          <a href="./index.html" class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
           </a>
-          <nav class="landing-nav-links has-support" aria-label="Primary">
+          <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <nav id="siteNav" class="site-nav" popover aria-label="Primary">
             <a href="./how-to.html">How it works</a>
             <a href="./compare.html">Compare</a>
             <a href="./about.html">About</a>
-            <a href="./support.html" class="nav-support" aria-label="Support">
-              <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-              <span class="nav-support-label">Support</span>
-            </a>
+            <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
           </nav>
         </header>
 
-        <div class="landing-hero">
-          <div class="landing-hero-main">
-            <span class="landing-eyebrow">Last.fm profile analysis</span>
-            <h1 class="landing-title">Your scrobbles,<br /><em>gamified.</em></h1>
-            <p class="landing-title-tagline">Unlock achievements. Or let an AI roast you for your questionable taste.</p>
-            <div class="landing-search">
-              <div class="search-input-wrap">
-                <svg
-                  class="search-icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-                <input
-                  id="usernameInput"
-                  type="text"
-                  class="text-input search-input"
-                  placeholder="Enter your username here"
-                />
-                <button
-                  id="usernameSubmit"
-                  class="search-send-btn"
-                  type="button"
-                  aria-label="Submit username"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="M13 6l6 6-6 6" />
-                  </svg>
+        <section class="hero">
+          <div class="hero-main">
+            <span class="eyebrow">Last.fm profile analysis</span>
+            <h1 class="display">Your scrobbles,<br /><em>gamified.</em></h1>
+            <p class="lede">Unlock achievements. Or let an AI roast you for your questionable taste.</p>
+            <div class="search-form">
+              <label for="usernameInput" class="sr-only">Last.fm username</label>
+              <div class="pill-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="usernameInput" type="text" placeholder="Enter your Last.fm username" autocomplete="off" />
+                <button id="usernameSubmit" class="round-btn" type="button" aria-label="Submit username">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                 </button>
               </div>
+              <span class="hint">No login, no signup. Just your scrobble history, judged instantly.</span>
             </div>
-            <p class="landing-sub">
-              No login, no signup — just your scrobble history judged instantly.
-            </p>
             <div class="stat-proof-row">
               <div class="stat-ticket">
                 <div class="stat-ticket-main">
@@ -121,581 +108,354 @@
             </div>
           </div>
 
-          <div class="landing-hero-divider" aria-hidden="true"></div>
-
-          <aside class="example-bubble" id="example-bubble" aria-label="Sample roast">
-            <svg class="example-quote-mark" width="30" height="24" viewBox="0 0 30 24" fill="none" aria-hidden="true"><path d="M0 24V14.4C0 6.4 4.8 1.2 12 0L13.2 3.6C8.4 4.8 6 7.6 6 12H12V24H0ZM18 24V14.4C18 6.4 22.8 1.2 30 0L31.2 3.6C26.4 4.8 24 7.6 24 12H30V24H18Z" fill="currentColor"/></svg>
-            <p class="example-bubble-text" id="example-text"></p>
-            <span class="landing-eyebrow example-bubble-meta">Sample roast</span>
-            <div class="example-bubble-rule"></div>
-            <p class="example-bubble-note">
-              Live data from your real scrobbles. Select <b>Casual</b> or <b>Savage</b> before making your choice.
-            </p>
+          <aside class="night-card sample-card" id="example-bubble" aria-label="Sample roast">
+            <div class="sample-head">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="chip chip-night">Sample roast</span>
+            </div>
+            <p class="sample-text" id="example-text"></p>
+            <div class="sample-foot">
+              <span>Live data from your real scrobbles. Pick a heat level first.</span>
+              <div class="heat-pills" id="exampleHeat" role="group" aria-label="Sample roast heat">
+                <button type="button" class="heat-pill" aria-pressed="true">Casual</button>
+                <button type="button" class="heat-pill" aria-pressed="false">Savage</button>
+              </div>
+            </div>
           </aside>
-        </div>
+        </section>
 
-        <!-- Badge showcase (unlocked vs locked) -->
-        <section class="badge-showcase" aria-label="Achievement badges">
-          <div class="badge-showcase-head">
-            <div>
-              <span class="landing-eyebrow">Achievements</span>
-              <h2 class="badge-showcase-title">Hiding in your scrobbles</h2>
+        <section class="showcase" aria-label="Achievement badges">
+          <div class="section-head">
+            <div class="section-copy">
+              <span class="eyebrow">Achievements</span>
+              <h2 class="h2">Hiding in your <em>scrobbles.</em></h2>
+              <p class="body">Some are easy. Some are basically a personality diagnosis.</p>
             </div>
-            <p class="badge-showcase-sub">
-              Some are easy. Some are basically a personality diagnosis.
-            </p>
+            <div class="collected">
+              <div class="collected-row">
+                <span class="mono-label">Collected</span>
+                <span class="collected-count"><em>1</em> / 4</span>
+              </div>
+              <div class="seg-bar" style="--segs: 4" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+            </div>
           </div>
-          <div class="badge-showcase-grid">
-            <div class="showcase-badge unlocked">
-              <div class="showcase-ring">
-                <div class="showcase-ring-fill">
-                  <i class="fa-solid fa-headphones" aria-hidden="true"></i>
-                </div>
+          <div class="showcase-grid">
+            <article class="badge-card is-unlocked">
+              <div class="badge-card-top">
+                <span class="badge-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span>
+                <span class="badge-no">No.01</span>
               </div>
-              <span class="showcase-label">Obsessive Listener, Huh</span>
-              <span class="showcase-status">unlocked</span>
-            </div>
-            <div class="showcase-badge locked">
-              <div class="showcase-ring">
-                <div class="showcase-ring-fill">
-                  <i class="fa-solid fa-infinity" aria-hidden="true"></i>
-                </div>
-                <span class="showcase-lock">
-                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                </span>
+              <div class="badge-card-copy">
+                <h3>Obsessive Listener, Huh</h3>
+                <p>You found this one. We’re not judging. (We are.)</p>
               </div>
-              <span class="showcase-label">No Life? Pure Life</span>
-              <span class="showcase-status">locked</span>
-            </div>
-            <div class="showcase-badge locked">
-              <div class="showcase-ring">
-                <div class="showcase-ring-fill">
-                  <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-                </div>
-                <span class="showcase-lock">
-                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                </span>
+              <span class="chip chip-unlocked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Unlocked</span>
+            </article>
+            <article class="badge-card">
+              <div class="badge-card-top">
+                <span class="badge-icon is-locked"><i class="fa-solid fa-infinity" aria-hidden="true"></i></span>
+                <span class="badge-no">No.02</span>
               </div>
-              <span class="showcase-label">How About Touch Some Grass?</span>
-              <span class="showcase-status">locked</span>
-            </div>
-            <div class="showcase-badge locked">
-              <div class="showcase-ring">
-                <div class="showcase-ring-fill">
-                  <i class="fa-solid fa-robot" aria-hidden="true"></i>
-                </div>
-                <span class="showcase-lock">
-                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                </span>
+              <div class="badge-card-copy">
+                <h3>No Life? Pure Life</h3>
+                <p>This wasn’t a phase, it was a pilgrimage.</p>
               </div>
-              <span class="showcase-label">Even AI Can't Stop Me</span>
-              <span class="showcase-status">locked</span>
-            </div>
+              <span class="chip">Locked</span>
+            </article>
+            <article class="badge-card">
+              <div class="badge-card-top">
+                <span class="badge-icon is-locked"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+                <span class="badge-no">No.03</span>
+              </div>
+              <div class="badge-card-copy">
+                <h3>How About Touch Some Grass?</h3>
+                <p>Do you think you can make it?</p>
+              </div>
+              <span class="chip">Locked</span>
+            </article>
+            <article class="badge-card">
+              <div class="badge-card-top">
+                <span class="badge-icon is-locked"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+                <span class="badge-no">No.04</span>
+              </div>
+              <div class="badge-card-copy">
+                <h3>Even AI Can’t Stop Me</h3>
+                <p>Do you think you can make it?</p>
+              </div>
+              <span class="chip">Locked</span>
+            </article>
           </div>
         </section>
       </div>
     </div>
+
+    <!-- ── Dashboard ── -->
     <div id="dashboardView" class="dashboard-view d-none">
-      <!-- Top nav bar -->
-      <div class="site-nav-wrap">
-      <header class="dash-nav landing-nav">
-        <div class="nav-left desktop-only">
-          <a href="./index.html" class="landing-logo">
-            <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-            <span class="logo-text">tastecheck.me</span>
+      <div class="shell shell-tight">
+        <header class="site-header">
+          <a href="./index.html" class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
           </a>
-        </div>
-        <div class="nav-center">
-          <div class="search-group">
-            <div class="search-input-wrap small">
-              <svg
-                class="search-icon"
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle
-                  cx="7"
-                  cy="7"
-                  r="5"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                />
-                <path
-                  d="M11 11L14 14"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <input
-                id="usernameInputDash"
-                type="text"
-                class="text-input small search-input"
-                placeholder="Search another user…"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="nav-right">
-          <nav class="landing-nav-links has-support desktop-only" aria-label="Primary">
+          <label class="header-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Search a Last.fm username</span>
+            <input id="usernameInputDash" type="text" placeholder="Search another user…" autocomplete="off" />
+          </label>
+          <button class="nav-toggle" type="button" popovertarget="siteNav2" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <nav id="siteNav2" class="site-nav" popover aria-label="Primary">
             <a href="./how-to.html" id="dashHowLink">How it works</a>
             <a href="./compare.html">Compare</a>
             <a href="./about.html">About</a>
-            <a href="./support.html" class="nav-support" aria-label="Support">
-              <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-              <span class="nav-support-label">Support</span>
-            </a>
+            <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
           </nav>
-          <div class="mobile-menu-wrap">
-            <button class="btn-icon" id="mobileMenuBtn" aria-label="Menu">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style="pointer-events: none"
-              >
-                <path
-                  d="M2 5H14M2 8H14M2 11H14"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <div class="mobile-menu-dropdown" id="mobileMenuDropdown">
-              <a
-                href="how-to.html"
-                class="mobile-menu-link"
-                id="mobileMenuHowLink"
-                >How it works</a
-              >
-              <a href="compare.html" class="mobile-menu-link">Compare</a>
-              <a href="about.html" class="mobile-menu-link">About</a>
-              <a href="support.html" class="mobile-menu-link">Support</a>
-            </div>
-          </div>
+        </header>
+
+        <!-- Loading -->
+        <div id="loading" class="state-loading d-none">
+          <div class="spinner"></div>
+          <p>Fetching scrobbles…</p>
         </div>
-      </header>
-      </div>
 
-      <!-- Loading -->
-      <div id="loading" class="loading-overlay d-none">
-        <div class="spinner"></div>
-        <p class="loading-text">Fetching scrobbles…</p>
-      </div>
+        <!-- Error -->
+        <div id="error" class="state-error d-none"></div>
 
-      <!-- Error -->
-      <div id="error" class="alert-error d-none text-center"></div>
-
-      <!-- User Not Found -->
-      <div id="userNotFound" class="unf-layout d-none">
-        <aside class="unf-ghost" aria-hidden="true">
-          <div class="unf-ghost-avatar">?</div>
-          <h2 class="unf-ghost-name" id="unfGhostName"></h2>
-          <span class="unf-ghost-level">LEVEL &mdash;</span>
-          <div class="unf-ghost-bar"></div>
-          <div class="unf-ghost-stats"><span>0 scrobbles</span><span>0 badges</span></div>
-        </aside>
-        <div class="unf-main">
-          <section class="unf-card">
-            <span class="unf-eyebrow unf-eyebrow-brand">User not found</span>
-            <h2 class="unf-title">No one called<br /><em id="unfTitleName"></em> here.</h2>
-            <p class="unf-desc">
-              We couldn&rsquo;t find that Last.fm profile. Double-check the
-              spelling and try again with the search above.
-            </p>
-            <span class="unf-eyebrow">Things to check</span>
-            <ol class="unf-checks">
-              <li><span class="unf-idx">01</span><div><b>Spelling</b><span>Usernames must match exactly &mdash; one extra letter and we&rsquo;re lost.</span></div></li>
-              <li><span class="unf-idx">02</span><div><b>It&rsquo;s a Last.fm username</b><span>Not a Spotify, Apple Music, or display name.</span></div></li>
-              <li><span class="unf-idx">03</span><div><b>The account exists</b><span>Renamed or deleted profiles won&rsquo;t show up.</span></div></li>
-              <li><span class="unf-idx">04</span><div><b>Don&rsquo;t have Last.fm?</b><span>Create a free account and connect your music app &mdash; come back once you&rsquo;ve got some scrobbles to judge.</span></div></li>
-            </ol>
-          </section>
-          <aside class="unf-side">
-            <div class="unf-roast">
-              <svg width="26" height="21" viewBox="0 0 30 24" fill="none" aria-hidden="true"><path d="M0 24V14.4C0 6.4 4.8 1.2 12 0L13.2 3.6C8.4 4.8 6 7.6 6 12H12V24H0ZM18 24V14.4C18 6.4 22.8 1.2 30 0L31.2 3.6C26.4 4.8 24 7.6 24 12H30V24H18Z" fill="currentColor" /></svg>
-              <p>Can&rsquo;t roast someone who doesn&rsquo;t exist. Though their taste is probably still better than yours.</p>
-              <span class="unf-roast-label">Consolation roast</span>
-            </div>
+        <!-- User Not Found -->
+        <div id="userNotFound" class="unf d-none">
+          <aside class="night-card unf-ghost" aria-hidden="true">
+            <div class="unf-ghost-avatar">?</div>
+            <h2 class="unf-ghost-name" id="unfGhostName"></h2>
+            <span class="chip chip-accent">Level —</span>
+            <div class="xp-track"><div class="xp-fill" style="width: 0"></div></div>
           </aside>
+          <section class="card unf-card">
+            <span class="eyebrow eyebrow-accent">User not found</span>
+            <h2 class="h2">No one called<br /><em id="unfTitleName"></em> here.</h2>
+            <p class="body">We couldn’t find that Last.fm profile. Double-check the spelling and try again with the search above.</p>
+            <ol class="unf-checks">
+              <li><span class="step-no">01</span><div><b>Spelling</b><span>Usernames must match exactly. One extra letter and we’re lost.</span></div></li>
+              <li><span class="step-no">02</span><div><b>It’s a Last.fm username</b><span>Not a Spotify, Apple Music, or display name.</span></div></li>
+              <li><span class="step-no">03</span><div><b>The account exists</b><span>Renamed or deleted profiles won’t show up.</span></div></li>
+              <li><span class="step-no">04</span><div><b>Don’t have Last.fm?</b><span>Create a free account and connect your music app. Come back once you’ve got some scrobbles to judge.</span></div></li>
+            </ol>
+            <p class="unf-roast">“Can’t roast someone who doesn’t exist. Though their taste is probably still better than yours.”</p>
+          </section>
         </div>
-      </div>
 
-      <!-- Main Dashboard -->
-      <div id="profile" class="dash-layout d-none">
-        <!-- ── LEFT SIDEBAR ── -->
-        <aside class="sidebar">
-          <div class="sidebar-inner">
-            <!-- Avatar + identity -->
-            <div class="sidebar-identity">
-              <div class="avatar-wrap">
-                <img id="avatar" class="avatar" alt="avatar" />
-              </div>
-              <h2 id="username" class="sidebar-username"></h2>
-
-              <div class="level-section">
-                <p id="level" class="level-badge"></p>
-                <span class="info-trigger">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <circle cx="8" cy="8" r="7.5" stroke="currentColor" />
-                    <path
-                      d="M6.5 6.5C6.5 5.67 7.17 5 8 5C8.83 5 9.5 5.67 9.5 6.5C9.5 7.33 8.5 7.5 8 8.5V9.5"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                    />
-                    <circle cx="8" cy="11" r="0.75" fill="currentColor" />
-                  </svg>
-                  <span class="info-tooltip">
-                    <strong>How XP works</strong>
-                    <hr />
-                    <p><span>Scrobbles:</span> XP from playcount milestones</p>
-                    <p><span>Achievements:</span> 150 XP per unlocked badge</p>
-                    <p>
-                      <span>Artists:</span> XP from unique artist milestones
-                    </p>
-                    <p>
-                      <span>Account Age:</span> 150 XP for 10+ year accounts
-                    </p>
-                    <p>
-                      <span>Profile Complete:</span> 150 XP for name, image,
-                      country
-                    </p>
-                    <hr />
-                    <p>Total XP determines your level (1–10)</p>
+        <!-- Profile -->
+        <div id="profile" class="profile d-none">
+          <div class="profile-side">
+            <aside class="night-card id-card">
+              <div class="id-card-top">
+                <div class="avatar-ring"><img id="avatar" class="avatar" alt="" /></div>
+                <h1 id="username" class="id-name"></h1>
+                <div class="level-row">
+                  <span id="level" class="chip chip-accent"></span>
+                  <span class="info-trigger">
+                    <button type="button" class="info-btn" aria-label="How levels work" aria-describedby="xpTooltip">?</button>
+                    <span class="info-tooltip" id="xpTooltip" role="tooltip">
+                      <strong>How XP works</strong>
+                      <span><b>Scrobbles:</b> XP from playcount milestones</span>
+                      <span><b>Achievements:</b> 150 XP per unlocked badge</span>
+                      <span><b>Artists:</b> XP from unique artist milestones</span>
+                      <span>Total XP determines your level (1–10)</span>
+                    </span>
                   </span>
-                </span>
-              </div>
-
-              <div class="level-progress">
-                <div class="progress-track">
-                  <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <span class="progress-label" id="progressLabel"></span>
-              </div>
-            </div>
-
-            <!-- Activity timeline -->
-            <div class="sidebar-timeline">
-              <p class="timeline-label">Activity Timeline</p>
-              <div class="timeline-row">
-                <span class="timeline-idx">01</span>
-                <div>
-                  <p class="timeline-meta">Started Scrobbling</p>
-                  <p id="joinedDate" class="timeline-value"></p>
                 </div>
               </div>
-              <div class="timeline-row">
-                <span class="timeline-idx">02</span>
-                <div>
-                  <p class="timeline-meta">Last Active</p>
-                  <p class="timeline-value" id="fetchedDate"></p>
+              <div class="xp">
+                <div class="xp-track"><div class="xp-fill" id="progressFill"></div></div>
+                <div class="xp-meta"><span id="progressLabel"></span><span id="statsProgress"></span></div>
+              </div>
+              <div class="night-inset timeline">
+                <span class="mono-label">Activity timeline</span>
+                <div class="timeline-row"><span>Started scrobbling</span><b id="joinedDate"></b></div>
+                <div class="timeline-row"><span>Last active</span><b id="fetchedDate"></b></div>
+              </div>
+            </aside>
+
+            <section class="card daily">
+              <div class="daily-head">
+                <div class="section-copy">
+                  <span class="eyebrow">Daily</span>
+                  <h2 class="h3">Reset every day</h2>
+                </div>
+                <span class="count-pill" id="dailyCount"></span>
+              </div>
+              <div id="dailyAchievements" class="daily-list"></div>
+              <a id="dailyScrobbleCta" class="btn btn-outline d-none" href="https://www.last.fm/about/trackmymusic" target="_blank" rel="noopener noreferrer">Start scrobbling</a>
+            </section>
+          </div>
+
+          <main class="profile-main">
+            <section class="card stats">
+              <div class="stats-head">
+                <div class="section-copy">
+                  <span class="eyebrow" id="statsTitle">Listening stats</span>
+                  <h2 class="h2">Here’s the <em>evidence.</em></h2>
+                </div>
+                <button id="roastButton" class="btn btn-accent" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>
+                  <span class="roast-button-label">Roast Me</span>
+                </button>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><span class="mono-label">Total scrobbles</span><span id="statScrobbles" class="stat-value"></span></div>
+                <div class="stat"><span class="mono-label">Top artist</span><span id="statTopArtist" class="stat-value is-sm"></span></div>
+                <div class="stat"><span class="mono-label">Avg daily listens</span><span class="stat-value is-sm"><span id="statAvgListen"></span> <small>songs / day</small></span></div>
+                <div class="stat"><span class="mono-label">Country</span><span id="statCountry" class="stat-value is-sm"></span></div>
+                <div class="stat"><span class="mono-label">Friends</span><span id="statFriends" class="stat-value"></span></div>
+              </div>
+            </section>
+
+            <section class="lifetime">
+              <div class="section-head">
+                <div class="section-copy">
+                  <span class="eyebrow">Lifetime achievements</span>
+                  <h2 class="h2">Permanent <em>milestones.</em></h2>
+                  <span class="small">Each one is worth +150 XP.</span>
+                </div>
+                <div class="collected">
+                  <div class="collected-row">
+                    <span class="mono-label">Collected</span>
+                    <span class="collected-count"><em id="statAchievements">0</em> / <span id="lifetimeTotal">0</span></span>
+                  </div>
+                  <div class="seg-bar" id="lifetimeBar" aria-hidden="true"></div>
                 </div>
               </div>
-            </div>
-          </div>
-        </aside>
-
-        <!-- ── RIGHT PANEL ── -->
-        <main class="main-panel">
-          <!-- Stats cards row -->
-          <div class="stats-card">
-            <p class="stats-card-title" id="statsTitle">tastecheck.me Stats</p>
-
-            <!-- Level + progress bar -->
-            <div class="stats-level-row">
-              <span id="statsLevel" class="stats-level-text"></span>
-              <span id="statsProgress" class="stats-progress-pct"></span>
-            </div>
-            <div class="stats-progress-track">
-              <div id="statsProgressFill" class="stats-progress-fill"></div>
-            </div>
-
-            <!-- 4 mini-stat boxes -->
-            <div class="stats-grid">
-              <div class="stat-box neutral">
-                <p class="stat-box-label">Total Scrobbles</p>
-                <p id="statScrobbles" class="stat-box-value"></p>
+              <div id="achievements" class="unlocked-grid"></div>
+              <div class="locked-block" id="lockedBlock">
+                <span class="mono-label" id="lockedLabel"></span>
+                <div id="achievementsLocked" class="locked-grid"></div>
               </div>
-              <div class="stat-box neutral">
-                <p class="stat-box-label">Top Artist</p>
-                <p id="statTopArtist" class="stat-box-value small-val"></p>
-              </div>
-              <div class="stat-box neutral">
-                <p class="stat-box-label">Achievements</p>
-                <p id="statAchievements" class="stat-box-value"></p>
-              </div>
-              <div class="stat-box neutral">
-                <p class="stat-box-label">Friends Count</p>
-                <p id="statFriends" class="stat-box-value"></p>
-              </div>
-              <div class="stat-box neutral">
-                <p class="stat-box-label">From</p>
-                <p id="statCountry" class="stat-box-value small-val"></p>
-              </div>
-              <div class="stat-box neutral">
-                <p class="stat-box-label">Avg Daily Listens</p>
-                <p id="statAvgListen" class="stat-box-value small-val"></p>
-              </div>
-            </div>
-
-            <button
-              id="roastButton"
-              class="btn-primary small roast-button"
-              type="button"
-            >
-              <span class="roast-button-label">Roast Me</span>
-            </button>
-          </div>
-
-          <!-- Daily Achievements -->
-          <div class="achievements-section">
-            <p class="section-label">Daily Achievements</p>
-            <h3 class="section-title">Reset every day</h3>
-            <div id="dailyAchievements" class="achievements-list"></div>
-            <a
-              id="dailyScrobbleCta"
-              class="btn-primary small daily-scrobble-cta d-none"
-              href="https://www.last.fm/about/trackmymusic"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Start Scrobbling
-            </a>
-          </div>
-
-          <!-- Lifetime Achievements -->
-          <div class="achievements-section">
-            <p class="section-label">Lifetime Achievements</p>
-            <h3 class="section-title">Permanent milestones</h3>
-            <div id="achievements" class="achievements-list"></div>
-            <a
-              id="compareButton"
-              class="btn-primary small compare-button"
-              href="compare.html"
-              style="margin-top: var(--spacing-lg); display: inline-block; text-decoration: none;"
-            >
-              Compare Yourself <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </main>
+              <a id="compareButton" class="arrow-link" href="compare.html">Compare yourself with a friend
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </section>
+          </main>
+        </div>
       </div>
     </div>
 
-    <!-- Achievement detail dialog (mobile: bottom sheet; desktop: centered modal) -->
-    <dialog
-      id="achievementModal"
-      class="ach-dialog"
-      aria-labelledby="achievementModalTitle"
-    >
-      <div class="ach-dialog-content">
-        <button
-          type="button"
-          class="ach-dialog-close"
-          aria-label="Close dialog"
-        >
-          &times;
+    <!-- Achievement detail -->
+    <dialog id="achievementModal" class="modal ach-modal" aria-labelledby="achievementModalTitle">
+      <div class="ach-modal-head">
+        <div class="ach-modal-badge">
+          <span class="badge-icon is-lg" id="achModalIcon"></span>
+          <span class="chip chip-unlocked ach-modal-unlocked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Unlocked</span>
+        </div>
+        <button type="button" class="modal-close ach-dialog-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
-        <p class="ach-dialog-status" data-status-chip></p>
-        <h2 class="ach-dialog-title" id="achievementModalTitle"></h2>
-        <p class="ach-dialog-requirement"></p>
+      </div>
+      <div class="ach-modal-body">
+        <div class="ach-modal-meta" data-status-chip></div>
+        <h2 class="modal-title" id="achievementModalTitle"></h2>
         <p class="ach-dialog-date"></p>
+        <div class="inset">
+          <span class="mono-label" id="achReqLabel">How to unlock</span>
+          <span class="ach-dialog-requirement"></span>
+        </div>
+        <div class="ach-modal-foot">
+          <span class="ach-xp" id="achModalXp"></span>
+          <span class="small" id="achModalFoot"></span>
+        </div>
       </div>
     </dialog>
 
-    <!-- Roast Me — consent dialog -->
-    <dialog
-      id="roastConsentDialog"
-      class="ach-dialog roast-consent-dialog"
-      aria-labelledby="roastConsentTitle"
-    >
-      <div class="ach-dialog-content">
-        <button
-          type="button"
-          class="ach-dialog-close"
-          aria-label="Close dialog"
-        >
-          &times;
-        </button>
-        <div class="tone-cards" role="radiogroup" aria-label="Roast intensity">
-          <button
-            type="button"
-            class="tone-card is-selected"
-            id="toneCardCasual"
-            role="radio"
-            aria-checked="true"
-          >
-            <span class="tone-card-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-            <span class="tone-card-icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></span>
-            <span class="tone-card-title">Casual</span>
-            <span class="tone-card-desc">Light jabs, keeps it fun</span>
-          </button>
-          <button
-            type="button"
-            class="tone-card"
-            id="toneCardSavage"
-            role="radio"
-            aria-checked="false"
-          >
-            <span class="tone-card-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-            <span class="tone-card-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
-            <span class="tone-card-title">Savage</span>
-            <span class="tone-card-desc">No mercy, full send</span>
-          </button>
+    <!-- Roast — consent -->
+    <dialog id="roastConsentDialog" class="modal roast-consent" aria-labelledby="roastConsentTitle">
+      <div class="modal-head">
+        <div class="section-copy">
+          <span class="eyebrow">Roast me</span>
+          <h2 class="modal-title" id="roastConsentTitle">Pick your heat</h2>
         </div>
-
-        <h2 class="ach-dialog-title" id="roastConsentTitle">
-          Roast Me: Your Consent
-        </h2>
-        <p class="ach-dialog-requirement">
-          We'll send the following public profile data to
-          <a
-            href="https://openrouter.ai/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            >OpenRouter</a
-          >
-          to generate your roast. Nothing private is shared. Those following
-          items are sent:
-        </p>
-        <ul class="roast-consent-list">
-          <li>Your Last.fm username</li>
-          <li>Your country</li>
-          <li>Total scrobbles, top artist, and unique artist count</li>
-          <li>Account age, average daily listens, and friend count</li>
-          <li>Your unlocked achievements</li>
+        <button type="button" class="modal-close ach-dialog-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="tone-cards" role="radiogroup" aria-label="Roast intensity">
+        <button type="button" class="tone-card is-selected" id="toneCardCasual" role="radio" aria-checked="true">
+          <span class="tone-card-top">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+            <span class="tone-radio" aria-hidden="true"></span>
+          </span>
+          <span class="tone-card-title">Casual</span>
+          <span class="tone-card-desc">Light jabs, keeps it fun</span>
+        </button>
+        <button type="button" class="tone-card" id="toneCardSavage" role="radio" aria-checked="false">
+          <span class="tone-card-top">
+            <svg class="tone-flame" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>
+            <span class="tone-radio" aria-hidden="true"></span>
+          </span>
+          <span class="tone-card-title">Savage</span>
+          <span class="tone-card-desc">No mercy, full send</span>
+        </button>
+      </div>
+      <div class="consent-copy">
+        <p>To write your roast, we send this <strong>public</strong> profile data to <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Nothing private is shared.</p>
+        <ul class="consent-list">
+          <li>Last.fm username</li>
+          <li>Country</li>
+          <li>Scrobbles &amp; all-time top artist</li>
+          <li>Unique artist count</li>
+          <li>Account age &amp; daily avg</li>
+          <li>Friend count</li>
+          <li class="is-wide">Top 50 artists this past year, with play counts</li>
+          <li class="is-wide">Your unlocked achievements</li>
         </ul>
-        <p class="roast-consent-note">
-          Roasts are generated by a third-party model (OpenRouter). The data
-          above is sent over the network, you may choose to <b>cancel</b> if you
-          are uncomfortable with this.
-        </p>
-        <div class="roast-consent-actions">
-          <button id="roastConsentCancel" class="btn-ghost small" type="button">
-            Cancel
-          </button>
-          <button
-            id="roastConsentConfirm"
-            class="btn-primary small"
-            type="button"
-          >
-            Roast Me
-          </button>
-        </div>
+        <p class="fine">Roasts are written by a third-party model via OpenRouter, and this data is sent over the network. Cancel if you’re not comfortable with that.</p>
       </div>
-    </dialog>
-
-    <!-- Roast Me — result dialog -->
-    <dialog
-      id="roastResultDialog"
-      class="ach-dialog roast-result-dialog"
-      aria-labelledby="roastResultTitle"
-    >
-      <div class="ach-dialog-content">
-        <button
-          type="button"
-          class="ach-dialog-close"
-          aria-label="Close dialog"
-        >
-          &times;
+      <div class="modal-actions">
+        <button id="roastConsentCancel" class="btn btn-soft" type="button">Cancel</button>
+        <button id="roastConsentConfirm" class="btn btn-accent" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>Agree &amp; roast me
         </button>
-        <h2 class="ach-dialog-title" id="roastResultTitle">Get roasted!</h2>
-        <p id="roastRemainingChip" class="ach-dialog-status roast-remaining-chip d-none"></p>
-        <p id="roastResultText" class="roast-result-text">Roasting…</p>
-        <div class="roast-result-actions">
-          <button
-            id="roastResultRetake"
-            class="btn-ghost small roast-retake-btn d-none"
-            type="button"
-          >
-            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
-            Retake
-          </button>
-          <button
-            id="roastResultShare"
-            class="btn-ghost small roast-share-btn d-none"
-            type="button"
-          >
-            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
-            Share this result
-          </button>
-          <button id="roastResultClose" class="btn-primary small" type="button">
-            Close
-          </button>
-        </div>
       </div>
     </dialog>
 
-    <!-- Roast Me — loading modal -->
-    <dialog
-      id="roastLoadingDialog"
-      class="ach-dialog roast-loading-dialog"
-      aria-labelledby="roastLoadingTitle"
-    >
-      <div class="roast-loading-content">
-        <div class="roast-loading-icon">
-          <svg width="32" height="32" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M2 12L6 6L9 9L14 3"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M10 3H14V7"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+    <!-- Roast — result -->
+    <dialog id="roastResultDialog" class="modal modal-night roast-result" aria-labelledby="roastResultTitle">
+      <div class="modal-head">
+        <div class="section-copy">
+          <h2 class="modal-title" id="roastResultTitle">You’ve been <em>roasted.</em></h2>
+          <div class="chip-row">
+            <span class="chip chip-light" id="roastToneChip"></span>
+            <span id="roastRemainingChip" class="chip chip-night roast-remaining-chip d-none"></span>
+          </div>
         </div>
-        <h2 class="roast-loading-title" id="roastLoadingTitle">
-          Roasting Your Profile…
-        </h2>
-        <p class="roast-loading-status" id="roastLoadingStatus">
-          Analyzing your scrobbles…
-        </p>
-        <div class="roast-loading-progress">
-          <div class="roast-loading-progress-fill" id="roastLoadingFill"></div>
-        </div>
+        <button type="button" id="roastResultClose" class="modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
+      <div class="night-inset quote-block">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p id="roastResultText" class="quote-text">Roasting…</p>
+      </div>
+      <div class="modal-actions is-split">
+        <button id="roastResultRetake" class="btn btn-night d-none" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Roast again
+        </button>
+        <button id="roastResultShare" class="btn btn-accent d-none" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this roast
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Roast — loading -->
+    <dialog id="roastLoadingDialog" class="modal roast-loading" aria-labelledby="roastLoadingTitle" aria-busy="true">
+      <div class="roast-loading-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>
+      </div>
+      <span class="chip chip-ink" id="roastLoadingTone"></span>
+      <h2 class="modal-title" id="roastLoadingTitle">Roasting your profile…</h2>
+      <p class="roast-loading-status" id="roastLoadingStatus">Analyzing your scrobbles…</p>
+      <div class="progress"><div class="progress-fill" id="roastLoadingFill"></div></div>
     </dialog>
 
     <script src="./tracking.js"></script>
     <script src="./achievements-data.js"></script>
     <script src="./config.js"></script>
-    <script src="./app.js?v=4"></script>
-    <script>
-      (function () {
-        var btn = document.getElementById("mobileMenuBtn");
-        var dropdown = document.getElementById("mobileMenuDropdown");
-        if (!btn || !dropdown || btn._mobileMenuBound) return;
-        btn._mobileMenuBound = true;
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          dropdown.classList.toggle("open");
-        });
-        document.addEventListener("click", function () {
-          dropdown.classList.remove("open");
-        });
-        dropdown.addEventListener("click", function (e) {
-          e.stopPropagation();
-        });
-      })();
-    </script>
+    <script src="./share-card.js?v=2"></script>
+    <script src="./app.js?v=9"></script>
 
     <footer class="page-footer page-footer-split">
       <p>
