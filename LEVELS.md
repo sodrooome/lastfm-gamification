@@ -166,5 +166,5 @@ progress_pct = (total_xp / MAX_XP) × 100
 | `backend/achievements.py` | XP calculation logic, level thresholds, helper functions |
 | `backend/main.py` | Calls `calculate_xp()`, returns XP data in API response |
 | `frontend/index.html` | Progress bar DOM structure, tooltip content |
-| `frontend/style.css` | Progress bar styling, tooltip styles |
+| `frontend/revamp.css` | Progress bar styling, tooltip styles |
 | `frontend/app.js` | Renders progress bar width and label from API data |

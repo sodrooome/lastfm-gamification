@@ -11,21 +11,20 @@
     <meta property="og:title" content="Terms and Conditions — tastecheck.me" />
     <meta property="og:description" content="Terms and conditions for using tastecheck.me." />
     <meta property="og:url" content="https://tastecheck.me/terms.html" />
-    <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+    <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+    <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Terms and Conditions — tastecheck.me" />
     <meta name="twitter:description" content="Terms and conditions for using tastecheck.me." />
-    <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-    <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+    <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./style.css" />
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./revamp.css?v=10" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,90 +40,84 @@
   </script>
   </head>
 
-  <body>
-  <div class="page-shell">
-  <div class="site-nav-wrap">
-    <header class="landing-nav">
-      <a href="./index.html" class="landing-logo">
-        <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-        <span class="logo-text">tastecheck.me</span>
+  <body class="rv">
+  <div class="shell shell-tight">
+    <header class="site-header">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
       </a>
-      <nav class="landing-nav-links has-support" aria-label="Primary">
+      <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav id="siteNav" class="site-nav" popover aria-label="Primary">
         <a href="./how-to.html">How it works</a>
         <a href="./compare.html">Compare</a>
         <a href="./about.html">About</a>
-        <a href="./support.html" class="nav-support" aria-label="Support">
-          <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-          <span class="nav-support-label">Support</span>
-        </a>
+        <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
       </nav>
     </header>
-  </div>
-    <div class="privacy-view">
-      <div class="privacy-card">
-        <div class="privacy-header">
-          <h1 class="privacy-title">Terms and Conditions</h1>
-          <p class="privacy-updated">Effective date: July 22, 2026</p>
-        </div>
-
-        <div class="privacy-content">
-          <h2 class="privacy-section-title">Acceptance of Terms</h2>
-          <p class="privacy-text">
+    <main class="card legal">
+      <header class="legal-head">
+        <span class="eyebrow">Legal</span>
+        <h1 class="h2">Terms and Conditions</h1>
+        <p class="mono-label">Effective date: July 22, 2026</p>
+      </header>
+      <div class="legal-body">
+          <h2>Acceptance of Terms</h2>
+          <p>
             By accessing and using tastecheck.me, you agree to be bound by
             these Terms and Conditions. If you do not agree with any part of
             these terms, you must not use this service.
           </p>
 
-          <h2 class="privacy-section-title">Description of Service</h2>
-          <p class="privacy-text">
+          <h2>Description of Service</h2>
+          <p>
             tastecheck.me is a web application that transforms your
             Last.fm listening data into gamified achievements and XP levels. We
             proxy data from the Last.fm API and present it in an interactive
             format.
           </p>
 
-          <h2 class="privacy-section-title">Last.fm API Usage</h2>
-          <p class="privacy-text">
+          <h2>Last.fm API Usage</h2>
+          <p>
             This service uses the Last.fm API to retrieve your listening data.
             By using this service, you authorize us to access your public
             Last.fm profile data. We do not store your Last.fm credentials.
           </p>
 
-          <h2 class="privacy-section-title">AI-Generated Content</h2>
-          <p class="privacy-text">
+          <h2>AI-Generated Content</h2>
+          <p>
             The "Roast Me" feature uses third-party AI services (OpenRouter) to
             generate personalized content based on your listening habits. This
             content is generated for entertainment purposes only and should not
             be taken seriously.
           </p>
 
-          <h2 class="privacy-section-title">User Responsibilities</h2>
-          <p class="privacy-text">
+          <h2>User Responsibilities</h2>
+          <p>
             You are responsible for ensuring that your use of this service
             complies with Last.fm's Terms of Service. You must not use this
             service to harass, abuse, or harm others.
           </p>
 
-          <h2 class="privacy-section-title">Third-Party Services</h2>
-          <p class="privacy-text">
+          <h2>Third-Party Services</h2>
+          <p>
             The Service relies on and links to third-party services, including:
           </p>
-          <ul class="privacy-list">
+          <ul>
             <li>
-              <strong>Last.fm</strong> — for listening data, via its public API.
+              <strong>Last.fm</strong>, for listening data, via its public API.
             </li>
-            <li><strong>OpenRouter</strong> — for generating roast content.</li>
-            <li><strong>Mixpanel</strong> — for anonymous analytics.</li>
+            <li><strong>OpenRouter</strong>, for generating roast content.</li>
+            <li><strong>Mixpanel</strong>, for anonymous analytics.</li>
           </ul>
-          <p class="privacy-text">
+          <p>
             We do not control these third parties and are not responsible for
             their content, availability, accuracy, or privacy practices. Your
             use of these third-party services (including Last.fm itself) is
             subject to their own terms and privacy policies.
           </p>
 
-          <h2 class="privacy-section-title">Content Disclaimer</h2>
-          <p class="privacy-text">
+          <h2>Content Disclaimer</h2>
+          <p>
             Achievements, stats, rankings, and roast text are generated
             automatically based on publicly available Last.fm data and are
             <b>provided for entertainment purposes only</b>. They may be inaccurate,
@@ -133,7 +126,7 @@
             professional advice of any kind.
           </p>
           <br>
-          <p class="privacy-text">
+          <p>
             The "Roast Me" feature generates humorous, informal commentary. It is
             not intended to be taken seriously, is not a reflection of our
             views, and should not be considered offensive commentary directed
@@ -141,34 +134,33 @@
             inappropriate, please contact us so we can review it.
           </p>
 
-          <h2 class="privacy-section-title">Intellectual Property</h2>
-          <p class="privacy-text">
+          <h2>Intellectual Property</h2>
+          <p>
             The Service's design, branding, original code, and achievement
             concepts are owned by Ryan Febriansyah, except where otherwise
             noted.
           </p>
           <br>
-          <p class="privacy-text">
+          <p>
             Last.fm data, logos, and trademarks remain the property of Last.fm /
             CBS Interactive Inc.
           </p>
           <br>
-          <p class="privacy-text">
+          <p>
             You retain no ownership over generated roast text or achievement
             cards beyond a personal, non-commercial license to share them (e.g.,
             on social media).
           </p>
 
-          <h2 class="privacy-section-title">Contact</h2>
-          <p class="privacy-text">
+          <h2>Contact</h2>
+          <p>
             For questions about these terms, reach out via the project's GitHub
             repository.
           </p>
-        </div>
-
-        <a href="./" class="btn-primary small privacy-cta" style="text-decoration: none;">Back to app</a>
       </div>
-    </div>
+    </main>
+  </div>
+  <script src="./tracking.js"></script>
   <footer class="page-footer page-footer-split">
     <p>
       <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
@@ -191,7 +183,5 @@
       </span>
     </p>
   </footer>
-  </div>
-    <script src="./tracking.js"></script>
-  </body>
+</body>
 </html>

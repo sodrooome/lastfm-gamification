@@ -12,20 +12,20 @@
   <meta property="og:title" content="Support tastecheck.me" />
   <meta property="og:description" content="tastecheck.me is free, has no ads and needs no login. Support it on Ko-fi to help cover the Last.fm API, AI roasts and server costs." />
   <meta property="og:url" content="https://tastecheck.me/support.html" />
-  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Support tastecheck.me" />
   <meta name="twitter:description" content="tastecheck.me is free, has no ads and needs no login. Support it on Ko-fi to help cover the Last.fm API, AI roasts and server costs." />
-  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./revamp.css?v=10" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,72 +41,56 @@
   </script>
 </head>
 
-<body>
-
-  <div class="site-nav-wrap">
-    <header class="landing-nav">
-      <a href="./index.html" class="landing-logo">
-        <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-        <span class="logo-text">tastecheck.me</span>
+<body class="rv">
+  <div class="shell support">
+    <header class="site-header">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
       </a>
-      <nav class="landing-nav-links has-support" aria-label="Primary">
+      <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav id="siteNav" class="site-nav" popover aria-label="Primary">
         <a href="./how-to.html">How it works</a>
         <a href="./compare.html">Compare</a>
         <a href="./about.html">About</a>
-        <a href="./support.html" class="nav-support" aria-current="page" aria-label="Support">
-          <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-          <span class="nav-support-label">Support</span>
-        </a>
+        <a href="./support.html" class="nav-support" aria-current="page"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
       </nav>
     </header>
-  </div>
 
-  <main class="support-page">
-
-    <!-- Hero + Where it goes (side by side on desktop, stacked below 900px) -->
+    <!-- Hero + where it goes (side by side, stacked under 900px) -->
     <section class="support-hero">
-      <div class="support-hero-main">
-        <span class="support-eyebrow">Support</span>
-        <h1 class="support-title">Keep the roasts<br /><em>coming.</em></h1>
-        <p class="support-tagline">tastecheck.me is free, has no ads and needs no login. It&rsquo;s built and paid for by one person.</p>
-        <div class="support-cta-row">
-          <a href="https://ko-fi.com/ryanatefoods" target="_blank" rel="noopener noreferrer" class="support-kofi-btn">
-            <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-            Support on Ko-fi
-          </a>
-          <a href="#ways" class="support-brush-link">
-            <span class="support-brush" aria-hidden="true"></span>
-            <span class="support-brush-text">Or help for free</span>
-          </a>
+      <div class="hero-main">
+        <span class="eyebrow">Support</span>
+        <h1 class="display">Keep the roasts<br /><em>coming.</em></h1>
+        <p class="lede is-serif">tastecheck.me is free, has no ads and needs no login. It&rsquo;s built and paid for by one person.</p>
+        <div class="support-cta">
+          <a href="https://ko-fi.com/ryanatefoods" target="_blank" rel="noopener noreferrer" class="btn btn-accent is-lg"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support on Ko-fi</a>
+          <a href="#ways" class="support-brush-link"><span class="support-brush" aria-hidden="true"></span><span class="support-brush-text">Or help for free</span></a>
         </div>
-        <p class="support-meta">One-off or monthly <span class="support-meta-dot">&middot;</span> no Ko-fi account needed</p>
+        <p class="mono-label eyebrow-accent">One-off or monthly &middot; no Ko-fi account needed</p>
       </div>
-
-      <div class="support-costs-wrap">
-        <span class="support-eyebrow">Where it goes</span>
-        <h2 class="support-section-title">Every dollar, accounted for.</h2>
-        <p class="support-section-desc">What it costs to run tastecheck.me each month.</p>
-        <div class="support-costs">
-          <div class="support-cost-card">
-            <div class="support-cost-head">
-              <span class="support-cost-icon accent"><i class="fa-brands fa-lastfm" aria-hidden="true"></i></span>
+      <div class="section-copy">
+        <span class="eyebrow">Where it goes</span>
+        <h2 class="h3 is-lg">Every dollar, accounted for.</h2>
+        <p class="small">What it costs to run tastecheck.me each month.</p>
+        <div class="cost-list">
+          <div class="card cost-card">
+            <div class="cost-head">
+              <span class="cost-icon is-accent"><i class="fa-brands fa-lastfm" aria-hidden="true"></i></span>
               <h3>Last.fm API Pro</h3>
-              <span class="support-cost-pill">New &middot; 1 Dec</span>
+              <span class="chip chip-accent">New &middot; 1 Dec</span>
             </div>
             <p>Every profile, badge and scrobble count comes from Last.fm. No API, no tastecheck.me.</p>
           </div>
-          <div class="support-cost-card offset">
-            <div class="support-cost-head">
-              <span class="support-cost-icon">
-                <svg width="15" height="22" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-              </span>
+          <div class="card cost-card is-offset">
+            <div class="cost-head">
+              <span class="cost-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg></span>
               <h3>AI roasts</h3>
             </div>
             <p>Every solo and joint roast is a paid call to an AI model through OpenRouter.</p>
           </div>
-          <div class="support-cost-card">
-            <div class="support-cost-head">
-              <span class="support-cost-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+          <div class="card cost-card">
+            <div class="cost-head">
+              <span class="cost-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
               <h3>Server &amp; domain</h3>
             </div>
             <p>The backend that crunches your scrobbles, plus tastecheck.me itself.</p>
@@ -115,106 +99,77 @@
       </div>
     </section>
 
-    <!-- The promise -->
-    <section class="support-section">
-      <span class="support-eyebrow">The promise</span>
-      <h2 class="support-section-title">Supporting is optional. Always.</h2>
-      <div class="support-promise-grid">
-        <div class="support-promise">
-          <i class="fa-solid fa-lock-open support-promise-icon" aria-hidden="true"></i>
-          <div>
-            <h3>Nothing gets locked</h3>
-            <p>Every badge, level, compare and roast stays free, whether you chip in or not.</p>
-          </div>
+    <section class="support-block">
+      <div class="section-copy">
+        <span class="eyebrow">The promise</span>
+        <h2 class="h2">Supporting is optional. <em>Always.</em></h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise">
+          <span class="tile-icon is-soft"><i class="fa-solid fa-lock-open" aria-hidden="true"></i></span>
+          <h3>Nothing gets locked</h3>
+          <p>Every badge, level, compare and roast stays free, whether you chip in or not.</p>
         </div>
-        <div class="support-promise">
-          <i class="fa-solid fa-ban support-promise-icon" aria-hidden="true"></i>
-          <div>
-            <h3>No ads, no popups</h3>
-            <p>You&rsquo;ll never be interrupted to ask for money. This page is the ask.</p>
-          </div>
+        <div class="promise">
+          <span class="tile-icon is-soft"><i class="fa-solid fa-ban" aria-hidden="true"></i></span>
+          <h3>No ads, no popups</h3>
+          <p>You&rsquo;ll never be interrupted to ask for money. This page is the ask.</p>
         </div>
-        <div class="support-promise">
-          <i class="fa-solid fa-receipt support-promise-icon" aria-hidden="true"></i>
-          <div>
-            <h3>Costs stay public</h3>
-            <p>If prices change, this page and the release notes change with them.</p>
-          </div>
+        <div class="promise">
+          <span class="tile-icon is-soft"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+          <h3>Costs stay public</h3>
+          <p>If prices change, this page and the release notes change with them.</p>
         </div>
       </div>
     </section>
 
-    <!-- Other ways to help -->
-    <section class="support-section" id="ways">
-      <span class="support-eyebrow">No money? No problem</span>
-      <h2 class="support-section-title">Other ways to help.</h2>
-      <div class="support-ways-grid">
-        <a href="./index.html" class="support-way">
-          <i class="fa-solid fa-arrow-up-from-bracket support-way-icon" aria-hidden="true"></i>
-          <div class="support-way-body">
-            <h3>Share your roast card</h3>
-            <p>Post it anywhere. Every new visitor helps.</p>
-            <span class="support-way-cta">Get roasted <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
-          <i class="fa-solid fa-arrow-right support-way-arrow" aria-hidden="true"></i>
+    <section class="support-block" id="ways">
+      <div class="section-copy">
+        <span class="eyebrow">No money? No problem</span>
+        <h2 class="h2">Other ways to <em>help.</em></h2>
+      </div>
+      <div class="feature-grid">
+        <a class="card feature" href="./index.html">
+          <span class="tile-icon"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+          <h3>Share your roast card</h3>
+          <p>Post it anywhere. Every new visitor helps.</p>
+          <span class="feature-cta">Get roasted</span>
         </a>
-        <a href="./compare.html" class="support-way">
-          <i class="fa-solid fa-circle-user support-way-icon" aria-hidden="true"></i>
-          <div class="support-way-body">
-            <h3>Drag a friend in</h3>
-            <p>Compare your taste and settle it once and for all.</p>
-            <span class="support-way-cta">Start a compare <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
-          <i class="fa-solid fa-arrow-right support-way-arrow" aria-hidden="true"></i>
+        <a class="card feature" href="./compare.html">
+          <span class="tile-icon"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></span>
+          <h3>Drag a friend in</h3>
+          <p>Compare your taste and settle it once and for all.</p>
+          <span class="feature-cta">Start a compare</span>
         </a>
-        <a href="https://github.com/sodrooome/lastfm-gamification/issues" target="_blank" rel="noopener noreferrer" class="support-way">
-          <i class="fa-brands fa-github support-way-icon" aria-hidden="true"></i>
-          <div class="support-way-body">
-            <h3>Report a bug</h3>
-            <p>Found something broken? Telling me is help too.</p>
-            <span class="support-way-cta">Open an issue on GitHub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
-          <i class="fa-solid fa-arrow-right support-way-arrow" aria-hidden="true"></i>
+        <a class="card feature" href="https://github.com/sodrooome/lastfm-gamification/issues" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+          <h3>Report a bug</h3>
+          <p>Found something broken? Telling me is help too.</p>
+          <span class="feature-cta">Open an issue on GitHub</span>
         </a>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="support-section">
-      <span class="support-eyebrow">Questions</span>
-      <div class="support-faq">
-        <div>
-          <h3>Do I need a Ko-fi account?</h3>
-          <p>No. You can pay by card or PayPal as a guest.</p>
-        </div>
-        <div>
-          <h3>One-off or monthly?</h3>
-          <p>Either. A single coffee covers a month of Last.fm API access.</p>
-        </div>
-        <div>
-          <h3>Do supporters get extra roasts?</h3>
-          <p>No. Everyone gets the same 3 a day. Your support keeps those 3 free.</p>
-        </div>
-        <div>
-          <h3>What if costs are covered?</h3>
-          <p>Anything extra goes into new achievements and features.</p>
-        </div>
+    <section class="support-block">
+      <div class="section-copy">
+        <span class="eyebrow">Questions</span>
+      </div>
+      <div class="faq-grid">
+        <div><h3 class="h3">Do I need a Ko-fi account?</h3><p class="body">No. You can pay by card or PayPal as a guest.</p></div>
+        <div><h3 class="h3">One-off or monthly?</h3><p class="body">Either. A single coffee covers a month of Last.fm API access.</p></div>
+        <div><h3 class="h3">Do supporters get extra roasts?</h3><p class="body">No. Everyone gets the same 3 a day. Your support keeps those 3 free.</p></div>
+        <div><h3 class="h3">What if costs are covered?</h3><p class="body">Anything extra goes into new achievements and features.</p></div>
       </div>
     </section>
 
-    <!-- Closing CTA -->
-    <section class="support-closing">
-      <div>
-        <p class="support-closing-title">One coffee = one month of Last.fm.</p>
-        <p class="support-closing-sub">Thank you for keeping tastecheck.me free.</p>
+    <section class="night-card support-closing">
+      <div class="section-copy">
+        <p class="h2">One coffee = one month of <em>Last.fm.</em></p>
+        <p class="body">Thank you for keeping tastecheck.me free.</p>
       </div>
-      <a href="https://ko-fi.com/ryanatefoods" target="_blank" rel="noopener noreferrer" class="support-kofi-btn coral">
-        <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-        Support on Ko-fi
-      </a>
+      <a href="https://ko-fi.com/ryanatefoods" target="_blank" rel="noopener noreferrer" class="btn btn-accent is-lg"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support on Ko-fi</a>
     </section>
-  </main>
-
+  </div>
   <script src="./tracking.js"></script>
   <footer class="page-footer page-footer-split">
     <p>

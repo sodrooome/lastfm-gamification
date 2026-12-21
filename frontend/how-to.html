@@ -12,20 +12,20 @@
   <meta property="og:title" content="Achievement Guide — tastecheck.me" />
   <meta property="og:description" content="Complete guide to Last.fm scrobble achievements: how to unlock all badges, earn XP, and level up your listening profile." />
   <meta property="og:url" content="https://tastecheck.me/how-to.html" />
-  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Achievement Guide — tastecheck.me" />
   <meta name="twitter:description" content="Complete guide to Last.fm scrobble achievements: how to unlock all badges, earn XP, and level up your listening profile." />
-  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./revamp.css?v=10" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,377 +41,184 @@
   </script>
 </head>
 
-<body>
-
-  <div class="site-nav-wrap">
-    <header class="landing-nav">
-      <a href="./index.html" class="landing-logo">
-        <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-        <span class="logo-text">tastecheck.me</span>
+<body class="rv">
+  <div class="shell shell-tight guide">
+    <header class="site-header">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
       </a>
-      <nav class="landing-nav-links has-support" aria-label="Primary">
+      <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav id="siteNav" class="site-nav" popover aria-label="Primary">
         <a href="./how-to.html" aria-current="page">How it works</a>
         <a href="./compare.html">Compare</a>
         <a href="./about.html">About</a>
-        <a href="./support.html" class="nav-support" aria-label="Support">
-          <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-          <span class="nav-support-label">Support</span>
-        </a>
+        <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
       </nav>
     </header>
-  </div>
 
-  <div class="guide-page editorial-page how-page">
-    <div class="guide-back">
-      <a class="back-link" href="./">Back to search</a>
-    </div>
-
-    <div class="guide-header">
-      <div class="about-eyebrow">How it works</div>
-      <h1>Achievement Guide</h1>
-      <p>How to unlock every achievement and level up your profile.</p>
-    </div>
-
-    <!-- Daily Achievements -->
-    <section class="guide-section">
-      <h2 class="guide-section-title">Daily Achievements</h2>
-      <p class="guide-section-desc">These reset every day. Scrobble today to start earning.</p>
-      <div class="guide-ach-list">
-        <div class="guide-row">
-          <span class="guide-row-idx">01</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Scrobble of the Day</span>
-            <span class="guide-row-desc">Scrobble at least 1 song today</span>
-          </div>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">02</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Having Fun with Yourself?</span>
-            <span class="guide-row-desc">Scrobble 100+ songs today</span>
-          </div>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">03</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">How about Take a Break</span>
-            <span class="guide-row-desc">Scrobble 1,000+ songs today</span>
-          </div>
-        </div>
+    <section class="hero guide-hero">
+      <div class="hero-main">
+        <span class="eyebrow">How it works</span>
+        <h1 class="display">Achievement <em>Guide</em></h1>
+        <p class="lede">How to unlock every achievement and level up your profile.</p>
       </div>
+      <aside class="card guide-summary">
+        <div class="guide-summary-row"><span class="mono-label">Lifetime</span><b>12</b></div>
+        <div class="guide-summary-row"><span class="mono-label">Daily</span><b>3</b></div>
+        <div class="guide-summary-row"><span class="mono-label">Levels</span><b>10</b></div>
+        <div class="guide-summary-row"><span class="mono-label">Max XP</span><b>2,585</b></div>
+      </aside>
     </section>
 
-    <!-- Lifetime Achievements -->
-    <section class="guide-section">
-      <h2 class="guide-section-title">Lifetime Achievements</h2>
-      <p class="guide-section-desc">Permanent milestones based on your overall listening history.</p>
-      <div class="guide-ach-list">
-        <div class="guide-row">
-          <span class="guide-row-idx">01</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Welcome to the Club, Folks!</span>
-            <span class="guide-row-desc">1+ total scrobbles</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">02</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">A New Journey Ahead</span>
-            <span class="guide-row-desc">1,000+ total scrobbles</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">03</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Obsessive Listener, Huh</span>
-            <span class="guide-row-desc">10,000+ total scrobbles</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">04</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Even AI Can't Stop Me</span>
-            <span class="guide-row-desc">100,000+ total scrobbles</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">05</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">No Life? Pure Life</span>
-            <span class="guide-row-desc">1,000,000+ total scrobbles</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">06</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Your Loved Ones</span>
-            <span class="guide-row-desc">1+ unique artists in your top artists</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">07</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Explorer</span>
-            <span class="guide-row-desc">100+ unique artists in your top artists</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">08</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">How About Touch Some Grass?</span>
-            <span class="guide-row-desc">1,000+ unique artists in your top artists</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">09</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Are You an Elitist or Identity Crisis?</span>
-            <span class="guide-row-desc">5,000+ unique artists in your top artists</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">10</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">LGTM</span>
-            <span class="guide-row-desc">10,000+ unique artists in your top artists</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">11</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">Spotify Wasn't Even Born Yet</span>
-            <span class="guide-row-desc">Account registered 10+ years ago</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
-        <div class="guide-row">
-          <span class="guide-row-idx">12</span>
-          <div class="guide-row-text">
-            <span class="guide-row-name">The Completion</span>
-            <span class="guide-row-desc">Profile has real name, image, and country set</span>
-          </div>
-          <span class="guide-row-xp">+150 XP</span>
-        </div>
+    <!-- Daily -->
+    <section class="guide-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">Daily achievements</span>
+        <h2 class="h2">Reset <em>every day.</em></h2>
+        <p class="body">Scrobble today to start earning. These don’t grant XP, just bragging rights.</p>
       </div>
+      <ol class="guide-daily">
+        <li class="card guide-daily-row"><span class="tile-icon is-soft"><i class="fa-solid fa-sun" aria-hidden="true"></i></span><div><h3>Scrobble of the Day</h3><p>Scrobble at least 1 song today</p></div><span class="badge-no">01</span></li>
+        <li class="card guide-daily-row"><span class="tile-icon is-soft"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span><div><h3>Having Fun with Yourself?</h3><p>Scrobble 100+ songs today</p></div><span class="badge-no">02</span></li>
+        <li class="card guide-daily-row"><span class="tile-icon is-soft"><i class="fa-solid fa-pause" aria-hidden="true"></i></span><div><h3>How about Take a Break</h3><p>Scrobble 1,000+ songs today</p></div><span class="badge-no">03</span></li>
+      </ol>
+    </section>
+
+    <!-- Lifetime -->
+    <section class="guide-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">Lifetime achievements</span>
+        <h2 class="h2">Permanent <em>milestones.</em></h2>
+        <p class="body">Based on your overall listening history. Each one is worth +150 XP.</p>
+      </div>
+      <ol class="guide-grid">
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></span><span class="badge-no">01</span></div><h3>Welcome to the Club, Folks!</h3><p>1+ total scrobbles</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><span class="badge-no">02</span></div><h3>A New Journey Ahead</h3><p>1,000+ total scrobbles</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span><span class="badge-no">03</span></div><h3>Obsessive Listener, Huh</h3><p>10,000+ total scrobbles</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span><span class="badge-no">04</span></div><h3>Even AI Can’t Stop Me</h3><p>100,000+ total scrobbles</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-infinity" aria-hidden="true"></i></span><span class="badge-no">05</span></div><h3>No Life? Pure Life</h3><p>1,000,000+ total scrobbles</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span><span class="badge-no">06</span></div><h3>Your Loved Ones</h3><p>1+ unique artists in your top artists</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span><span class="badge-no">07</span></div><h3>Explorer</h3><p>100+ unique artists in your top artists</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span><span class="badge-no">08</span></div><h3>How About Touch Some Grass?</h3><p>1,000+ unique artists in your top artists</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-mask" aria-hidden="true"></i></span><span class="badge-no">09</span></div><h3>Are You an Elitist or Identity Crisis?</h3><p>5,000+ unique artists in your top artists</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span class="badge-no">10</span></div><h3>LGTM</h3><p>10,000+ unique artists in your top artists</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span><span class="badge-no">11</span></div><h3>Spotify Wasn’t Even Born Yet</h3><p>Account registered 10+ years ago</p><span class="chip chip-soft">+150 XP</span></li>
+        <li class="card guide-ach"><div class="badge-card-top"><span class="tile-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span><span class="badge-no">12</span></div><h3>The Completion</h3><p>Profile has real name, image, and country set</p><span class="chip chip-soft">+150 XP</span></li>
+      </ol>
     </section>
 
     <!-- XP -->
-    <section class="guide-section">
-      <h2 class="guide-section-title">How XP is Calculated</h2>
-      <p class="guide-section-desc">Your total XP comes from four sources. Each tier below is cumulative.</p>
-
-      <div class="guide-xp-grid">
-
-        <div class="guide-card">
-          <h3 class="guide-card-title">Scrobbles XP</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:var(--spacing-sm)">Reaching a higher threshold
-            grants all lower tiers automatically.</p>
-          <table class="guide-table">
-            <thead>
-              <tr>
-                <th>Playcount</th>
-                <th>XP</th>
-              </tr>
-            </thead>
+    <section class="guide-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">XP</span>
+        <h2 class="h2">How XP is <em>calculated.</em></h2>
+        <p class="body">Your total XP comes from four sources. Each tier below is cumulative.</p>
+      </div>
+      <div class="xp-grid">
+        <div class="card xp-card">
+          <h3 class="h3">Scrobbles XP</h3>
+          <p class="small">Reaching a higher threshold grants all lower tiers automatically.</p>
+          <table class="rv-table">
+            <thead><tr><th>Playcount</th><th>XP</th></tr></thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td><strong>+5</strong></td>
-              </tr>
-              <tr>
-                <td>100</td>
-                <td><strong>+20</strong></td>
-              </tr>
-              <tr>
-                <td>1,000</td>
-                <td><strong>+40</strong></td>
-              </tr>
-              <tr>
-                <td>10,000</td>
-                <td><strong>+80</strong></td>
-              </tr>
-              <tr>
-                <td>100,000</td>
-                <td><strong>+180</strong></td>
-              </tr>
-              <tr>
-                <td>1,000,000</td>
-                <td><strong>+460</strong></td>
-              </tr>
+              <tr><td>1</td><td><b>+5</b></td></tr>
+              <tr><td>100</td><td><b>+20</b></td></tr>
+              <tr><td>1,000</td><td><b>+40</b></td></tr>
+              <tr><td>10,000</td><td><b>+80</b></td></tr>
+              <tr><td>100,000</td><td><b>+180</b></td></tr>
+              <tr><td>1,000,000</td><td><b>+460</b></td></tr>
             </tbody>
           </table>
-          <p style="font-size:13px;color:var(--muted);margin-top:var(--spacing-sm)"><strong>Example:</strong> 15,000
-            scrobbles → 5 + 20 + 40 + 80 = <strong>145 XP</strong></p>
+          <p class="inset small"><span><b>Example:</b> 15,000 scrobbles → 5 + 20 + 40 + 80 = <b>145 XP</b></span></p>
         </div>
-
-        <div class="guide-card">
-          <h3 class="guide-card-title">Unique Artists XP</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:var(--spacing-sm)">Based on distinct artists in your
-            listening history.</p>
-          <table class="guide-table">
-            <thead>
-              <tr>
-                <th>Unique Artists</th>
-                <th>XP</th>
-              </tr>
-            </thead>
+        <div class="card xp-card">
+          <h3 class="h3">Unique Artists XP</h3>
+          <p class="small">Based on distinct artists in your listening history.</p>
+          <table class="rv-table">
+            <thead><tr><th>Unique artists</th><th>XP</th></tr></thead>
             <tbody>
-              <tr>
-                <td>50</td>
-                <td><strong>+30</strong></td>
-              </tr>
-              <tr>
-                <td>100</td>
-                <td><strong>+60</strong></td>
-              </tr>
-              <tr>
-                <td>500</td>
-                <td><strong>+90</strong></td>
-              </tr>
-              <tr>
-                <td>1,000</td>
-                <td><strong>+120</strong></td>
-              </tr>
+              <tr><td>50</td><td><b>+30</b></td></tr>
+              <tr><td>100</td><td><b>+60</b></td></tr>
+              <tr><td>500</td><td><b>+90</b></td></tr>
+              <tr><td>1,000</td><td><b>+120</b></td></tr>
             </tbody>
           </table>
-          <p style="font-size:13px;color:var(--muted);margin-top:var(--spacing-sm)"><strong>Example:</strong> 750 unique
-            artists → 30 + 60 + 90 = <strong>180 XP</strong></p>
+          <p class="inset small"><span><b>Example:</b> 750 unique artists → 30 + 60 + 90 = <b>180 XP</b></span></p>
         </div>
-
-        <div class="guide-card">
-          <h3 class="guide-card-title">Achievements XP</h3>
-          <p style="font-size:13px;color:var(--muted)">Each unlocked achievement grants a flat <strong>150 XP</strong>.
-            With 12 lifetime achievements available, that's up to <strong>1,800 XP</strong> from achievements alone.</p>
+        <div class="xp-stack">
+        <div class="xp-card is-accent">
+          <span class="tile-icon is-glass"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+          <h3 class="h3">Achievements XP</h3>
+          <p>Each unlocked achievement grants a flat <b>150 XP</b>. With 12 lifetime achievements available, that’s up to <b>1,800 XP</b> from achievements alone.</p>
         </div>
-
-        <div class="guide-card">
-          <h3 class="guide-card-title">Bonus XP</h3>
-          <p style="font-size:13px;color:var(--muted)">
-            <strong>+150 XP</strong> for accounts registered <strong>10+ years ago</strong>.<br /><br />
-            <strong>+150 XP</strong> for a complete profile (real name, avatar, and country set).
-          </p>
+        <div class="night-card xp-card">
+          <span class="tile-icon is-accent"><i class="fa-solid fa-gift" aria-hidden="true"></i></span>
+          <h3 class="h3">Bonus XP</h3>
+          <p><b>+150 XP</b> for accounts registered <b>10+ years ago</b>.</p>
+          <p><b>+150 XP</b> for a complete profile (real name, avatar, and country set).</p>
         </div>
-
+        </div>
       </div>
     </section>
 
-    <!-- Level Thresholds -->
-    <section class="guide-section">
-      <h2 class="guide-section-title">Level Thresholds</h2>
-      <p class="guide-section-desc">Max level is 10 at 2,585 XP. XP requirements escalate to reward sustained
-        engagement.</p>
-      <div class="guide-card flush">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Level</th>
-              <th>Cumulative XP Required</th>
-              <th>XP from Previous</th>
-            </tr>
-          </thead>
+    <!-- Levels -->
+    <section class="guide-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">Level thresholds</span>
+        <h2 class="h2">Ten levels to <em>the top.</em></h2>
+        <p class="body">Max level is 10 at 2,585 XP. XP requirements escalate to reward sustained engagement.</p>
+      </div>
+      <div class="card level-card">
+        <table class="rv-table">
+          <thead><tr><th>Level</th><th>Cumulative XP</th><th>From previous</th></tr></thead>
           <tbody>
-            <tr>
-              <td><span class="guide-level-pill">Lv 1</span></td>
-              <td>0</td>
-              <td style="color:var(--muted)">—</td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 2</span></td>
-              <td>110</td>
-              <td><strong>+110</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 3</span></td>
-              <td>275</td>
-              <td><strong>+165</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 4</span></td>
-              <td>500</td>
-              <td><strong>+225</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 5</span></td>
-              <td>775</td>
-              <td><strong>+275</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 6</span></td>
-              <td>1,100</td>
-              <td><strong>+325</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 7</span></td>
-              <td>1,450</td>
-              <td><strong>+350</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 8</span></td>
-              <td>1,800</td>
-              <td><strong>+350</strong></td>
-            </tr>
-            <tr>
-              <td><span class="guide-level-pill">Lv 9</span></td>
-              <td>2,150</td>
-              <td><strong>+350</strong></td>
-            </tr>
-            <tr class="guide-level-max">
-              <td><span class="guide-level-pill">Lv 10</span></td>
-              <td>2,585</td>
-              <td><strong>+435</strong></td>
-            </tr>
+            <tr><td><span class="chip">Lv 1</span></td><td>0</td><td class="is-dim">—</td></tr>
+            <tr><td><span class="chip">Lv 2</span></td><td>110</td><td><b>+110</b></td></tr>
+            <tr><td><span class="chip">Lv 3</span></td><td>275</td><td><b>+165</b></td></tr>
+            <tr><td><span class="chip">Lv 4</span></td><td>500</td><td><b>+225</b></td></tr>
+            <tr><td><span class="chip">Lv 5</span></td><td>775</td><td><b>+275</b></td></tr>
+            <tr><td><span class="chip">Lv 6</span></td><td>1,100</td><td><b>+325</b></td></tr>
+            <tr><td><span class="chip">Lv 7</span></td><td>1,450</td><td><b>+350</b></td></tr>
+            <tr><td><span class="chip">Lv 8</span></td><td>1,800</td><td><b>+350</b></td></tr>
+            <tr><td><span class="chip">Lv 9</span></td><td>2,150</td><td><b>+350</b></td></tr>
+            <tr class="is-max"><td><span class="chip chip-accent">Lv 10</span></td><td>2,585</td><td><b>+435</b></td></tr>
           </tbody>
         </table>
       </div>
     </section>
-
   </div>
 
   <script src="./tracking.js"></script>
-  <script src="./achievements-data.js"></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const username = params.get("user");
-    if (username) {
-      document.querySelector(".back-link").href =
-        "./?user=" + encodeURIComponent(username);
-    }
+    (function () {
+      var username = new URLSearchParams(window.location.search).get("user");
+      if (username)
+        document.querySelector(".brand").href =
+          "./?user=" + encodeURIComponent(username);
+    })();
   </script>
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
 
   <footer class="page-footer page-footer-split">
-    <p>
-      <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
-        Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
-      </a>
-      <span class="footer-meta">
-        <span>© 2026 All Rights Reserved</span>
-        <span class="footer-divider">·</span>
-        <span class="footer-legal">
-          <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
+      <p>
+        <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
+          Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
+        </a>
+        <span class="footer-meta">
+          <span>© 2026 All Rights Reserved</span>
           <span class="footer-divider">·</span>
-          <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
-          <span class="footer-divider">·</span>
-          <a href="./support.html" class="footer-support">Support</a>
+          <span class="footer-legal">
+            <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
+            <span class="footer-divider">·</span>
+            <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
+            <span class="footer-divider">·</span>
+            <a href="./support.html" class="footer-support">Support</a>
+          </span>
         </span>
-      </span>
-    </p>
-  </footer>
+      </p>
+    </footer>
 </body>
-
 </html>

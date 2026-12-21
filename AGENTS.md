@@ -6,7 +6,8 @@
 
 - **Backend:** FastAPI (Python) — proxies Last.fm API, computes achievements and XP, generates AI roasts via OpenRouter
 - **Frontend:** Static SPA — vanilla HTML/CSS/JS, no build step, no frameworks
-- **Design:** Warm paper canvas, single ink + coral accent system (see DESIGN.md). The landing view and `compare.html` use the scoped "Refined Editorial" tokens (Newsreader serif, hairline structure) declared on `.landing-view, .compare-view`
+- **Design:** Warm paper canvas, cream and dark "night" cards, one coral accent; Fraunces serif display, JetBrains Mono labels, Inter body. One stylesheet (`frontend/revamp.css`) for every page, see DESIGN.md
+- **Mobile:** Flutter Android app in `mobile/` (search → profile → achievements → roast), see `mobile/README.md`
 
 ## Project Structure
 
@@ -33,7 +34,8 @@ lastfm-gamification/
 │   ├── about.html        # About page
 │   ├── support.html      # Support / Ko-fi donation page
 │   ├── privacy.html, terms.html, 404.html
-│   ├── style.css         # Design tokens, layout, components, responsive breakpoints
+│   ├── revamp.css        # The only stylesheet: tokens, components, every page (`body.rv`)
+│   ├── share-card.js     # Canvas kit for the solo + joint roast share PNGs
 │   ├── config.js         # Shared API_BASE resolution (loaded before app.js/compare.js)
 │   ├── app.js            # Main app: fetch API data, DOM rendering, roast dialogs, share card
 │   ├── compare.js        # Compare page logic + joint roast
@@ -44,6 +46,7 @@ lastfm-gamification/
 │   ├── package.json, package-lock.json
 │   ├── playwright.config.js
 │   └── tests/            # smoke-test.spec.js
+├── mobile/               # Flutter Android app (lib/main.dart, lib/profile_screen.dart, lib/api.dart)
 ├── screenshot/           # Desktop and mobile screenshots
 ├── DESIGN.md             # Design system documentation
 ├── LEVELS.md             # XP system documentation
@@ -125,28 +128,30 @@ npm run report    # opens the HTML report
 - `window.history.pushState` updates URL on successful load
 - Achievements are split by `type` field into daily and lifetime sections
 
-### Shareable Roast Card (`app.js`)
+### Shareable Roast Cards (`share-card.js`, `app.js`, `compare.js`)
 
-- After a successful (non-cached, non-error) roast, `#roastResultShare` appears in the result dialog and calls `shareRoastCard()` — entirely client-side, no backend endpoint involved
-- `buildShareCardCanvas(profileData, roastText)` draws a fixed 1080×1080 `<canvas>` reusing the sidebar's existing visual recipe (ink background, brand-red avatar ring, brand-red level pill, brand-red→ach-accent XP gradient) — `currentProfileData` (set in `_fetchAndRender`) supplies the stats, `lastRoastText` supplies the quote
-- The avatar image is loaded with `crossOrigin="anonymous"`; if Last.fm's CDN doesn't grant it, the load fails and the card falls back to a monogram (first letter of the username) instead of erroring — there is no backend proxy for this
-- The roast quote is a single fixed-width block with its own height budget (170px) — `fitRoastText()` shrinks the font step by step until the wrapped text fits, since roast length varies (bounded at 400 chars by `_clean_roast_output` in `backend/llm.py`)
-- Layout below the avatar/quote flows sequentially top-to-bottom (each element's y-position is computed from the one above it) rather than anchoring anything to a fixed distance from the canvas bottom — an earlier version anchored the footer to `size - 64` and it visually collided with the XP bar whenever the roast text was long enough to push content further down
-- Export uses `navigator.share` with the generated PNG `File` when the browser supports sharing files, falling back to a synthetic `<a download>` click otherwise
+- After a successful roast, the share button in the result dialog (solo, `app.js`) or on the joint-roast card (`compare.js`) builds a 1080×1080 PNG entirely client-side — no backend endpoint involved
+- `share-card.js` is the shared drawing kit (loaded before `app.js`/`compare.js`): `scStartCard()` (night background + brand row), `scAvatar()`, `scName()`, `scChip()`, `scQuote()`, `scStats()`, `scSegBar()`, `scFooter()`, `scShareCanvas()`. `buildShareCardCanvas()` and `buildJointShareCardCanvas()` only compose these
+- The look follows the revamp night card: `--night` background, coral avatar ring and pill, Fraunces serif name and italic quote, JetBrains Mono figures and labels, 12-segment XP bar. Colors live in the `SC` object and must be kept in sync with `revamp.css` by hand
+- `scLoadFonts()` awaits the web fonts first, since canvas silently falls back to system fonts that aren't loaded yet
+- The avatar is loaded with `crossOrigin="anonymous"`; if Last.fm's CDN refuses, the card draws a serif monogram instead — there is no backend proxy
+- `scQuote()` shrinks the font step by step until the roast fits its height budget, and returns where it ended; everything below flows from that y rather than being anchored to the canvas bottom (an earlier anchored footer collided with long roasts)
+- `scShareCanvas()` uses `navigator.share` with the PNG when the browser can share files, else a synthetic `<a download>` click
 
 ### HTML
 
 - Uses `id` attributes for JS targeting
 - Sections toggled via `d-none` class
-- Achievement containers: `#dailyAchievements`, `#achievements`
+- Achievement containers: `#dailyAchievements`, `#achievements` (unlocked tiles), `#achievementsLocked` (still-locked rows)
+- Every page: `<body class="rv">` > `.shell` > `header.site-header`, then sections; the shared `page-footer` follows the shell
 
-### CSS (`style.css`)
+### CSS (`revamp.css`)
 
-- Design tokens defined as CSS custom properties
-- 4px-based spacing system
-- Responsive breakpoints for mobile/tablet/desktop
-- Achievement badges use `.badge-card` and `.badge-card.locked` states
-- Follows DESIGN.md conventions: hairline borders, no shadows, Inter Display font
+- Single stylesheet for every page; each page's `<body>` has class `rv` and links `revamp.css?v=N` (bump `N` on every page together when the file changes)
+- Tokens are CSS custom properties in `:root` (paper/card/ink, `--night*` dark surfaces, `--accent*` coral)
+- Build pages from the shared parts first (`shell`, `site-header`, `eyebrow`, `display`/`h2`/`h3`, `card`, `night-card`, `chip`, `btn`, `feature-grid`), then add a short page section at the end of the file
+- Breakpoints: 900px (tablet) and 640px (mobile)
+- `share-card.js` mirrors the night-card tokens for the canvas share images; keep them in sync by hand
 
 ## Development Guidelines
 
@@ -170,12 +175,12 @@ Get API credentials at https://www.last.fm/api/account/create. Since 1 December 
 ### Design System
 
 Follow DESIGN.md for all UI changes. Key principles:
-- White canvas, dark ink type, generous whitespace
-- Near-black primary CTA with white text
-- Hairline borders instead of shadows
-- 4px-based spacing
-- Inter Display font family
-- Zero-shadow elevation model
+- Paper background, cream `card` and dark `night-card` surfaces, 24px corners
+- One coral accent (`--accent`); small coral text on paper uses `--accent-text`
+- Fraunces serif for headings and quotes (at most one coral-underlined word per heading; italic only for roast quotes), JetBrains Mono for labels and numbers, Inter for body
+- Pill-shaped buttons, chips and nav; `btn-accent` is the primary action
+- No borders around cards; separate with tint or the soft warm shadows
+- Reuse shared components before adding page-specific CSS
 
 ### XP and Achievement System
 

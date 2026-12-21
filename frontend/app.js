@@ -21,15 +21,19 @@ var roastStatusIdx = 0;
 const SOCIAL_PROOF_SEARCHED = 330;
 const SOCIAL_PROOF_ROASTED = 210;
 
+// The same listener roasted both ways; the hero card alternates the two.
 const HERO_EXAMPLES = [
   {
-    text: "5,909 scrobbles in over two years? That’s barely 8 songs a day. Did you just discover music last week? DAY6 as your top artist with only 662 unique artists screams \"stuck in a K-hole,\" not \"explorer.\" Your \"loved ones\" are probably just your mom.",
+    casual: "5,909 scrobbles in two years is about 8 songs a day, so basically one commute. DAY6 has clearly claimed the window seat, and the other 661 artists are just hoping you’ll take the long way home.",
+    savage: "5,909 scrobbles in over two years? That’s barely 8 songs a day. Did you just discover music last week? DAY6 as your top artist with only 662 unique artists screams \"stuck in a K-hole,\" not \"explorer.\" Your \"loved ones\" are probably just your mom.",
   },
   {
-    text: "30,000 scrobbles in 2.5 years, mostly Slipknot? You're not \"obsessive,\" you're a sonic masochist. 431 unique artists? That's not exploring, that's barely dipping a toe outside your angsty comfort zone. And with three friends, I'm guessing they're all just as committed to their nü-metal induced hearing loss.",
+    casual: "30,000 scrobbles in 2.5 years and Slipknot still gets first pick? Your neighbors know every chorus by now. 431 artists made the guest list, but we all know who’s headlining. Your three friends deserve earplugs and a thank-you card.",
+    savage: "30,000 scrobbles in 2.5 years, mostly Slipknot? You're not \"obsessive,\" you're a sonic masochist. 431 unique artists? That's not exploring, that's barely dipping a toe outside your angsty comfort zone. And with three friends, I'm guessing they're all just as committed to their nü-metal induced hearing loss.",
   },
   {
-    text: "34,752 scrobbles in 13 years are a testament to chronic underachievement, averaging a pathetic 7 songs daily. Counterparts as your top artist isn't a personality, it's a beige wall. You have \"Obsessive Listener\" and \"Explorer\" achievements, yet only 750 unique artists? That's not exploring, that's just circling the same five blocks",
+    casual: "13 years, 34,752 scrobbles, and Counterparts is still on top. Most marriages get less commitment. You did meet 750 artists along the way, and we’re sure they were all very nice.",
+    savage: "34,752 scrobbles in 13 years are a testament to chronic underachievement, averaging a pathetic 7 songs daily. Counterparts as your top artist isn't a personality, it's a beige wall. You have \"Obsessive Listener\" and \"Explorer\" achievements, yet only 750 unique artists? That's not exploring, that's just circling the same five blocks",
   },
 ];
 
@@ -201,21 +205,16 @@ function renderProfile(data) {
 
   // ── Username ──
   document.getElementById("username").innerText = data.username;
-  document.getElementById("statsTitle").innerText =
-    data.username + " Listening Stats";
+  document.getElementById("statsTitle").innerText = "Listening stats";
 
   // ── Level ──
-  const levelText = `Level ${data.level}`;
-  document.getElementById("level").innerText = levelText;
-  document.getElementById("statsLevel").innerText = levelText;
+  document.getElementById("level").innerText = `Level ${data.level}`;
   document.getElementById("statsProgress").innerText =
     data.level === 10
-      ? "Max level — 100% complete"
-      : `${Math.round(data.progress_pct)}% to Level ${data.level + 1}`;
+      ? "Max level"
+      : `${Math.round(data.progress_pct)}% to Lv ${data.level + 1}`;
 
   document.getElementById("progressFill").style.width = `${data.progress_pct}%`;
-  document.getElementById("statsProgressFill").style.width =
-    `${data.progress_pct}%`;
   document.getElementById("progressLabel").innerText =
     `${data.current_xp} / ${data.max_xp} XP`;
 
@@ -224,11 +223,13 @@ function renderProfile(data) {
   document.getElementById("statScrobbles").innerText = scrobblesFormatted;
 
   document.getElementById("statTopArtist").innerText = data.top_artist;
-
+  // Last.fm sends the string "None" when no country is set
   document.getElementById("statCountry").innerText =
     data.country && data.country !== "None" ? data.country : "-";
-  document.getElementById("statAvgListen").innerText =
-    Math.round(data.average_listen) + " songs / day";
+
+  document.getElementById("statAvgListen").innerText = Math.round(
+    data.average_listen,
+  );
 
   // ── Joined date ──
   if (data.joined_date) {
@@ -274,16 +275,19 @@ function renderProfile(data) {
   const daily = data.achievements.filter((a) => a.type === "daily");
   const lifetime = data.achievements.filter((a) => a.type === "lifetime");
 
-  document.getElementById("statAchievements").innerText = lifetime.filter(
-    (a) => a.unlocked,
-  ).length;
+  const lifetimeUnlocked = lifetime.filter((a) => a.unlocked).length;
+  document.getElementById("statAchievements").innerText = lifetimeUnlocked;
+  document.getElementById("lifetimeTotal").innerText = lifetime.length;
+  const bar = document.getElementById("lifetimeBar");
+  bar.style.setProperty("--segs", lifetime.length || 1);
+  bar.innerHTML = lifetime
+    .map((_, i) => `<span${i < lifetimeUnlocked ? ' class="on"' : ""}></span>`)
+    .join("");
+  document.getElementById("dailyCount").innerText =
+    `${daily.filter((a) => a.unlocked).length} / ${daily.length}`;
   document.getElementById("statFriends").innerText = data.friend_count;
 
-  /* unused code but might be useful later */
-  // document.getElementById("statDaily").innerText =
-  //   daily.filter((a) => a.unlocked).length;
-
-  renderAchievements("dailyAchievements", daily);
+  renderDailyAchievements(daily);
   // Show "Start Scrobbling" CTA only when every daily achievement is locked
   const allDailyLocked = daily.length > 0 && daily.every((a) => !a.unlocked);
   toggle("dailyScrobbleCta", allDailyLocked);
@@ -295,17 +299,12 @@ function renderProfile(data) {
         if (window.analytics) window.analytics.trackStartScrobblingClicked();
       });
   }
-  renderAchievements("achievements", lifetime);
+  renderLifetimeAchievements(lifetime);
 
   // ── How-it-works link ──
   const howLink = document.getElementById("dashHowLink");
   if (howLink) {
     howLink.href = "how-to.html?user=" + encodeURIComponent(data.username);
-  }
-  const mobileHowLink = document.getElementById("mobileMenuHowLink");
-  if (mobileHowLink) {
-    mobileHowLink.href =
-      "how-to.html?user=" + encodeURIComponent(data.username);
   }
 }
 
@@ -333,72 +332,70 @@ function achievementIcon(name) {
   return `<i class="${iconClass}" aria-hidden="true"></i>`;
 }
 
-// ─── Achievement row renderer ──────────────────────────────────
+// ─── Achievement renderers ─────────────────────────────────────
 
-function renderAchievements(containerId, list) {
-  const container = document.getElementById(containerId);
+const LOCK_SVG =
+  '<svg class="ach-row-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" role="img" aria-label="Locked"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
+function _achIconHtml(a) {
+  return (
+    a.icon ||
+    achievementIcon(a.name) ||
+    `<i class="fa-solid fa-star" aria-hidden="true"></i>`
+  );
+}
+
+// Compact row (daily list + "still locked" grid).
+function _achRow(a, no) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = `ach-row ${a.unlocked ? "is-unlocked" : "is-locked"}`;
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.innerHTML = `${_achIconHtml(a)}<span class="ach-row-name">${escapeHtml(a.name)}</span>${a.unlocked ? "" : LOCK_SVG}`;
+  btn.addEventListener("click", () => openAchievementModal(a, btn, no));
+  return btn;
+}
+
+function renderDailyAchievements(list) {
+  const container = document.getElementById("dailyAchievements");
   container.innerHTML = "";
+  list.forEach((a, i) => container.appendChild(_achRow(a, i + 1)));
+  if (list.length === 0)
+    container.innerHTML = `<p class="small">No daily achievements.</p>`;
+}
 
+// Unlocked → big accent tiles; locked → compact rows under "Still locked".
+function renderLifetimeAchievements(list) {
+  const unlockedEl = document.getElementById("achievements");
+  const lockedEl = document.getElementById("achievementsLocked");
+  unlockedEl.innerHTML = "";
+  lockedEl.innerHTML = "";
+
+  let lockedCount = 0;
   list.forEach((a, i) => {
-    const row = document.createElement("div");
-    row.className = `ach-row ${a.unlocked ? "ach-unlocked" : "ach-locked"}`;
-    row.classList.add("is-clickable");
-    row.setAttribute("role", "button");
-    row.setAttribute("tabindex", "0");
-    row.setAttribute("aria-haspopup", "dialog");
-    row.addEventListener("click", () => openAchievementModal(a, row));
-    row.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openAchievementModal(a, row);
-      }
-    });
-
-    const iconSvg =
-      a.icon ||
-      achievementIcon(a.name) ||
-      `<i class="fa-solid fa-star" aria-hidden="true"></i>`;
-
-    // Unlock date line
-    let unlockedLine = "";
-    if (a.unlocked && a.unlocked_date) {
-      const d = new Date(a.unlocked_date);
-      unlockedLine = !isNaN(d)
-        ? `<span class="ach-date">Unlocked on ${d.toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}</span>`
-        : `<span class="ach-date">Unlocked</span>`;
-    } else if (a.unlocked) {
-      unlockedLine = `<span class="ach-date">Unlocked</span>`;
+    const no = i + 1;
+    if (!a.unlocked) {
+      lockedCount++;
+      lockedEl.appendChild(_achRow(a, no));
+      return;
     }
-
-    // Daily achievements grant 0 XP (see backend/achievements.py calculate_xp,
-    // which only counts type !== "daily") — only lifetime rows get a tag.
-    const xpTag =
-      a.type === "lifetime"
-        ? `<span class="ach-xp">+150 XP</span>`
-        : `<span class="ach-status">${a.unlocked ? "unlocked" : "locked"}</span>`;
-    const idx = String(i + 1).padStart(2, "0");
-
-    row.innerHTML = `
-      <span class="ach-idx">${idx}</span>
-      <div class="ach-icon-wrap">${iconSvg}</div>
-      <div class="ach-text">
-        <p class="ach-name">${escapeHtml(a.name)}</p>
-        <p class="ach-desc">${escapeHtml(a.description) || ""}</p>
-        ${unlockedLine}
-      </div>
-      ${xpTag}
-    `;
-
-    container.appendChild(row);
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "ach-tile";
+    tile.setAttribute("aria-haspopup", "dialog");
+    tile.innerHTML = `
+      <span class="badge-card-top">
+        <span class="badge-icon">${_achIconHtml(a)}</span>
+        <span class="badge-no">${String(no).padStart(2, "0")}</span>
+      </span>
+      <h3>${escapeHtml(a.name)}</h3>`;
+    tile.addEventListener("click", () => openAchievementModal(a, tile, no));
+    unlockedEl.appendChild(tile);
   });
 
-  if (list.length === 0) {
-    container.innerHTML = `<p class="ach-empty">No achievements in this category.</p>`;
-  }
+  document.getElementById("lockedLabel").textContent =
+    `Still locked · ${lockedCount}`;
+  toggle("lockedBlock", lockedCount > 0);
 }
 
 // ─── Achievement detail dialog (mobile: bottom sheet, desktop: modal) ───
@@ -408,6 +405,10 @@ const ACH_DIALOG_TITLE = document.getElementById("achievementModalTitle");
 const ACH_DIALOG_REQ = ACH_DIALOG.querySelector(".ach-dialog-requirement");
 const ACH_DIALOG_DATE = ACH_DIALOG.querySelector(".ach-dialog-date");
 const ACH_DIALOG_STATUS = ACH_DIALOG.querySelector("[data-status-chip]");
+const ACH_DIALOG_ICON = document.getElementById("achModalIcon");
+const ACH_DIALOG_REQ_LABEL = document.getElementById("achReqLabel");
+const ACH_DIALOG_XP = document.getElementById("achModalXp");
+const ACH_DIALOG_FOOT = document.getElementById("achModalFoot");
 const ACH_DIALOG_CLOSE_BTN = ACH_DIALOG.querySelector(".ach-dialog-close");
 
 // Two-tier locked tease: default phrase for locked lifetime achievements,
@@ -428,7 +429,7 @@ const DEFAULT_LOCKED_TEASE = "Do you think you can make it?";
 
 let achDialogReturnFocus = null;
 
-function openAchievementModal(ach, triggerEl) {
+function openAchievementModal(ach, triggerEl, no) {
   if (window.analytics)
     window.analytics.trackAchievementDialogOpened(
       ach.name,
@@ -443,10 +444,34 @@ function openAchievementModal(ach, triggerEl) {
   ACH_DIALOG_TITLE.textContent = ach.name;
   ACH_DIALOG_REQ.textContent = description;
 
-  ACH_DIALOG_STATUS.textContent = ach.unlocked ? "Unlocked" : "Locked";
-  ACH_DIALOG_STATUS.classList.toggle("is-unlocked", ach.unlocked);
-  ACH_DIALOG_STATUS.classList.toggle("is-locked", !ach.unlocked);
-  ACH_DIALOG_DATE.classList.toggle("is-unlocked", !!ach.unlocked);
+  const isDaily = ach.type === "daily";
+  const typeLabel = isDaily ? "Daily · resets each day" : "Lifetime";
+  ACH_DIALOG.classList.toggle("is-unlocked", !!ach.unlocked);
+  ACH_DIALOG_ICON.innerHTML = _achIconHtml(ach);
+  ACH_DIALOG_ICON.classList.toggle("is-locked", !ach.unlocked);
+  ACH_DIALOG_STATUS.innerHTML = ach.unlocked
+    ? `<span class="mono-label">${isDaily ? "Daily" : "Lifetime"}${no ? ` · No.${String(no).padStart(2, "0")}` : ""}</span>`
+    : `<span class="chip">Locked</span><span class="chip">${typeLabel}</span>`;
+  ACH_DIALOG_REQ_LABEL.textContent = ach.unlocked
+    ? "How you earned it"
+    : "How to unlock";
+
+  // Daily achievements grant 0 XP (backend calculate_xp skips type "daily").
+  ACH_DIALOG_XP.textContent = isDaily
+    ? ""
+    : ach.unlocked
+      ? "+150 XP earned"
+      : "+150 XP on unlock";
+  ACH_DIALOG_XP.classList.toggle("d-none", isDaily);
+  const lifetime = (currentProfileData?.achievements || []).filter(
+    (a) => a.type === "lifetime",
+  );
+  ACH_DIALOG_FOOT.innerHTML =
+    ach.unlocked && !isDaily && lifetime.length
+      ? `${lifetime.filter((a) => a.unlocked).length} of ${lifetime.length} collected`
+      : !ach.unlocked && isDaily
+        ? `<a class="text-link" href="https://www.last.fm/about/trackmymusic" target="_blank" rel="noopener noreferrer">Start scrobbling</a>`
+        : "";
 
   if (ach.unlocked && ach.unlocked_date) {
     const d = new Date(ach.unlocked_date);
@@ -583,9 +608,6 @@ async function confirmRoast() {
   if (!_roastResultBound) {
     _roastResultBound = true;
     closeBtn.addEventListener("click", () => resultDialog.close());
-    const innerClose = resultDialog.querySelector(".ach-dialog-close");
-    if (innerClose)
-      innerClose.addEventListener("click", () => resultDialog.close());
     resultDialog.addEventListener("click", (e) => {
       if (e.target === resultDialog) resultDialog.close();
     });
@@ -594,6 +616,10 @@ async function confirmRoast() {
     // already consented once this session.
     if (retakeBtn) retakeBtn.addEventListener("click", confirmRoast);
   }
+
+  const toneLabel = selectedRoastTone === "savage" ? "Savage" : "Casual";
+  document.getElementById("roastToneChip").textContent = toneLabel;
+  document.getElementById("roastLoadingTone").textContent = `${toneLabel} mode`;
 
   resultText.textContent = "Roasting…";
   closeBtn.disabled = true;
@@ -676,277 +702,32 @@ async function confirmRoast() {
   }
 }
 
-// ─── Share Card (client-side canvas export) ─────────────────────
-
-const SHARE_CARD_SIZE = 1080;
-const SHARE_CARD_INK = "#181d26";
-const SHARE_CARD_BRAND_RED = "#e8503a";
-const SHARE_CARD_ACH_ACCENT = "#d9291c";
-const FALLBACK_AVATAR_URL =
-  "https://lastfm.freetls.fastly.net/i/u/avatar170s/818148bf682d429dc215c1705eb27b98.png";
-
-function loadImage(src, crossOrigin) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    if (crossOrigin) img.crossOrigin = crossOrigin;
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
-    img.src = src;
-  });
-}
-
-// Draws `img` into the x/y/w/h box, cropping (not stretching) to cover it —
-// same behavior as CSS `object-fit: cover`.
-function drawImageCover(ctx, img, x, y, w, h) {
-  const imgRatio = img.width / img.height;
-  const boxRatio = w / h;
-  let sx, sy, sw, sh;
-  if (imgRatio > boxRatio) {
-    sh = img.height;
-    sw = sh * boxRatio;
-    sx = (img.width - sw) / 2;
-    sy = 0;
-  } else {
-    sw = img.width;
-    sh = sw / boxRatio;
-    sx = 0;
-    sy = (img.height - sh) / 2;
-  }
-  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-}
-
-function wrapCanvasText(ctx, text, maxWidth) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let line = "";
-  for (const word of words) {
-    const test = line ? `${line} ${word}` : word;
-    if (line && ctx.measureText(test).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = test;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-// Shrinks the font size step by step until the roast quote fits within
-// maxHeight — roast length varies a lot, so this keeps long roasts legible
-// instead of overflowing the card.
-function fitRoastText(ctx, text, maxWidth, maxHeight) {
-  let fontSize = 42;
-  const minFontSize = 22;
-  let lines, lineHeight;
-  do {
-    ctx.font = `400 ${fontSize}px "DM Sans", sans-serif`;
-    lines = wrapCanvasText(ctx, text, maxWidth);
-    lineHeight = fontSize * 1.35;
-    if (lines.length * lineHeight <= maxHeight || fontSize <= minFontSize)
-      break;
-    fontSize -= 2;
-  } while (true);
-  return { fontSize, lines, lineHeight };
-}
+// ─── Share Card (client-side canvas export, drawn with share-card.js) ───
 
 async function buildShareCardCanvas(profileData, roastText) {
-  const size = SHARE_CARD_SIZE;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  const { canvas, ctx } = await scStartCard("Roast");
+  const cx = SC.size / 2;
 
-  ctx.fillStyle = SHARE_CARD_INK;
-  ctx.fillRect(0, 0, size, size);
+  await scAvatar(ctx, profileData, cx, 250, 80);
+  scName(ctx, profileData.username, cx, 390, 820, 52);
+  scChip(ctx, `Level ${profileData.level}`, cx, 450);
 
-  // ── Brand row (same-origin asset, no CORS concern) ──
-  try {
-    const logo = await loadImage("/assets/icon-180.png");
-    ctx.drawImage(logo, 96, 64, 30, 30);
-  } catch (err) {
-    console.error(err);
-  }
-  ctx.fillStyle = "#ffffff";
-  ctx.font = '500 20px "DM Sans", sans-serif';
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText("tastecheck.me", 136, 79);
+  const quoteEnd = scQuote(ctx, roastText, 500, 210);
 
-  const centerX = size / 2;
-
-  // ── Avatar (cross-origin — falls back to a monogram if it can't load) ──
-  const avatarCenterY = 260;
-  const avatarRadius = 84;
-  let avatarImg = null;
-  try {
-    avatarImg = await loadImage(
-      profileData.profile_image || FALLBACK_AVATAR_URL,
-      "anonymous",
-    );
-  } catch (err) {
-    avatarImg = null;
-  }
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(centerX, avatarCenterY, avatarRadius, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  if (avatarImg) {
-    drawImageCover(
-      ctx,
-      avatarImg,
-      centerX - avatarRadius,
-      avatarCenterY - avatarRadius,
-      avatarRadius * 2,
-      avatarRadius * 2,
-    );
-  } else {
-    ctx.fillStyle = "rgba(255,255,255,0.15)";
-    ctx.fillRect(
-      centerX - avatarRadius,
-      avatarCenterY - avatarRadius,
-      avatarRadius * 2,
-      avatarRadius * 2,
-    );
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '600 72px "DM Sans", sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(
-      (profileData.username || "?").charAt(0).toUpperCase(),
-      centerX,
-      avatarCenterY,
-    );
-  }
-  ctx.restore();
-
-  ctx.beginPath();
-  ctx.arc(centerX, avatarCenterY, avatarRadius + 2.5, 0, Math.PI * 2);
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = SHARE_CARD_BRAND_RED;
-  ctx.stroke();
-
-  // ── Username + level pill ──
-  ctx.fillStyle = "#ffffff";
-  ctx.font = '500 38px "DM Sans", sans-serif';
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const usernameY = avatarCenterY + avatarRadius + 46;
-  ctx.fillText(profileData.username || "", centerX, usernameY);
-
-  const levelText = `Level ${profileData.level}`;
-  ctx.font = '500 16px "DM Sans", sans-serif';
-  const levelPillW = ctx.measureText(levelText).width + 40;
-  const levelPillY = usernameY + 48;
-  ctx.fillStyle = SHARE_CARD_BRAND_RED;
-  const pillRadius = 16;
-  const pillX = centerX - levelPillW / 2;
-  const pillTop = levelPillY - pillRadius;
-  ctx.beginPath();
-  ctx.roundRect(pillX, pillTop, levelPillW, pillRadius * 2, pillRadius);
-  ctx.fill();
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(levelText, centerX, levelPillY);
-
-  // ── Roast quote ──
-  const quoteMaxWidth = 860;
-  const quoteTop = levelPillY + 160;
-  ctx.font = "600 100px Georgia, 'Times New Roman', serif";
-  ctx.fillStyle = SHARE_CARD_ACH_ACCENT;
-  ctx.globalAlpha = 0.9;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText("“", centerX, quoteTop);
-  ctx.globalAlpha = 1;
-
-  const { fontSize, lines, lineHeight } = fitRoastText(
+  const statsY = quoteEnd + 56;
+  scStats(
     ctx,
-    roastText,
-    quoteMaxWidth,
-    170,
+    [
+      [Number(profileData.total_scrobbles).toLocaleString(), "Scrobbles"],
+      [profileData.top_artist || "Unknown", "Top artist"],
+      [`${Math.round(profileData.average_listen)}/day`, "Avg listens"],
+    ],
+    statsY,
+    240,
   );
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `400 ${fontSize}px "DM Sans", sans-serif`;
-  ctx.textBaseline = "middle";
-  let lineY = quoteTop + 55;
-  for (const line of lines) {
-    ctx.fillText(line, centerX, lineY);
-    lineY += lineHeight;
-  }
-
-  // ── Stats row ──
-  const statsY = lineY + 40;
-  const stats = [
-    [Number(profileData.total_scrobbles).toLocaleString(), "Total Scrobbles"],
-    [profileData.top_artist || "Unknown", "Top Artist"],
-    [`${Math.round(profileData.average_listen)} songs / day`, "Avg Listens"],
-  ];
-  const statGap = 220;
-  const statsStartX = centerX - statGap;
-  stats.forEach((stat, i) => {
-    const x = statsStartX + i * statGap;
-    const statMaxWidth = statGap - 24;
-    ctx.font = '600 26px "DM Sans", sans-serif';
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(stat[0], x, statsY, statMaxWidth);
-    ctx.font = '500 13px "DM Sans", sans-serif';
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    ctx.fillText(stat[1].toUpperCase(), x, statsY + 34, statMaxWidth);
-
-    if (i > 0) {
-      ctx.strokeStyle = "rgba(255,255,255,0.2)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x - statGap / 2, statsY - 20);
-      ctx.lineTo(x - statGap / 2, statsY + 20);
-      ctx.stroke();
-    }
-  });
-
-  // ── XP bar ──
-  const xpBarY = statsY + 90;
-  const xpBarW = 480;
-  const xpBarX = centerX - xpBarW / 2;
-  ctx.fillStyle = "rgba(255,255,255,0.2)";
-  ctx.beginPath();
-  ctx.roundRect(xpBarX, xpBarY, xpBarW, 8, 6);
-  ctx.fill();
-
-  const progressPct = Math.max(0, Math.min(100, profileData.progress_pct || 0));
-  const gradient = ctx.createLinearGradient(xpBarX, 0, xpBarX + xpBarW, 0);
-  gradient.addColorStop(0, SHARE_CARD_BRAND_RED);
-  gradient.addColorStop(1, SHARE_CARD_ACH_ACCENT);
-  ctx.fillStyle = gradient;
-  ctx.beginPath();
-  ctx.roundRect(xpBarX, xpBarY, xpBarW * (progressPct / 100), 8, 6);
-  ctx.fill();
-
-  // ── Footer ──
-  const footerY = xpBarY + 64;
-  ctx.font = '400 16px "DM Sans", sans-serif';
-  ctx.textAlign = "left";
-  const footerPrefix = "Get roasted at ";
-  const footerBrand = "tastecheck.me";
-  const footerPrefixWidth = ctx.measureText(footerPrefix).width;
-  const footerBrandWidth = ctx.measureText(footerBrand).width;
-  const footerStartX = centerX - (footerPrefixWidth + footerBrandWidth) / 2;
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.fillText(footerPrefix, footerStartX, footerY);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(footerBrand, footerStartX + footerPrefixWidth, footerY);
-
+  scSegBar(ctx, profileData.progress_pct, statsY + 92);
+  scFooter(ctx, "Get roasted at ", statsY + 150);
   return canvas;
-}
-
-function canvasToBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error("Canvas export failed"));
-    }, "image/png");
-  });
 }
 
 async function shareRoastCard() {
@@ -960,42 +741,15 @@ async function shareRoastCard() {
   }
 
   try {
-    const canvas = await buildShareCardCanvas(
-      currentProfileData,
-      lastRoastText,
+    const canvas = await buildShareCardCanvas(currentProfileData, lastRoastText);
+    await scShareCanvas(
+      canvas,
+      `tastecheck-${currentUsername}-roast.png`,
+      "My tastecheck.me roast",
+      "I just got roasted on tastecheck.me. Check yours:",
     );
-    const blob = await canvasToBlob(canvas);
-    const file = new File([blob], `tastecheck-${currentUsername}-roast.png`, {
-      type: "image/png",
-    });
-
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({
-        files: [file],
-        title: "My tastecheck.me roast",
-        text: "I just got roasted on tastecheck.me — check yours:",
-      });
-    } else {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-    if (shareBtn) {
-      shareBtn.disabled = false;
-      shareBtn.innerHTML = originalLabel;
-    }
+    if (shareBtn) shareBtn.innerHTML = originalLabel;
   } catch (err) {
-    if (shareBtn) shareBtn.disabled = false;
-    if (err && err.name === "AbortError") {
-      // user cancelled the native share sheet — not an error
-      if (shareBtn) shareBtn.innerHTML = originalLabel;
-      return;
-    }
     console.error(err);
     if (shareBtn) {
       shareBtn.textContent = "Couldn't generate image";
@@ -1003,6 +757,8 @@ async function shareRoastCard() {
         shareBtn.innerHTML = originalLabel;
       }, 2000);
     }
+  } finally {
+    if (shareBtn) shareBtn.disabled = false;
   }
 }
 
@@ -1056,12 +812,16 @@ document.addEventListener("DOMContentLoaded", () => {
     var textEl = document.getElementById("example-text");
     if (!bubble || !textEl) return;
 
+    var pills = document.querySelectorAll("#exampleHeat .heat-pill");
+
+    // Casual, savage, casual, savage… so an odd index is always savage.
     // Every roast is rendered up front and stacked in one grid cell (see
-    // .example-bubble-text), so only the active one is visible.
-    var quotes = HERO_EXAMPLES.map(function (ex) {
+    // .sample-text), so only the active one is visible.
+    var quotes = HERO_EXAMPLES.flatMap(function (ex) {
+      return [ex.casual, ex.savage];
+    }).map(function (text) {
       var el = document.createElement("span");
-      el.className = "example-quote";
-      el.textContent = ex.text;
+      el.textContent = text;
       textEl.appendChild(el);
       return el;
     });
@@ -1069,33 +829,43 @@ document.addEventListener("DOMContentLoaded", () => {
     var idx = 0;
     var intervalId = null;
     var ROTATE_MS = 7000;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function show(i) {
+      idx = i;
       quotes.forEach(function (el, n) {
         el.classList.toggle("is-active", n === i);
       });
+      pills.forEach(function (el, n) {
+        el.setAttribute("aria-pressed", String(n === i % 2));
+      });
+      bubble.classList.toggle("is-savage", i % 2 === 1);
     }
 
-    function rotate() {
-      idx = (idx + 1) % quotes.length;
-      show(idx);
+    function stop() {
+      clearInterval(intervalId);
+    }
+    function start() {
+      stop(); // hover and focus can both ask for a start
+      if (still) return;
+      intervalId = setInterval(function () {
+        show((idx + 1) % quotes.length);
+      }, ROTATE_MS);
     }
 
     show(0);
-    intervalId = setInterval(rotate, ROTATE_MS);
+    start();
 
-    bubble.addEventListener("mouseenter", function () {
-      clearInterval(intervalId);
+    // Picking a heat swaps the tone for the same listener.
+    pills.forEach(function (el, n) {
+      el.addEventListener("click", function () {
+        show(idx - (idx % 2) + n);
+      });
     });
-    bubble.addEventListener("mouseleave", function () {
-      intervalId = setInterval(rotate, ROTATE_MS);
-    });
-    bubble.addEventListener("focusin", function () {
-      clearInterval(intervalId);
-    });
-    bubble.addEventListener("focusout", function () {
-      intervalId = setInterval(rotate, ROTATE_MS);
-    });
+    bubble.addEventListener("mouseenter", stop);
+    bubble.addEventListener("mouseleave", start);
+    bubble.addEventListener("focusin", stop);
+    bubble.addEventListener("focusout", start);
   })();
 
   // ─── Social proof stats ───
