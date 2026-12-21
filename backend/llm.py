@@ -12,7 +12,7 @@ from exceptions import (
 logger = logging.getLogger(__name__)
 
 # roasting configuration model through OpenRouter services
-ROAST_MODEL = "google/gemini-2.5-flash"
+ROAST_MODEL = "google/gemini-3.5-flash-lite"
 ROAST_TEMPERATURE = 0.9
 ROAST_MAX_TOKENS = 256
 LLM_TIMEOUT_SECONDS = 30.0

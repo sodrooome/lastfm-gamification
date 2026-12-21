@@ -223,6 +223,9 @@ function renderProfile(data) {
   document.getElementById("statScrobbles").innerText = scrobblesFormatted;
 
   document.getElementById("statTopArtist").innerText = data.top_artist;
+  // Last.fm sends the string "None" when no country is set
+  document.getElementById("statCountry").innerText =
+    data.country && data.country !== "None" ? data.country : "-";
 
   document.getElementById("statAvgListen").innerText = Math.round(
     data.average_listen,
