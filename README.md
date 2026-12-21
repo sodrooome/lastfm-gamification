@@ -38,7 +38,7 @@ We just launched on Product Hunt and Peerlist. Come say hi, and an upvote is alw
 - **12 lifetime achievements** across three categories: scrobbles, unique artists, and profile completeness
 - **10-level XP progression** earned from scrobbles, achievements (150 XP each), and unique artists
 - **AI "Roast Me"**: an opt-in roast of your listening habits, Casual or Savage, built from your top 50 artists of the past 365 days cross-referenced with your all-time top artist (Gemini 2.5 Flash via OpenRouter)
-- **Shareable roast cards**: turn a roast result into a downloadable/shareable image card, generated entirely client-side
+- **Shareable roast cards**: turn a solo or joint roast into a downloadable/shareable image card, generated entirely client-side
 - **Profile comparison**: a compatibility score, shared artists, and a joint roast for any two users
 - **Design Responsive**: a warm paper canvas with a single ink + coral accent system and gamified badge components, see [DESIGN.md](DESIGN.md)
 
@@ -112,24 +112,28 @@ frontend/
 ├── about.html       # About page
 ├── support.html     # Support / Ko-fi donation page
 ├── release.html     # Release notes / changelog
+├── support.html     # Support / Ko-fi page
 ├── privacy.html     # Privacy policy
 ├── terms.html       # Terms of service
 ├── 404.html         # Not found page
 ├── app.js           # Main app logic + shareable roast card generation
 ├── compare.js       # Comparison logic
 ├── config.js        # Shared API base URL resolution
-├── style.css        # Design tokens + styles
+├── revamp.css       # The only stylesheet
+├── share-card.js    # Roast share image drawing (solo + joint)
 ├── tracking.js      # Analytics
 ├── achievements-data.js
 └── assets/          # Icons + images
 
 e2e/                 # Playwright smoke tests
+mobile/              # Flutter Android app, see mobile/README.md
 ```
 
 ## Documentation
 
 - [DESIGN.md](DESIGN.md): design system
 - [LEVELS.md](LEVELS.md): XP thresholds and formulas
+- [mobile/README.md](mobile/README.md): Flutter Android app setup
 - [how-to.html](frontend/how-to.html): achievement unlock guide
 - [release.html](frontend/release.html): release notes / changelog
 

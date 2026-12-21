@@ -12,20 +12,20 @@
   <meta property="og:title" content="Compare — tastecheck.me" />
   <meta property="og:description" content="Compare two Last.fm profiles and discover your music compatibility score." />
   <meta property="og:url" content="https://tastecheck.me/compare.html" />
-  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Compare — tastecheck.me" />
   <meta name="twitter:description" content="Compare two Last.fm profiles and discover your music compatibility score." />
-  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./revamp.css?v=9" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,214 +41,200 @@
   </script>
 </head>
 
-<body>
-  <!-- ── Compare View ── -->
-  <div class="compare-view">
-    <div class="site-nav-wrap">
-      <header class="landing-nav">
-        <a href="./index.html" class="landing-logo">
-          <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-          <span class="logo-text">tastecheck.me</span>
-        </a>
-        <nav class="landing-nav-links has-support" aria-label="Primary">
-          <a href="./how-to.html">How it works</a>
-          <a href="./compare.html" aria-current="page">Compare</a>
-          <a href="./about.html">About</a>
-          <a href="./support.html" class="nav-support" aria-label="Support">
-            <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-            <span class="nav-support-label">Support</span>
-          </a>
-        </nav>
-      </header>
+<body class="rv compare-page">
+  <div class="ticker" role="region" aria-label="Announcement">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span><b>tastecheck.me is back.</b></span>
+        <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
+        <span>Still free for you. No login needed.</span>
+      </div>
+      <div class="ticker-set" aria-hidden="true">
+        <span><b>tastecheck.me is back.</b></span>
+        <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
+        <span>Still free for you. No login needed.</span>
+      </div>
+    </div>
+  </div>
+  <div class="shell shell-tight">
+    <header class="site-header">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
+      </a>
+      <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav id="siteNav" class="site-nav" popover aria-label="Primary">
+        <a href="./how-to.html">How it works</a>
+        <a href="./compare.html" aria-current="page">Compare</a>
+        <a href="./about.html">About</a>
+        <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero compare-hero">
+      <div class="hero-main">
+        <div class="compare-intro">
+          <span class="eyebrow">Two-user compare</span>
+          <h1 class="display">Whose taste is<br /><em>worse?</em></h1>
+          <p class="lede">Settle it with the numbers, or let the AI finish you both off.</p>
+        </div>
+        <div class="search-form compare-form">
+          <div class="duo-search">
+            <label class="duo-field">
+              <span class="duo-no">1</span>
+              <span class="sr-only">Your Last.fm username</span>
+              <input id="user1Input" type="text" placeholder="Your username" autocomplete="off" />
+            </label>
+            <span class="duo-vs">vs</span>
+            <label class="duo-field">
+              <span class="duo-no is-ink">2</span>
+              <span class="sr-only">Their Last.fm username</span>
+              <input id="user2Input" type="text" placeholder="Their username" autocomplete="off" />
+            </label>
+            <button id="compareBtn" class="round-btn is-48" type="button" aria-label="Compare">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <span class="hint" id="compareSupportLine"><strong>Built for duo mode:</strong> friends, exes, or that one coworker with the aggressively chaotic playlist.</span>
+        </div>
+      </div>
+      <aside class="night-card sample-card" id="compareExampleBubble" aria-label="Sample joint roast">
+        <div class="sample-head">
+          <div class="duo-avatars" aria-hidden="true"><span class="av av-accent">A</span><span class="av av-light">B</span></div>
+          <span class="chip chip-night">Sample joint roast</span>
+        </div>
+        <p class="sample-text" id="compareSampleText"></p>
+      </aside>
+    </section>
+
+    <!-- How it works -->
+    <section class="compare-how" id="compareHow">
+      <span class="eyebrow">How it works</span>
+      <ol class="step-grid">
+        <li class="card step"><span class="step-num">01</span><h2>Paste two usernames</h2><p>Yours and whoever you’re settling this with.</p></li>
+        <li class="card step"><span class="step-num">02</span><h2>Compare achievements</h2><p>Unlocked badges, pulled from scrobble history.</p></li>
+        <li class="night-card step"><span class="step-num">03</span><h2>Get the verdict</h2><p>A compatibility score, shared setlist, and joint roast.</p></li>
+      </ol>
+    </section>
+
+    <!-- Recent roasts -->
+    <section class="compare-recent" id="compareRecent">
+      <span class="eyebrow">Recent roasts</span>
+      <div class="marquee">
+        <div class="marquee-track" id="compareRecentGrid">
+          <article class="recent-card"><span class="recent-who">bagassp <em>vs</em> lucyayuningsih</span><span class="recent-line"><b>31%</b> compatible. bagassp wins, barely.</span></article>
+          <article class="recent-card"><span class="recent-who">amyahya <em>vs</em> auraselena</span><span class="recent-line"><b>4%</b> compatible. This shouldn’t be legal.</span></article>
+          <article class="recent-card"><span class="recent-who">madsuydeadman <em>vs</em> akilafm</span><span class="recent-line"><b>58%</b> compatible. Basically the same playlist.</span></article>
+          <article class="recent-card"><span class="recent-who">hypergaki <em>vs</em> nomanproblem</span><span class="recent-line"><b>72%</b> compatible. Get a room.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div id="compareLoading" class="state-loading d-none">
+      <div class="spinner"></div>
+      <p>Comparing profiles…</p>
     </div>
 
-    <div class="compare-content">
+    <!-- Error -->
+    <div id="compareError" class="state-error d-none"></div>
 
-      <!-- Hero: headline + sample verdict -->
-      <div class="compare-hero-grid">
-        <div class="compare-hero">
-          <span class="landing-eyebrow">Two-user compare</span>
-          <h1 class="compare-title">Whose taste is<br /><em>worse?</em></h1>
-          <p class="compare-tagline">Settle it with the numbers, or let the AI finish you both off.</p>
+    <!-- Results -->
+    <div id="compareResults" class="compare-results d-none">
+      <section class="night-card matchup">
+        <div class="matchup-row">
+          <div class="matchup-user" id="matchupUser1"></div>
+          <div class="matchup-score">
+            <span class="mono-label">Achievement compatibility</span>
+            <span class="matchup-pct" id="compareScoreValue">0%</span>
+            <span class="chip chip-light">Certified</span>
+            <p class="matchup-tagline" id="compareScoreTagline"></p>
+          </div>
+          <div class="matchup-user" id="matchupUser2"></div>
         </div>
-        <div class="compare-sample" id="compareExampleBubble" aria-label="Sample joint roast">
-          <p class="compare-sample-text" id="compareSampleText"></p>
-          <span class="compare-sample-label">Sample joint roast</span>
-        </div>
-      </div>
-
-      <!-- Supporting line -->
-      <p class="compare-support-line" id="compareSupportLine">
-        <b>Built for duo mode:</b> best with friends, exes, or that one coworker with the aggressively chaotic playlist.
-      </p>
-
-      <!-- Input row -->
-      <div class="compare-input-row">
-        <div class="compare-search-window">
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
-              <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <input id="user1Input" type="text" class="text-input search-input" placeholder="Last.fm username" />
-          </div>
-          <span class="compare-vs">vs</span>
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
-              <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <input id="user2Input" type="text" class="text-input search-input" placeholder="Last.fm username" />
-          </div>
-          <button id="compareBtn" class="search-send-btn compare-button" type="button" aria-label="Compare">
-            <span class="compare-button-label">Compare</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14" />
-              <path d="M13 6l6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- How it works -->
-      <section class="compare-how" id="compareHow">
-        <h2 class="compare-how-heading">How it works</h2>
-        <div class="compare-how-grid">
-          <div class="compare-how-step">
-            <span class="compare-how-num">01</span>
-            <h3 class="compare-how-title">Paste two usernames</h3>
-            <p class="compare-how-desc">Yours and whoever you&rsquo;re settling this with.</p>
-          </div>
-          <div class="compare-how-step">
-            <span class="compare-how-num">02</span>
-            <h3 class="compare-how-title">Compare achievements</h3>
-            <p class="compare-how-desc">Unlocked badges, pulled from scrobble history.</p>
-          </div>
-          <div class="compare-how-step">
-            <span class="compare-how-num">03</span>
-            <h3 class="compare-how-title">Get the verdict</h3>
-            <p class="compare-how-desc">A compatibility score, shared setlist, and joint roast.</p>
-          </div>
-        </div>
+        <div class="night-inset tape" id="compareUsersGrid"></div>
       </section>
 
-      <!-- Recent roasts -->
-      <section class="compare-recent" id="compareRecent">
-        <h2 class="compare-recent-heading">Recent roasts</h2>
-        <div class="compare-recent-wrap">
-          <div class="compare-recent-fade left" id="compareFadeLeft"></div>
-          <div class="compare-recent-fade right" id="compareFadeRight"></div>
-          <div class="compare-recent-grid" id="compareRecentGrid">
-            <div class="compare-recent-card">
-              <div class="compare-recent-who">bagassp <span class="vs-small">vs</span> lucyayuningsih</div>
-              <p><span class="compare-recent-pct">31%</span> compatible — bagassp wins, barely.</p>
-            </div>
-            <div class="compare-recent-card">
-              <div class="compare-recent-who">amyahya <span class="vs-small">vs</span> auraselena</div>
-              <p><span class="compare-recent-pct">4%</span> compatible — this shouldn't be legal.</p>
-            </div>
-            <div class="compare-recent-card">
-              <div class="compare-recent-who">madsuydeadman <span class="vs-small">vs</span> akilafm</div>
-              <p><span class="compare-recent-pct">58%</span> compatible — basically the same playlist.</p>
-            </div>
-            <div class="compare-recent-card">
-              <div class="compare-recent-who">hypergaki <span class="vs-small">vs</span> nomanproblem</div>
-              <p><span class="compare-recent-pct">72%</span> compatible — get a room.</p>
-            </div>
-          </div>
+      <section class="card setlist" id="compareSharedArtists">
+        <div class="section-copy">
+          <span class="eyebrow">Shared setlist</span>
+          <h2 class="h3 is-lg" id="compareSharedTitle"></h2>
+          <span class="small">Artists you both have in your top 50 over the past year.</span>
         </div>
+        <div class="setlist-body" id="compareSharedLabels"></div>
       </section>
 
-      <!-- Loading -->
-      <div id="compareLoading" class="loading-overlay d-none">
-        <div class="spinner"></div>
-        <p class="loading-text">Comparing profiles…</p>
-      </div>
-
-      <!-- Error -->
-      <div id="compareError" class="alert-error d-none text-center"></div>
-
-      <!-- Results -->
-      <div id="compareResults" class="compare-results d-none">
-        <!-- The Verdict: compatibility score card -->
-        <div class="compare-score-card">
-          <p class="compare-score-heading">Your Matchup</p>
-          <p class="compare-score-value" id="compareScoreValue">0%</p>
-          <span class="compare-score-stamp">Certified</span>
-          <p class="compare-score-label">Achievement Compatibility</p>
-          <p class="compare-score-tagline" id="compareScoreTagline"></p>
-        </div>
-
-        <!-- User comparison card -->
-        <div class="compare-users-grid" id="compareUsersGrid"></div>
-
-        <!-- Shared Setlist -->
-        <div class="compare-shared-artists" id="compareSharedArtists">
-          <h2 class="compare-section-title">Shared Setlist</h2>
-          <p class="compare-shared-caption">Artists you both have in your top 50 over the past year.</p>
-          <div class="compare-shared-labels" id="compareSharedLabels"></div>
-        </div>
-
-        <!-- Joint Roast -->
-        <div class="compare-joint-roast" id="compareJointRoast">
-          <h2 class="compare-section-title">Joint Roast</h2>
-          <p class="compare-joint-roast-consent" id="jointRoastConsent">
-            We&rsquo;ll send your usernames and listening data to OpenRouter to generate this roast.
-          </p>
-          <div class="compare-joint-roast-body" id="jointRoastBody">
-            <button id="generateRoastBtn" class="compare-roast-btn" type="button">
-              Generate Joint Roast
+      <section class="joint" id="compareJointRoast">
+        <!-- Idle / loading / error -->
+        <div class="card joint-idle" id="jointRoastIdle">
+          <div class="joint-idle-copy">
+            <span class="joint-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg></span>
+            <div class="section-copy">
+              <h2 class="h3 is-lg">Joint roast</h2>
+              <span class="small" id="jointRoastConsent">We’ll send both usernames and listening data to <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">OpenRouter</a> to write it.</span>
+              <div class="joint-error d-none" id="jointRoastError"></div>
+            </div>
+          </div>
+          <div id="jointRoastBody">
+            <button id="generateRoastBtn" class="btn btn-accent is-lg" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>Roast us both
             </button>
           </div>
-          <div class="compare-joint-roast-loading d-none" id="jointRoastLoading">
+          <div class="joint-loading d-none" id="jointRoastLoading">
             <div class="spinner"></div>
-            <p class="loading-text">Roasting your compatibility…</p>
+            <span>Roasting your compatibility…</span>
           </div>
-          <div class="compare-joint-roast-result d-none" id="jointRoastResult"></div>
-          <div class="compare-joint-roast-actions d-none" id="jointRoastActions">
-            <button id="shareJointRoastBtn" class="compare-roast-btn ghost compare-share-btn" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
-                <path d="M16 6l-4-4-4 4" />
-                <path d="M12 2v13" />
-              </svg>
-              <span>Share</span>
+        </div>
+
+        <!-- Result -->
+        <div class="night-card joint-done d-none" id="jointRoastDone">
+          <div class="joint-done-head">
+            <div class="joint-done-title">
+              <div class="duo-avatars" id="jointAvatars" aria-hidden="true"></div>
+              <h2 class="h3 is-lg">Joint <em>roast.</em></h2>
+            </div>
+            <span class="chip chip-night" id="jointPairChip"></span>
+          </div>
+          <div class="night-inset quote-block">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div class="quote-text" id="jointRoastResult"></div>
+          </div>
+          <div class="joint-done-actions d-none" id="jointRoastActions">
+            <button id="shareJointRoastBtn" class="btn btn-accent" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this roast
             </button>
           </div>
-          <div class="compare-joint-roast-error d-none" id="jointRoastError"></div>
         </div>
-      </div>
-
+      </section>
     </div>
   </div>
 
   <script src="./tracking.js"></script>
   <script src="./config.js"></script>
-  <script src="./compare.js"></script>
-  <footer class="page-footer page-footer-split">
-    <p>
-      <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
-        Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
-      </a>
-      <span class="footer-meta">
-        <span>© 2026 All Rights Reserved</span>
-        <span class="footer-divider">·</span>
-        <span class="footer-legal">
-          <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
-          <span class="footer-divider">·</span>
-          <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
-          <span class="footer-divider">·</span>
-          <a href="./support.html" class="footer-support">Support</a>
-        </span>
-      </span>
-    </p>
-  </footer>
-</body>
+  <script src="./share-card.js?v=2"></script>
+  <script src="./compare.js?v=5"></script>
 
+  <footer class="page-footer page-footer-split">
+      <p>
+        <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
+          Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
+        </a>
+        <span class="footer-meta">
+          <span>© 2026 All Rights Reserved</span>
+          <span class="footer-divider">·</span>
+          <span class="footer-legal">
+            <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
+            <span class="footer-divider">·</span>
+            <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
+            <span class="footer-divider">·</span>
+            <a href="./support.html" class="footer-support">Support</a>
+          </span>
+        </span>
+      </p>
+    </footer>
+</body>
 </html>

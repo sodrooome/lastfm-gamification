@@ -102,58 +102,50 @@ function animateScore(element, target, duration) {
   requestAnimationFrame(update);
 }
 
-// ─── User card renderer ────────────────────────────────────────
+// ─── Matchup renderer ──────────────────────────────────────────
 
-function renderUserCard(userData, actLabel) {
-  const card = document.createElement("div");
-  card.className = "compare-user-card";
-
-  const initial = (userData.username || "?")[0].toUpperCase();
-  const avatarHtml = userData.profile_image
-    ? `<img src="${escapeHtml(userData.profile_image)}" alt="${escapeHtml(userData.username)}" class="compare-user-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />` +
-      `<div class="compare-user-avatar fallback" style="display:none">${escapeHtml(initial)}</div>`
-    : `<div class="compare-user-avatar fallback">${escapeHtml(initial)}</div>`;
-
-  const actHtml = actLabel
-    ? `<p class="compare-user-act">${escapeHtml(actLabel)}</p>`
+function avatarHtml(user, cls) {
+  const initial = escapeHtml((user.username || "?")[0].toUpperCase());
+  // Initial sits underneath; the image covers it when it loads (and removes
+  // itself if Last.fm's CDN fails).
+  const img = user.profile_image
+    ? `<img src="${escapeHtml(user.profile_image)}" alt="" onerror="this.remove()" />`
     : "";
+  return `<span class="av ${cls}"><span>${initial}</span>${img}</span>`;
+}
 
-  const topArtists =
-    userData.top_3_artists && userData.top_3_artists.length
-      ? userData.top_3_artists
-      : userData.top_artist
-        ? [{ name: userData.top_artist }]
-        : [];
+function renderMatchupUser(id, user, label, cls) {
+  document.getElementById(id).innerHTML =
+    avatarHtml(user, cls) +
+    `<span class="matchup-name">${escapeHtml(user.username)}</span>` +
+    `<span class="mono-label">${label}</span>`;
+}
 
-  const topArtistsHtml = topArtists.length
-    ? `<ul class="compare-user-artist-list">` +
-      topArtists
-        .map((artist, i) => `<li>${i + 1}. ${escapeHtml(artist.name)}</li>`)
-        .join("") +
-      `</ul>`
-    : `<p class="compare-user-stat-value">Unknown</p>`;
+function topArtistsOf(user) {
+  if (user.top_3_artists && user.top_3_artists.length)
+    return user.top_3_artists.map((a) => a.name);
+  return user.top_artist ? [user.top_artist] : [];
+}
 
-  card.innerHTML = `
-    <div class="compare-user-head">
-      ${avatarHtml}
-      <div class="compare-user-id">
-        <p class="compare-user-name">${escapeHtml(userData.username)}</p>
-        ${actHtml}
-      </div>
+function renderTape(u1, u2) {
+  const no = (i) => `<small>${String(i + 1).padStart(2, "0")}</small>`;
+  const left = topArtistsOf(u1)
+    .map((n, i) => `<li>${escapeHtml(n)} ${no(i)}</li>`)
+    .join("");
+  const right = topArtistsOf(u2)
+    .map((n, i) => `<li>${no(i)} ${escapeHtml(n)}</li>`)
+    .join("");
+  document.getElementById("compareUsersGrid").innerHTML = `
+    <div class="tape-row is-boxed">
+      <span class="tape-num tape-left">${Number(u1.total_scrobbles || 0).toLocaleString()}</span>
+      <span class="tape-label">SCROBBLES</span>
+      <span class="tape-num">${Number(u2.total_scrobbles || 0).toLocaleString()}</span>
     </div>
-    <div class="compare-user-stats">
-      <div class="compare-user-stat">
-        <p class="compare-user-stat-label">Scrobbles</p>
-        <p class="compare-user-stat-value">${Number(userData.total_scrobbles || 0).toLocaleString()}</p>
-      </div>
-      <div class="compare-user-stat">
-        <p class="compare-user-stat-label">Top Artists</p>
-        ${topArtistsHtml}
-      </div>
-    </div>
-  `;
-
-  return card;
+    <div class="tape-row is-top">
+      <ol class="tape-list tape-left">${left || "<li>Unknown</li>"}</ol>
+      <span class="tape-label">TOP ARTISTS</span>
+      <ol class="tape-list">${right || "<li>Unknown</li>"}</ol>
+    </div>`;
 }
 
 // ─── Joint roast ────────────────────────────────────────────────
@@ -163,57 +155,56 @@ var lastJointRoastText = "";
 
 function renderSharedArtists(artists) {
   const container = document.getElementById("compareSharedLabels");
+  const title = document.getElementById("compareSharedTitle");
   container.innerHTML = "";
 
   if (!artists || artists.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "compare-shared-empty";
-    empty.textContent =
-      "Yeah, your compatibility score makes total sense. Your top artists wouldn't even recognize each other in a room. It's giving main character vs. background extra energy.";
-    container.appendChild(empty);
+    title.textContent = "Zero artists in common.";
+    container.innerHTML =
+      `<div class="setlist-empty"><span class="quote-mark" aria-hidden="true">“</span>` +
+      `<p>Yeah, your compatibility score makes total sense. Your top artists wouldn't even recognize each other in a room. It's giving main character vs. background extra energy.</p></div>`;
     return;
   }
 
+  title.innerHTML = `<em>${artists.length}</em> artist${artists.length === 1 ? "" : "s"} in common.`;
+  const list = document.createElement("ul");
+  list.className = "setlist-chips";
   artists.forEach(function (artist) {
-    const label = document.createElement("span");
-    label.className = "compare-shared-label";
-    label.textContent = artist;
-    container.appendChild(label);
+    const li = document.createElement("li");
+    li.className = "setlist-chip";
+    li.textContent = artist;
+    list.appendChild(li);
   });
+  container.appendChild(list);
 }
 
-// Result/limit states show a rule under the title and drop the consent copy;
-// idle/loading/error show the consent copy instead.
-function setJointRoastHasOutput(hasOutput) {
-  var card = document.getElementById("compareJointRoast");
-  if (card) card.classList.toggle("has-output", hasOutput);
-  toggle("jointRoastConsent", !hasOutput);
+// Idle card (button / loading / error) vs. the dark result card.
+function showJointRoastDone(done) {
+  toggle("jointRoastIdle", !done);
+  toggle("jointRoastDone", done);
 }
 
 function resetJointRoast() {
   lastJointRoastText = "";
+  showJointRoastDone(false);
   toggle("jointRoastBody", true);
   toggle("jointRoastLoading", false);
-  toggle("jointRoastResult", false);
   toggle("jointRoastActions", false);
   toggle("jointRoastError", false);
-  setJointRoastHasOutput(false);
   var btn = document.getElementById("generateRoastBtn");
-  if (btn) btn.disabled = false;
+  if (btn) {
+    btn.disabled = false;
+    btn.title = "";
+  }
 }
 
 function showJointRoastLimitReached(btn) {
-  var resultEl = document.getElementById("jointRoastResult");
-  resultEl.innerHTML =
-    `<div class="roast-limit-hint">` +
-    `<p class="roast-limit-hint-title">You've reached your roast limit!</p>` +
-    `<p class="roast-limit-hint-body">You've officially broken our limit meter! It'll magically reset... eventually. Please try again soon.</p>` +
-    `</div>`;
-  setJointRoastHasOutput(true);
+  var errorEl = document.getElementById("jointRoastError");
+  errorEl.textContent =
+    "You've reached your roast limit! It'll magically reset... eventually. Please try again soon.";
+  showJointRoastDone(false);
   toggle("jointRoastLoading", false);
-  toggle("jointRoastResult", true);
-  toggle("jointRoastActions", false);
-  // Limit state keeps the (disabled) generate button visible under the hint.
+  toggle("jointRoastError", true);
   toggle("jointRoastBody", true);
   if (btn) {
     btn.disabled = true;
@@ -230,10 +221,8 @@ async function generateJointRoast() {
   if (btn) btn.disabled = true;
   toggle("jointRoastBody", false);
   toggle("jointRoastLoading", true);
-  toggle("jointRoastResult", false);
   toggle("jointRoastActions", false);
   toggle("jointRoastError", false);
-  setJointRoastHasOutput(false);
 
   try {
     var res = await fetch(API_BASE + "/compare/roast", {
@@ -285,19 +274,25 @@ async function generateJointRoast() {
       return;
     }
 
-    var resultEl = document.getElementById("jointRoastResult");
-    resultEl.textContent = data.roast;
+    var u1 = currentCompareData.user1;
+    var u2 = currentCompareData.user2;
+    document.getElementById("jointRoastResult").textContent = data.roast;
+    document.getElementById("jointAvatars").innerHTML =
+      avatarHtml(u1, "av-accent") + avatarHtml(u2, "av-light");
+    document.getElementById("jointPairChip").textContent =
+      `${u1.username} × ${u2.username}`;
     lastJointRoastText = data.roast;
-    setJointRoastHasOutput(true);
     toggle("jointRoastLoading", false);
-    toggle("jointRoastResult", true);
     toggle("jointRoastActions", true);
+    showJointRoastDone(true);
     if (window.analytics) window.analytics.trackCompareRoastGenerated();
   } catch (err) {
     console.error(err);
     var errorEl = document.getElementById("jointRoastError");
     errorEl.textContent = err.message || "Something went wrong.";
     toggle("jointRoastLoading", false);
+    toggle("jointRoastBody", true);
+    if (btn) btn.disabled = false;
     toggle("jointRoastError", true);
   }
 }
@@ -306,10 +301,7 @@ async function fetchAndRender(user1, user2) {
   toggle("compareLoading", true);
   toggle("compareError", false);
   toggle("compareResults", false);
-  toggle("compareExampleBubble", false);
-  toggle("compareSupportLine", false);
-  toggle("compareHow", false);
-  toggle("compareRecent", false);
+  document.body.classList.add("has-results");
 
   try {
     const res = await fetch(
@@ -346,20 +338,10 @@ async function fetchAndRender(user1, user2) {
     document.getElementById("compareScoreTagline").textContent =
       data.compatibility_tagline || "";
 
-    // Render user cards
-    const grid = document.getElementById("compareUsersGrid");
-    grid.innerHTML = "";
-    grid.appendChild(renderUserCard(data.user1, "You"));
-
-    const divider = document.createElement("div");
-    divider.className = "compare-users-divider";
-    const vsBadge = document.createElement("span");
-    vsBadge.className = "compare-users-vs";
-    vsBadge.textContent = "VS";
-    divider.appendChild(vsBadge);
-    grid.appendChild(divider);
-
-    grid.appendChild(renderUserCard(data.user2, "Them"));
+    // Matchup header + tale of the tape
+    renderMatchupUser("matchupUser1", data.user1, "You", "av-accent");
+    renderMatchupUser("matchupUser2", data.user2, "Them", "av-light");
+    renderTape(data.user1, data.user2);
 
     // Render shared artists
     renderSharedArtists(data.shared_artists);
@@ -378,8 +360,7 @@ async function fetchAndRender(user1, user2) {
     const errorEl = document.getElementById("compareError");
     errorEl.textContent = err.message || "Failed to compare profiles";
     toggle("compareError", true);
-    toggle("compareExampleBubble", true);
-    toggle("compareSupportLine", true);
+    document.body.classList.remove("has-results");
   } finally {
     toggle("compareLoading", false);
   }
@@ -424,38 +405,19 @@ document.addEventListener("DOMContentLoaded", () => {
     shareJointRoastBtn.addEventListener("click", shareJointRoastCard);
   }
 
-  // Recent roasts strip: auto-marquee with reduced-motion fallback
+  // Recent roasts strip: duplicate cards for a seamless CSS marquee;
+  // reduced-motion users get a plain horizontal scroller instead.
   const recentGrid = document.getElementById("compareRecentGrid");
-  const fadeLeft = document.getElementById("compareFadeLeft");
-  const fadeRight = document.getElementById("compareFadeRight");
-
-  if (recentGrid && fadeLeft && fadeRight) {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (!prefersReducedMotion && recentGrid.parentElement) {
-      // Duplicate cards for seamless loop
-      const cards = Array.from(
-        recentGrid.querySelectorAll(".compare-recent-card"),
-      );
-      cards.forEach((card) => {
-        recentGrid.appendChild(card.cloneNode(true));
-      });
-      recentGrid.parentElement.classList.add("is-marquee");
-    } else {
-      const updateFades = () => {
-        const atStart = recentGrid.scrollLeft <= 4;
-        const atEnd =
-          recentGrid.scrollLeft + recentGrid.clientWidth >=
-          recentGrid.scrollWidth - 4;
-        fadeLeft.style.opacity = atStart ? "0" : "1";
-        fadeRight.style.opacity = atEnd ? "0" : "1";
-      };
-      recentGrid.addEventListener("scroll", updateFades, { passive: true });
-      window.addEventListener("resize", updateFades);
-      updateFades();
-    }
+  if (
+    recentGrid &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    Array.from(recentGrid.children).forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      recentGrid.appendChild(clone);
+    });
+    recentGrid.parentElement.classList.add("is-marquee");
   }
 
   // Auto-load if both users are in the URL
@@ -468,243 +430,42 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// ─── Shareable joint roast card ────────────────────────────────
-// Client-side 1080×1080 PNG, same visual recipe as the solo card in app.js
-// (ink background, brand-red avatar rings, Georgia quote mark). Kept
-// self-contained because compare.html doesn't load app.js.
-
-const JOINT_CARD_SIZE = 1080;
-const JOINT_CARD_INK = "#181d26";
-const JOINT_CARD_BRAND_RED = "#e8503a";
-const JOINT_CARD_ACH_ACCENT = "#d9291c";
-
-function jointLoadImage(src, crossOrigin) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    if (crossOrigin) img.crossOrigin = crossOrigin;
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
-    img.src = src;
-  });
-}
-
-function jointDrawImageCover(ctx, img, x, y, w, h) {
-  const imgRatio = img.width / img.height;
-  const boxRatio = w / h;
-  let sx, sy, sw, sh;
-  if (imgRatio > boxRatio) {
-    sh = img.height;
-    sw = sh * boxRatio;
-    sx = (img.width - sw) / 2;
-    sy = 0;
-  } else {
-    sw = img.width;
-    sh = sw / boxRatio;
-    sx = 0;
-    sy = (img.height - sh) / 2;
-  }
-  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-}
-
-function jointWrapText(ctx, text, maxWidth) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let line = "";
-  for (const word of words) {
-    const test = line ? `${line} ${word}` : word;
-    if (line && ctx.measureText(test).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = test;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-// Joint roasts run longer than solo ones, so the quote gets a taller budget
-// and shrinks step by step until it fits.
-function jointFitText(ctx, text, maxWidth, maxHeight) {
-  let fontSize = 38;
-  const minFontSize = 20;
-  let lines, lineHeight;
-  do {
-    ctx.font = `400 ${fontSize}px "DM Sans", sans-serif`;
-    lines = jointWrapText(ctx, text, maxWidth);
-    lineHeight = fontSize * 1.35;
-    if (lines.length * lineHeight <= maxHeight || fontSize <= minFontSize)
-      break;
-    fontSize -= 2;
-  } while (true);
-  return { fontSize, lines, lineHeight };
-}
-
-async function drawJointAvatar(ctx, user, cx, cy, r) {
-  let img = null;
-  if (user.profile_image) {
-    try {
-      img = await jointLoadImage(user.profile_image, "anonymous");
-    } catch (_) {
-      img = null;
-    }
-  }
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  if (img) {
-    jointDrawImageCover(ctx, img, cx - r, cy - r, r * 2, r * 2);
-  } else {
-    ctx.fillStyle = "rgba(255,255,255,0.15)";
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '600 60px "DM Sans", sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText((user.username || "?").charAt(0).toUpperCase(), cx, cy);
-  }
-  ctx.restore();
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, r + 2.5, 0, Math.PI * 2);
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = JOINT_CARD_BRAND_RED;
-  ctx.stroke();
-}
+// ─── Shareable joint roast card (drawn with share-card.js) ─────
 
 async function buildJointShareCardCanvas(data, roastText) {
-  const size = JOINT_CARD_SIZE;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  const centerX = size / 2;
+  const { canvas, ctx } = await scStartCard("Joint roast");
+  const cx = SC.size / 2;
+  const leftX = cx - 190;
+  const rightX = cx + 190;
 
-  ctx.fillStyle = JOINT_CARD_INK;
-  ctx.fillRect(0, 0, size, size);
-
-  // ── Brand row ──
-  try {
-    const logo = await jointLoadImage("/assets/icon-180.png");
-    ctx.drawImage(logo, 96, 64, 30, 30);
-  } catch (err) {
-    console.error(err);
-  }
-  ctx.fillStyle = "#ffffff";
-  ctx.font = '500 20px "DM Sans", sans-serif';
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText("tastecheck.me", 136, 79);
-
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.font = '500 14px "DM Sans", sans-serif';
-  ctx.textAlign = "right";
-  ctx.fillText("JOINT ROAST", size - 96, 79);
-
-  // ── Two avatars + "vs" ──
-  const avatarY = 240;
-  const avatarR = 72;
-  const avatarOffset = 190;
-  const leftX = centerX - avatarOffset;
-  const rightX = centerX + avatarOffset;
-  await drawJointAvatar(ctx, data.user1, leftX, avatarY, avatarR);
-  await drawJointAvatar(ctx, data.user2, rightX, avatarY, avatarR);
-
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.font = "italic 400 40px Georgia, 'Times New Roman', serif";
+  await scAvatar(ctx, data.user1, leftX, 240, 72);
+  await scAvatar(ctx, data.user2, rightX, 240, 72);
+  ctx.fillStyle = SC.muted;
+  ctx.font = `500 22px ${SC.mono}`;
+  ctx.letterSpacing = "4px";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("vs", centerX, avatarY);
+  ctx.fillText("VS", cx, 240);
+  ctx.letterSpacing = "0px";
 
-  const nameY = avatarY + avatarR + 42;
-  ctx.fillStyle = "#ffffff";
-  ctx.font = '500 30px "DM Sans", sans-serif';
-  ctx.fillText(data.user1.username || "", leftX, nameY, 300);
-  ctx.fillText(data.user2.username || "", rightX, nameY, 300);
+  scName(ctx, data.user1.username, leftX, 366, 320, 38);
+  scName(ctx, data.user2.username, rightX, 366, 320, 38);
+  scChip(ctx, `${Math.round(data.compatibility_score || 0)}% compatible`, cx, 424);
 
-  // ── Compatibility pill ──
-  const pillText = `${Math.round(data.compatibility_score || 0)}% compatible`;
-  ctx.font = '500 18px "DM Sans", sans-serif';
-  const pillW = ctx.measureText(pillText).width + 44;
-  const pillR = 18;
-  const pillY = nameY + 62;
-  ctx.fillStyle = JOINT_CARD_BRAND_RED;
-  ctx.beginPath();
-  ctx.roundRect(centerX - pillW / 2, pillY - pillR, pillW, pillR * 2, pillR);
-  ctx.fill();
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(pillText, centerX, pillY);
+  const quoteEnd = scQuote(ctx, roastText, 474, 260);
 
-  // ── Roast quote ──
-  const quoteTop = pillY + 130;
-  ctx.font = "600 100px Georgia, 'Times New Roman', serif";
-  ctx.fillStyle = JOINT_CARD_ACH_ACCENT;
-  ctx.globalAlpha = 0.9;
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText("“", centerX, quoteTop);
-  ctx.globalAlpha = 1;
-
-  const { fontSize, lines, lineHeight } = jointFitText(
+  const statsY = quoteEnd + 56;
+  scStats(
     ctx,
-    roastText,
-    860,
+    [
+      [Number(data.user1.total_scrobbles || 0).toLocaleString(), `${data.user1.username}`],
+      [String((data.shared_artists || []).length), "Shared artists"],
+      [Number(data.user2.total_scrobbles || 0).toLocaleString(), `${data.user2.username}`],
+    ],
+    statsY,
     260,
   );
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `400 ${fontSize}px "DM Sans", sans-serif`;
-  ctx.textBaseline = "middle";
-  let lineY = quoteTop + 50;
-  for (const line of lines) {
-    ctx.fillText(line, centerX, lineY);
-    lineY += lineHeight;
-  }
-
-  // ── Stats row (flows from the quote, not anchored to the bottom) ──
-  const statsY = lineY + 40;
-  const sharedCount = (data.shared_artists || []).length;
-  const stats = [
-    [Number(data.user1.total_scrobbles || 0).toLocaleString(), `${data.user1.username} scrobbles`],
-    [String(sharedCount), "Shared artists"],
-    [Number(data.user2.total_scrobbles || 0).toLocaleString(), `${data.user2.username} scrobbles`],
-  ];
-  const statGap = 260;
-  const statsStartX = centerX - statGap;
-  stats.forEach((stat, i) => {
-    const x = statsStartX + i * statGap;
-    const maxW = statGap - 24;
-    ctx.font = '600 26px "DM Sans", sans-serif';
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(stat[0], x, statsY, maxW);
-    ctx.font = '500 13px "DM Sans", sans-serif';
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    ctx.fillText(stat[1].toUpperCase(), x, statsY + 34, maxW);
-
-    if (i > 0) {
-      ctx.strokeStyle = "rgba(255,255,255,0.2)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x - statGap / 2, statsY - 20);
-      ctx.lineTo(x - statGap / 2, statsY + 20);
-      ctx.stroke();
-    }
-  });
-
-  // ── Footer ──
-  const footerY = statsY + 100;
-  ctx.font = '400 16px "DM Sans", sans-serif';
-  ctx.textAlign = "left";
-  const prefix = "Compare yours at ";
-  const brand = "tastecheck.me";
-  const prefixW = ctx.measureText(prefix).width;
-  const startX = centerX - (prefixW + ctx.measureText(brand).width) / 2;
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.fillText(prefix, startX, footerY);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(brand, startX + prefixW, footerY);
-
+  scFooter(ctx, "Compare yours at ", statsY + 120);
   return canvas;
 }
 
@@ -719,49 +480,22 @@ async function shareJointRoastCard() {
   }
 
   try {
-    const canvas = await buildJointShareCardCanvas(
-      currentCompareData,
-      lastJointRoastText,
-    );
-    const blob = await new Promise((resolve, reject) => {
-      canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error("Canvas export failed"))),
-        "image/png",
-      );
-    });
+    const canvas = await buildJointShareCardCanvas(currentCompareData, lastJointRoastText);
     const u1 = currentCompareData.user1.username;
     const u2 = currentCompareData.user2.username;
-    const file = new File([blob], `tastecheck-${u1}-vs-${u2}-roast.png`, {
-      type: "image/png",
-    });
-
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({
-        files: [file],
-        title: "Our tastecheck.me joint roast",
-        text: "We just got roasted together on tastecheck.me — compare yours:",
-      });
-    } else {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-    if (shareBtn) {
-      shareBtn.disabled = false;
-      shareBtn.innerHTML = originalLabel;
-    }
+    await scShareCanvas(
+      canvas,
+      `tastecheck-${u1}-vs-${u2}-roast.png`,
+      "Our tastecheck.me joint roast",
+      "We just got roasted together on tastecheck.me. Compare yours:",
+    );
   } catch (err) {
-    if (shareBtn) {
-      shareBtn.disabled = false;
-      shareBtn.innerHTML = originalLabel;
-    }
-    if (err && err.name === "AbortError") return; // user closed the share sheet
     console.error(err);
     showToast("Couldn't generate the share image.");
+  } finally {
+    if (shareBtn) {
+      shareBtn.disabled = false;
+      shareBtn.innerHTML = originalLabel;
+    }
   }
 }

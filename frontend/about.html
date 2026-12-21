@@ -12,20 +12,20 @@
   <meta property="og:title" content="About tastecheck.me" />
   <meta property="og:description" content="Learn about tastecheck.me — the app that turns your Last.fm listening history into gamified achievements, XP levels, and playful AI roasts." />
   <meta property="og:url" content="https://tastecheck.me/about.html" />
-  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png" />
+  <meta property="og:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta property="og:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About tastecheck.me" />
   <meta name="twitter:description" content="Learn about tastecheck.me — the app that turns your Last.fm listening history into gamified achievements, XP levels, and playful AI roasts." />
-  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="tastecheck.me — Turn your listening into identity" />
+  <meta name="twitter:image" content="https://tastecheck.me/assets/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="tastecheck.me — Your scrobbles, gamified. A sample AI roast and an unlocked achievement badge." />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./revamp.css?v=9" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -41,183 +41,134 @@
   </script>
 </head>
 
-<body>
-
-  <div class="site-nav-wrap">
-    <header class="landing-nav">
-      <a href="./index.html" class="landing-logo">
-        <svg class="logo-mark" viewBox="168 120 176 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M256 128 C232 176 176 200 176 268 C176 328 216 372 256 384 C296 372 336 328 336 268 C336 236 316 216 300 196 C302 224 288 240 272 248 C280 220 268 188 244 164 C248 188 236 208 216 224 C202 236 196 252 196 268 C196 312 224 344 256 356 C288 344 316 312 316 268 C316 244 300 228 288 212 Z"/></svg>
-        <span class="logo-text">tastecheck.me</span>
+<body class="rv">
+  <div class="shell shell-tight about">
+    <header class="site-header">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg>tastecheck.me
       </a>
-      <nav class="landing-nav-links has-support" aria-label="Primary">
+      <button class="nav-toggle" type="button" popovertarget="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav id="siteNav" class="site-nav" popover aria-label="Primary">
         <a href="./how-to.html">How it works</a>
         <a href="./compare.html">Compare</a>
         <a href="./about.html" aria-current="page">About</a>
-        <a href="./support.html" class="nav-support" aria-label="Support">
-          <i class="fa-solid fa-mug-hot support-cup" aria-hidden="true"></i>
-          <span class="nav-support-label">Support</span>
-        </a>
+        <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
       </nav>
     </header>
-  </div>
 
-  <div class="guide-page editorial-page">
-    <div class="guide-back">
-    </div>
-
-    <div class="guide-header">
-      <div class="about-eyebrow">About</div>
-      <h1>Turn your listening<br />into identity.</h1>
-      <p><i>tastecheck.me doesn't just track what you listen to, it judges you for it</i></p>
-    </div>
-
-    <!-- What is tastecheck.me -->
-    <section class="guide-section">
-      <h2 class="guide-section-title">What is tastecheck.me?</h2>
-      <p class="guide-section-desc guide-prose">
-        tastecheck.me transforms your Last.fm listening history into a gamified profile with unlockable
-        achievements, a 10-level XP progression system, and playful AI-generated roasts. <b>No login required</b>, just enter your Last.fm username and watch your stats come to life.
-      </p>
-    </section>
-
-    <!-- How it works -->
-    <section class="guide-section">
-      <div class="about-eyebrow">How it works</div>
-      <h2 class="guide-section-title" style="margin-bottom:8px;">Three steps from scrobbles to identity.</h2>
-      <p class="guide-section-desc" style="margin-bottom: var(--spacing-lg);">We tally your listening history and turn it into badges, XP, and a verdict.</p>
-
-      <div class="about-steps">
-        <div class="about-step">
-          <div class="about-step-icon">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h3>Enter your username</h3>
-            <p>Type your Last.fm username to load your full scrobble history.</p>
-          </div>
-        </div>
-
-        <div class="about-step">
-          <div class="about-step-icon">
-            <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h3>Analyze your listening history</h3>
-            <p>We tally scrobbles, unique artists, and account age against every achievement.</p>
-          </div>
-        </div>
-
-        <div class="about-step">
-          <div class="about-step-icon">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h3>Discover your identity</h3>
-            <p>Unlock badges, earn XP, and see what your listening says about you.</p>
-          </div>
-        </div>
+    <section class="hero about-hero">
+      <div class="hero-main">
+        <span class="eyebrow">About</span>
+        <h1 class="display">Turn your listening<br />into <em>identity.</em></h1>
+        <p class="lede is-serif">tastecheck.me doesn’t just track what you listen to. It judges you for it.</p>
       </div>
+      <aside class="card about-what">
+        <h2 class="h3 is-lg">What is tastecheck.me?</h2>
+        <p class="body">It turns your Last.fm listening history into a gamified profile with unlockable achievements, a 10-level XP system, and playful AI-generated roasts.</p>
+        <div class="chip-row">
+          <span class="chip chip-ink">No login required</span>
+          <span class="chip chip-soft">10 XP levels</span>
+          <span class="chip">Just a username</span>
+        </div>
+      </aside>
     </section>
 
-    <!-- Features -->
-    <section class="guide-section">
-      <div class="about-eyebrow">What you can do</div>
-      <h2 class="guide-section-title" style="margin-bottom:8px;">Three ways to find out where you stand.</h2>
-      <p class="guide-section-desc">Search a profile, compare with a friend, or let the AI say what everyone's thinking.</p>
+    <section class="about-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2">Three steps from scrobbles to <em>identity.</em></h2>
+        <p class="body">We tally your listening history and turn it into badges, XP, and a verdict.</p>
+      </div>
+      <ol class="step-grid">
+        <li class="card step">
+          <div class="step-top"><span class="tile-icon is-soft"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><span class="step-ghost">01</span></div>
+          <h3>Enter your username</h3>
+          <p>Type your Last.fm username to load your full scrobble history.</p>
+        </li>
+        <li class="card step">
+          <div class="step-top"><span class="tile-icon is-soft"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span><span class="step-ghost">02</span></div>
+          <h3>Analyze your listening history</h3>
+          <p>We tally scrobbles, unique artists, and account age against every achievement.</p>
+        </li>
+        <li class="night-card step">
+          <div class="step-top"><span class="tile-icon is-accent"><i class="fa-solid fa-award" aria-hidden="true"></i></span><span class="step-ghost">03</span></div>
+          <h3>Discover your identity</h3>
+          <p>Unlock badges, earn XP, and see what your listening says about you.</p>
+        </li>
+      </ol>
+    </section>
 
-      <div class="about-feature-grid">
-        <a class="about-feature-card linked" href="./index.html">
-          <div class="about-feature-icon green">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          </div>
+    <section class="about-block">
+      <div class="section-copy is-narrow">
+        <span class="eyebrow">What you can do</span>
+        <h2 class="h2">Three ways to find out where you <em>stand.</em></h2>
+        <p class="body">Search a profile, compare with a friend, or let the AI say what everyone’s thinking.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="card feature" href="./index.html">
+          <span class="tile-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
           <h3>Search a profile</h3>
           <p>Enter any Last.fm username to pull up their scrobble history, stats, and unlocked achievements.</p>
-          <span class="about-feature-cta">Start search
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </span>
+          <span class="feature-cta">Start search</span>
         </a>
-
-        <a class="about-feature-card linked" href="./compare.html">
-          <div class="about-feature-icon green">
-            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
-          </div>
+        <a class="card feature" href="./compare.html">
+          <span class="tile-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
           <h3>Compare tastes</h3>
-          <p>Put your listening history up against a friend's and see who actually has the better taste.</p>
-          <span class="about-feature-cta">Compare now
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </span>
+          <p>Put your listening history up against a friend’s and see who actually has the better taste.</p>
+          <span class="feature-cta">Compare now</span>
         </a>
-
-        <div class="about-feature-card">
-          <div class="about-feature-icon ember">
-            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:24px;height:24px;">
-              <defs>
-                <linearGradient id="roastIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FF8A4C"/>
-                  <stop offset="100%" stop-color="#E23E3E"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#roastIconBg)"/>
-              <path d="M256 128 C232 176,176 200,176 268 C176 328,216 372,256 384 C296 372,336 328,336 268 C336 236,316 216,300 196 C302 224,288 240,272 248 C280 220,268 188,244 164 C248 188,236 208,216 224 C202 236,196 252,196 268 C196 312,224 344,256 356 C288 344,316 312,316 268 C316 244,300 228,288 212 Z" fill="#ffffff"/>
-            </svg>
-          </div>
+        <div class="feature is-accent">
+          <span class="tile-icon is-glass"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/></svg></span>
           <h3>AI Roast</h3>
-          <p>Once you've searched a profile, the AI reads your actual listening data and roasts you with it.</p>
-          <span class="about-feature-status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-            Unlocks after search
-          </span>
+          <p>Once you’ve searched a profile, the AI reads your actual listening data and roasts you with it.</p>
+          <span class="chip chip-unlocked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Unlocks after search</span>
         </div>
       </div>
     </section>
 
-    <!-- Featured On -->
-    <section class="guide-section">
-      <div class="about-eyebrow">As Seen On</div>
-      <h2 class="guide-section-title" style="margin-bottom:8px;">We're live! Come say hi</h2>
-      <p class="guide-section-desc">Check out our launches on Product Hunt and Peerlist, upvotes are always welcome and appreciate!</p>
-      <br>
-      <div class="about-featured-badges">
-        <a href="https://peerlist.io/ryanatefoods/project/tastecheckme" target="_blank" rel="noreferrer">
-          <img
-            src="https://peerlist.io/api/v1/projects/embed/PRJHQ7MNQEPOE9OPE2B9DJQK9EJ6ML?showUpvote=true&theme=dark"
-            alt="tastecheck.me"
-            style="height: 72px; width: auto;" />
+    <section class="night-card seen-on">
+      <div class="section-copy">
+        <span class="eyebrow">As seen on</span>
+        <h2 class="h2">We’re live! Come say <em>hi.</em></h2>
+        <p class="body">Check out our launches on Product Hunt and Peerlist. Upvotes are always welcome and appreciated!</p>
+      </div>
+      <div class="seen-badges">
+        <a href="https://www.producthunt.com/products/tastecheck-me/launches/tastecheck-me?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-tastecheck-me" target="_blank" rel="noopener noreferrer">
+          <img alt="tastecheck.me - Turn your Last.fm history into a gamified, roastable profile | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1223620&amp;theme=light&amp;t=1796206487468" />
         </a>
-        <a href="https://www.producthunt.com/products/tastecheck-me?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-tastecheck-me" target="_blank" rel="noopener noreferrer">
-          <img alt="tastecheck.me - Turn your Last.fm history into a gamified, roastable profile | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1223620&theme=dark&t=1787724339975" />
+        <a href="https://peerlist.io/ryanatefoods/project/tastecheckme" target="_blank" rel="noreferrer">
+          <img src="https://peerlist.io/api/v1/projects/embed/PRJHQ7MNQEPOE9OPE2B9DJQK9EJ6ML?showUpvote=true&amp;theme=light" alt="tastecheck.me" style="width: auto; height: 72px;" />
         </a>
         <a href="https://buildlist.io/?ref=00d7e472-f780-4247-ad23-5f31fb9da442" target="_blank" rel="noopener">
-          <img src="https://buildlist.io/badge.svg" alt="Featured on Buildlist" style="height:54px;width:auto;" />
+          <img class="seen-milestone" src="./assets/buildlist-milestone.png" alt="tastecheck.me, #1 Product of the Day on Buildlist" width="137" height="72" />
         </a>
       </div>
     </section>
-
   </div>
 
   <script src="./tracking.js"></script>
-  <footer class="page-footer page-footer-split">
-    <p>
-      <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
-        Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
-      </a>
-      <span class="footer-meta">
-        <span>© 2026 All Rights Reserved</span>
-        <span class="footer-divider">·</span>
-        <span class="footer-legal">
-          <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
-          <span class="footer-divider">·</span>
-          <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
-          <span class="footer-divider">·</span>
-          <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
-          <span class="footer-divider">·</span>
-          <a href="./support.html" class="footer-support">Support</a>
-        </span>
-      </span>
-    </p>
-  </footer>
-</body>
 
+  <footer class="page-footer page-footer-split">
+      <p>
+        <a href="https://www.last.fm/api" target="_blank" rel="noopener noreferrer" class="lastfm-link">
+          Powered by <img src="https://cdn-icons-png.flaticon.com/512/145/145806.png" alt="Last.fm" class="lastfm-icon" />
+        </a>
+        <span class="footer-meta">
+          <span>© 2026 All Rights Reserved</span>
+          <span class="footer-divider">·</span>
+          <span class="footer-legal">
+            <a href="./about.html" style="color: inherit; text-decoration: none;">About</a>
+            <span class="footer-divider">·</span>
+            <a href="./privacy.html" style="color: inherit; text-decoration: none;">Privacy<span class="footer-long"> Policy</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./terms.html" style="color: inherit; text-decoration: none;">Terms<span class="footer-long"> and Conditions</span></a>
+            <span class="footer-divider">·</span>
+            <a href="./release.html" style="color: inherit; text-decoration: none;"><b>Release Notes</b></a>
+            <span class="footer-divider">·</span>
+            <a href="./support.html" class="footer-support">Support</a>
+          </span>
+        </span>
+      </p>
+    </footer>
+</body>
 </html>
