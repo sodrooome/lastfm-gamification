@@ -25,7 +25,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./revamp.css?v=10" />
+  <link rel="stylesheet" href="./revamp.css?v=15" />
+  <script src="./theme.js?v=2"></script>
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -53,6 +54,7 @@
             <a href="./compare.html">Compare</a>
             <a href="./about.html">About</a>
             <a href="./support.html" class="nav-support"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>Support</a>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Dark mode</span></button>
           </nav>
         </header>
 
@@ -88,7 +90,7 @@
     <section class="card release-group" id="december-2026" data-collapsed="false">
       <div class="release-group-head">
         <h2 class="release-group-label">December 2026</h2>
-        <span class="release-group-count">1 feature &middot; 3 fixes &middot; 4 design</span>
+        <span class="release-group-count">1 feature &middot; 3 fixes &middot; 5 design</span>
         <button type="button" class="release-toggle" aria-expanded="true">
           <span class="release-toggle-text">Hide updates</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -109,6 +111,14 @@
         <div class="release-entry-body">
           <h3 class="release-entry-title">tastecheck.me is back</h3>
           <p class="release-entry-desc">Since 1 December, Last.fm only lets apps with a paid Pro subscription use its data, which stopped profiles and roasts from loading. We&rsquo;re on Pro now, so everything works again. It&rsquo;s still free for you, with no login needed.</p>
+        </div>
+      </div>
+
+      <div class="release-entry" data-kind="design">
+        <span class="release-tag release-tag-design">Design</span>
+        <div class="release-entry-body">
+          <h3 class="release-entry-title">Dark mode</h3>
+          <p class="release-entry-desc">Tap the moon in the menu to switch to a dark theme. It follows your device setting until you pick one, and remembers your choice.</p>
         </div>
       </div>
 
@@ -140,7 +150,7 @@
         <span class="release-tag release-tag-design">Design</span>
         <div class="release-entry-body">
           <h3 class="release-entry-title">Preview both roast styles</h3>
-          <p class="release-entry-desc">The sample roast on the home page now switches between Casual and Savage for the same listener, so you can see the difference before you pick. Tap either one to compare them yourself.</p>
+          <p class="release-entry-desc">The sample roast on the home page now switches between Casual and Savage, so you can see the difference before you pick. Tap either one to compare them yourself.</p>
         </div>
       </div>
 

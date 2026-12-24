@@ -76,6 +76,10 @@ function trackCompareRoastGenerated() {
   track("compare_roast_generated");
 }
 
+function trackThemeToggled(theme) {
+  track("theme_toggled", { theme, page: getCurrentPage() });
+}
+
 // ─── Initialization ────────────────────────────────────────────
 
 function getCurrentPage() {
@@ -133,5 +137,6 @@ if (typeof window !== "undefined") {
     trackCompareFailed,
     trackCompareRoastClicked,
     trackCompareRoastGenerated,
+    trackThemeToggled,
   };
 }
