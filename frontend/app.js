@@ -18,22 +18,22 @@ var roastStatusInterval = null;
 var roastStatusIdx = 0;
 
 // ─── Hero example bubble ───
-const SOCIAL_PROOF_SEARCHED = 330;
-const SOCIAL_PROOF_ROASTED = 210;
+const SOCIAL_PROOF_SEARCHED = 350;
+const SOCIAL_PROOF_ROASTED = 230;
 
-// The same listener roasted both ways; the hero card alternates the two.
-const HERO_EXAMPLES = [
+// A real casual roast, used with the listener's permission. The hero card
+// alternates it with each savage one below.
+const HERO_CASUAL =
+  "With 143k scrobbles and 11 years logged, you abandoned your 6,294-play Arctic Monkeys phase so hard they tumbled to #11 while The Dillinger Escape Plan took the crown.";
+const HERO_SAVAGE = [
   {
-    casual: "5,909 scrobbles in two years is about 8 songs a day, so basically one commute. DAY6 has clearly claimed the window seat, and the other 661 artists are just hoping you’ll take the long way home.",
-    savage: "5,909 scrobbles in over two years? That’s barely 8 songs a day. Did you just discover music last week? DAY6 as your top artist with only 662 unique artists screams \"stuck in a K-hole,\" not \"explorer.\" Your \"loved ones\" are probably just your mom.",
+    text: "5,909 scrobbles in over two years? That’s barely 8 songs a day. Did you just discover music last week? DAY6 as your top artist with only 662 unique artists screams \"stuck in a K-hole,\" not \"explorer.\" Your \"loved ones\" are probably just your mom.",
   },
   {
-    casual: "30,000 scrobbles in 2.5 years and Slipknot still gets first pick? Your neighbors know every chorus by now. 431 artists made the guest list, but we all know who’s headlining. Your three friends deserve earplugs and a thank-you card.",
-    savage: "30,000 scrobbles in 2.5 years, mostly Slipknot? You're not \"obsessive,\" you're a sonic masochist. 431 unique artists? That's not exploring, that's barely dipping a toe outside your angsty comfort zone. And with three friends, I'm guessing they're all just as committed to their nü-metal induced hearing loss.",
+    text: "30,000 scrobbles in 2.5 years, mostly Slipknot? You're not \"obsessive,\" you're a sonic masochist. 431 unique artists? That's not exploring, that's barely dipping a toe outside your angsty comfort zone. And with three friends, I'm guessing they're all just as committed to their nü-metal induced hearing loss.",
   },
   {
-    casual: "13 years, 34,752 scrobbles, and Counterparts is still on top. Most marriages get less commitment. You did meet 750 artists along the way, and we’re sure they were all very nice.",
-    savage: "34,752 scrobbles in 13 years are a testament to chronic underachievement, averaging a pathetic 7 songs daily. Counterparts as your top artist isn't a personality, it's a beige wall. You have \"Obsessive Listener\" and \"Explorer\" achievements, yet only 750 unique artists? That's not exploring, that's just circling the same five blocks",
+    text: "34,752 scrobbles in 13 years are a testament to chronic underachievement, averaging a pathetic 7 songs daily. Counterparts as your top artist isn't a personality, it's a beige wall. You have \"Obsessive Listener\" and \"Explorer\" achievements, yet only 750 unique artists? That's not exploring, that's just circling the same five blocks",
   },
 ];
 
@@ -202,6 +202,11 @@ function renderProfile(data) {
   document.getElementById("avatar").src =
     data.profile_image ||
     "https://lastfm.freetls.fastly.net/i/u/avatar170s/818148bf682d429dc215c1705eb27b98.png";
+
+  // ── Last.fm plan (gold ring, badge and timeline row) ──
+  document.querySelector(".id-card").classList.toggle("is-pro", !!data.is_pro);
+  toggle("proBadge", !!data.is_pro);
+  document.getElementById("planLabel").innerText = data.is_pro ? "Pro" : "Free";
 
   // ── Username ──
   document.getElementById("username").innerText = data.username;
@@ -817,8 +822,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Casual, savage, casual, savage… so an odd index is always savage.
     // Every roast is rendered up front and stacked in one grid cell (see
     // .sample-text), so only the active one is visible.
-    var quotes = HERO_EXAMPLES.flatMap(function (ex) {
-      return [ex.casual, ex.savage];
+    var quotes = HERO_SAVAGE.flatMap(function (ex) {
+      return [HERO_CASUAL, ex.text];
     }).map(function (text) {
       var el = document.createElement("span");
       el.textContent = text;
@@ -856,7 +861,7 @@ document.addEventListener("DOMContentLoaded", () => {
     show(0);
     start();
 
-    // Picking a heat swaps the tone for the same listener.
+    // Picking a heat shows that tone's roast.
     pills.forEach(function (el, n) {
       el.addEventListener("click", function () {
         show(idx - (idx % 2) + n);
@@ -872,7 +877,46 @@ document.addEventListener("DOMContentLoaded", () => {
   (function initSocialProof() {
     var searchedEl = document.getElementById("statProofSearched");
     var roastedEl = document.getElementById("statProofRoasted");
-    if (searchedEl) searchedEl.textContent = SOCIAL_PROOF_SEARCHED + "+";
-    if (roastedEl) roastedEl.textContent = SOCIAL_PROOF_ROASTED + "+";
+    // One arcade tile per digit plus a coral "+" tile; screen readers get
+    // the plain number instead of the separate tiles. Each digit tile is a
+    // slot-machine reel: a strip of 0-9 twice, then up to the final digit,
+    // which the CSS scrolls to (--n) once .is-rolled is added below.
+    function renderScore(el, value) {
+      if (!el) return;
+      var text = value + "+";
+      el.replaceChildren();
+      text.split("").forEach(function (ch, i) {
+        var tile = document.createElement("span");
+        tile.setAttribute("aria-hidden", "true");
+        if (ch === "+") {
+          tile.className = "score-tile is-plus";
+          tile.textContent = ch;
+        } else {
+          var d = Number(ch);
+          var reel = document.createElement("span");
+          reel.className = "score-reel";
+          reel.textContent = "01234567890123456789" + "0123456789".slice(0, d + 1);
+          tile.className = "score-tile";
+          tile.style.setProperty("--n", 20 + d);
+          tile.style.setProperty("--i", i);
+          tile.appendChild(reel);
+        }
+        el.appendChild(tile);
+      });
+      var sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = text;
+      el.appendChild(sr);
+    }
+    renderScore(searchedEl, SOCIAL_PROOF_SEARCHED);
+    renderScore(roastedEl, SOCIAL_PROOF_ROASTED);
+    // Wait a frame so the reels start at 0 before they spin.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.querySelectorAll(".score-row").forEach(function (row) {
+          row.classList.add("is-rolled");
+        });
+      });
+    });
   })();
 });

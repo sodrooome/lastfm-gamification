@@ -227,6 +227,34 @@ class TestUserRoutesEndpoint:
         assert response_body["total_scrobbles"] == 1000
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "subscriber, expected", [("1", True), ("0", False), (None, False)]
+    )
+    async def test_is_pro_reflects_lastfm_subscriber_flag(
+        self, client, subscriber, expected
+    ):
+        user_info = make_user_information()
+        if subscriber is not None:
+            user_info["user"]["subscriber"] = subscriber
+
+        with patch(
+            "main.fetch_user_information", new=AsyncMock(return_value=user_info)
+        ), patch(
+            "main.fetch_user_all_top_artists",
+            new=AsyncMock(return_value=({"The Radio Dept"}, TOP_ARTISTS_RESPONSE)),
+        ), patch(
+            "main.fetch_user_recent_tracks",
+            new=AsyncMock(return_value=make_recent_tracks()),
+        ), patch(
+            "main.fetch_user_friends", new=AsyncMock(return_value={})
+        ):
+            async with client as cli:
+                response = await cli.get("/user/testuser")
+
+        assert response.status_code == 200
+        assert response.json()["is_pro"] is expected
+
+    @pytest.mark.asyncio
     async def test_user_not_found_returns_404(self, client):
         with patch(
             "main.fetch_user_information", new=AsyncMock(return_value=({"error": 6}))

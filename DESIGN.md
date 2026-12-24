@@ -67,6 +67,10 @@ All tokens are CSS custom properties on `:root` in `revamp.css`.
 
 There is one coral. The old split between a "brand red" and a deeper "achievement red" is gone.
 
+### Dark theme
+
+`theme.js` (loaded in every page's `<head>`, before paint) sets `<html data-theme="dark|light">` from the saved choice, else the device setting. The `theme-toggle` button in each header's nav flips it and saves it to `localStorage`. The `[data-theme="dark"]` block at the end of `revamp.css` only overrides tokens: paper becomes near-black, cards a step lighter, and night cards a step lighter again so they still read as the featured surface. Coral stays the same. Use tokens, not hex values, so new components get dark mode for free.
+
 **Allowed exceptions:** the Shared Setlist pills on the compare page and the release-note tags use a few fixed category colors. Don't use them anywhere else.
 
 ## Typography
@@ -125,8 +129,8 @@ Build from these first. Add page-specific classes only for what's really unique.
 
 | Page | Recipe |
 |---|---|
-| Landing (`index.html`) | `hero` (display + pill search + stat tickets) beside a night `sample-card` that alternates a casual and a savage roast of the same listener, with a sliding `heat-pills` switch. Then the `showcase` of 4 badge cards with a `collected` meter. |
-| Profile (`index.html`) | Night `id-card` (avatar ring, serif name, level chip, XP track, timeline) and a `daily` card on the side. `stats` card with Roast Me; lifetime `ach-tile` grid plus a "Still locked" list. |
+| Landing (`index.html`) | `hero` (display + pill search + `score` counters: arcade digit tiles with a coral "+" tile) beside a night `sample-card` that alternates a casual and a savage roast, with a sliding `heat-pills` switch. Then the `showcase` of 4 badge cards with a `collected` meter. |
+| Profile (`index.html`) | Night `id-card` (avatar ring, serif name, level chip, XP track, timeline with the Last.fm plan; `.is-pro` turns the ring `--gold` and shows the Pro badge) and a `daily` card on the side. `stats` card with Roast Me; lifetime `ach-tile` grid plus a "Still locked" list. |
 | Not found (`index.html`) | Ghost night card plus `unf-card` with a numbered checklist. On mobile the card comes first. |
 | Compare | `duo-search`, how-it-works `step-grid`, recent-roast marquee, then results (`matchup`, `tape`, `setlist`, joint roast card). |
 | About | Hero + `about-what` card, steps, `feature-grid`, night `seen-on` panel. |

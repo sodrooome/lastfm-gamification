@@ -36,6 +36,7 @@ lastfm-gamification/
 │   ├── privacy.html, terms.html, 404.html
 │   ├── revamp.css        # The only stylesheet: tokens, components, every page (`body.rv`)
 │   ├── share-card.js     # Canvas kit for the solo + joint roast share PNGs
+│   ├── theme.js          # Dark mode: sets <html data-theme>, wires the nav toggle
 │   ├── config.js         # Shared API_BASE resolution (loaded before app.js/compare.js)
 │   ├── app.js            # Main app: fetch API data, DOM rendering, roast dialogs, share card
 │   ├── compare.js        # Compare page logic + joint roast
@@ -127,6 +128,8 @@ npm run report    # opens the HTML report
 - URL params (`?user=username`) control which profile loads
 - `window.history.pushState` updates URL on successful load
 - Achievements are split by `type` field into daily and lifetime sections
+- Dark mode: `theme.js` (in `<head>`, no defer) sets `<html data-theme>` from `localStorage` or `prefers-color-scheme`; the `.theme-toggle` button in each nav flips it. `revamp.css` only overrides tokens under `[data-theme="dark"]`, so use tokens instead of hex colors
+- `is_pro` from `GET /user/{username}` (Last.fm's `subscriber` flag) toggles `.is-pro` on the profile card: gold ring, Pro badge and the "Last.fm plan" row
 
 ### Shareable Roast Cards (`share-card.js`, `app.js`, `compare.js`)
 
