@@ -218,6 +218,8 @@ async def get_user_profile(username: str):
             "country": get_country,
             "average_listen": average_listen_per_day,
             "last_active_play": last_active_play,
+            # Last.fm sends "1" for an active Pro subscription, otherwise "0"
+            "is_pro": user_info["user"].get("subscriber") == "1",
         }
     except HTTPException:
         raise
