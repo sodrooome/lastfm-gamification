@@ -36,6 +36,7 @@ from exceptions import (
 )
 from datetime import datetime, timezone
 from _logging import configure_logging
+from wrapped.router import router as wrapped_router  # wrapped
 
 configure_logging()
 
@@ -54,6 +55,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(wrapped_router)  # wrapped
 
 logger = logging.getLogger(__name__)
 

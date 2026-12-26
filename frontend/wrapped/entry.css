@@ -1,0 +1,59 @@
+/* 2026 Wrapped: the entry points on the front page. Temporary, goes away with
+   this folder. Everything else comes from revamp.css. */
+.ticker-set a { color: var(--on-night-hi); font-weight: 600; text-underline-offset: 3px; }
+.ticker-set a:hover { color: var(--on-night-body); }
+
+/* The sky just before sunrise. Fixed colors, taken from the Night and Sunrise
+   modes of the journey, so the card looks the same in the site's light and dark
+   themes. */
+.wr-entry {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); overflow: hidden;
+  border-radius: 28px; box-shadow: var(--shadow-night);
+  background:
+    radial-gradient(62% 105% at 85% 92%, rgba(255, 107, 87, 0.72), rgba(206, 80, 100, 0.42) 34%, rgba(112, 62, 128, 0.24) 64%, transparent),
+    linear-gradient(155deg, #0d1230 20%, #1c2450);
+}
+.wr-entry-copy {
+  position: relative; min-width: 0; padding: 52px 0 52px 48px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px;
+}
+.wr-entry .eyebrow { color: #c9cce3; }
+.wr-entry .h2 { color: #f6f1e2; }
+.wr-entry .h2 em { text-decoration-color: #ff6b57; }
+.wr-entry .body { color: #dcdeec; max-width: 420px; }
+.wr-entry .btn { margin-top: 8px; background: #d1382a; }
+.wr-entry .btn:hover { background: #b52e22; }
+
+.wr-entry-sky { display: block; width: 100%; height: 100%; min-height: 360px; }
+.wr-entry-sky .is-dust { fill: #f6f1e2; }
+.wr-entry-sky .is-dust circle { opacity: 0.55; animation: wr-twinkle 3.6s ease-in-out calc(var(--i) * -0.9s) infinite; }
+.wr-entry-sky .is-land { stroke: #ffb3a3; stroke-opacity: 0.55; }
+.wr-entry-sky .is-glow { transform-box: fill-box; transform-origin: center; animation: wr-breathe 7s ease-in-out infinite; }
+.wr-entry-sky line { stroke-linecap: round; }
+.wr-entry-sky .is-line { stroke: #c9cce3; stroke-opacity: 0.45; stroke-width: 1.5; }
+/* A light runs through the constellation, one line after the other. Without
+   animation the dash sits before the start of the line, so nothing shows. */
+.wr-entry-sky .is-light {
+  stroke: #fff; stroke-width: 2.5; stroke-dasharray: 0.4 3; stroke-dashoffset: 0.45;
+  filter: drop-shadow(0 0 4px #ffb3a3);
+  animation: wr-light 7s linear calc(var(--i) * 0.6s) infinite;
+}
+.wr-entry-sky .is-body { fill: #f6f1e2; filter: drop-shadow(0 0 6px rgba(246, 241, 226, 0.45)); }
+.wr-entry-sky .is-body .o { fill: none; stroke: #f6f1e2; stroke-width: 1.8; stroke-linecap: round; }
+.wr-entry-sky .is-flame { fill: #ff6b57; }
+
+@keyframes wr-twinkle { 50% { opacity: 0.12; } }
+@keyframes wr-breathe { 50% { transform: scale(1.14); } }
+@keyframes wr-light { 0% { stroke-dashoffset: 0.45; } 11%, 100% { stroke-dashoffset: -1.05; } }
+
+@media (max-width: 760px) {
+  .wr-entry {
+    grid-template-columns: minmax(0, 1fr); border-radius: 24px;
+    background:
+      radial-gradient(110% 48% at 71% 92%, rgba(255, 107, 87, 0.72), rgba(206, 80, 100, 0.42) 34%, rgba(112, 62, 128, 0.24) 64%, transparent),
+      linear-gradient(170deg, #0d1230 30%, #1c2450);
+  }
+  .wr-entry-copy { padding: 32px 20px 0; }
+  .wr-entry .btn { width: 100%; }
+  .wr-entry-sky { height: auto; min-height: 0; aspect-ratio: 560 / 360; }
+}

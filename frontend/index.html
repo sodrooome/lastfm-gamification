@@ -26,6 +26,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./revamp.css?v=15" />
+  <link rel="stylesheet" href="./wrapped/entry.css?v=3" /><!-- wrapped -->
   <script src="./theme.js?v=2"></script>
   <link
     rel="stylesheet"
@@ -46,11 +47,13 @@
   <div class="ticker" role="region" aria-label="Announcement">
     <div class="ticker-track">
       <div class="ticker-set">
+        <span><a href="./wrapped/index.html">Your 2026 Wrapped is ready</a></span><!-- wrapped -->
         <span><b>tastecheck.me is back.</b></span>
         <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
         <span>Still free for you. No login needed.</span>
       </div>
       <div class="ticker-set" aria-hidden="true">
+        <span><a href="./wrapped/index.html" tabindex="-1">Your 2026 Wrapped is ready</a></span><!-- wrapped -->
         <span><b>tastecheck.me is back.</b></span>
         <span>We’re on Last.fm Pro now, so profiles and roasts work again.</span>
         <span>Still free for you. No login needed.</span>
@@ -117,6 +120,31 @@
             </div>
           </aside>
         </section>
+
+        <!-- wrapped: start -->
+        <section class="night-card wr-entry" aria-labelledby="wrEntryTitle">
+          <div class="wr-entry-copy">
+            <span class="eyebrow">2026 Wrapped</span>
+            <h2 class="h2" id="wrEntryTitle">Your 2026, written in the <em>stars.</em></h2>
+            <p class="body">Your artists, albums, songs and the countries they came from. Fly through your year and see the constellation it makes.</p>
+            <a href="./wrapped/index.html" class="btn btn-accent is-lg" onclick="window.analytics?.trackWrappedOpen()">Start the journey</a>
+          </div>
+          <svg class="wr-entry-sky" viewBox="0 0 560 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="wrSun"><stop offset="0" stop-color="#ffd9c7"/><stop offset="1" stop-color="#ff8a70"/></radialGradient>
+              <radialGradient id="wrGlow"><stop offset="0" stop-color="#ff9d85" stop-opacity="0.75"/><stop offset="1" stop-color="#ff6b57" stop-opacity="0"/></radialGradient>
+              <linearGradient id="wrLand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="0.08" stop-color="#0d1230"/></linearGradient>
+            </defs>
+            <g class="is-dust"><circle cx="413" cy="69" r="1.2" style="--i:0"/><circle cx="81" cy="272" r="1.7" style="--i:1"/><circle cx="281" cy="186" r="1.2" style="--i:2"/><circle cx="541" cy="125" r="1.2" style="--i:3"/><circle cx="433" cy="277" r="0.9" style="--i:4"/><circle cx="369" cy="245" r="1.2" style="--i:5"/><circle cx="81" cy="176" r="1.7" style="--i:6"/><circle cx="207" cy="238" r="0.9" style="--i:0"/><circle cx="28" cy="214" r="0.9" style="--i:1"/><circle cx="180" cy="100" r="1.7" style="--i:2"/><circle cx="244" cy="202" r="0.9" style="--i:3"/><circle cx="516" cy="118" r="1.7" style="--i:4"/><circle cx="337" cy="56" r="0.9" style="--i:5"/><circle cx="52" cy="162" r="0.9" style="--i:6"/><circle cx="37" cy="73" r="0.9" style="--i:0"/><circle cx="230" cy="26" r="1.7" style="--i:1"/><circle cx="34" cy="40" r="1.2" style="--i:2"/><circle cx="376" cy="89" r="1.7" style="--i:3"/><circle cx="198" cy="141" r="1.7" style="--i:4"/><circle cx="393" cy="276" r="1.2" style="--i:5"/><circle cx="316" cy="156" r="1.7" style="--i:6"/><circle cx="339" cy="202" r="1.7" style="--i:0"/><circle cx="38" cy="278" r="1.2" style="--i:1"/><circle cx="377" cy="129" r="0.9" style="--i:2"/><circle cx="444" cy="89" r="1.2" style="--i:3"/><circle cx="176" cy="53" r="1.7" style="--i:4"/><circle cx="362" cy="212" r="0.9" style="--i:5"/><circle cx="25" cy="122" r="1.2" style="--i:6"/><circle cx="245" cy="73" r="1.7" style="--i:0"/><circle cx="140" cy="156" r="0.9" style="--i:1"/><circle cx="68" cy="72" r="0.9" style="--i:2"/><circle cx="32" cy="183" r="1.2" style="--i:3"/><circle cx="540" cy="28" r="1.7" style="--i:4"/><circle cx="300" cy="127" r="1.2" style="--i:5"/></g>
+            <circle class="is-glow" cx="400" cy="318" r="150" fill="url(#wrGlow)"/>
+            <circle cx="400" cy="318" r="44" fill="url(#wrSun)"/>
+            <circle class="is-land" cx="280" cy="900" r="590" fill="url(#wrLand)"/>
+            <g><line class="is-line" x1="77.3" y1="186.8" x2="124.7" y2="133.2"/><line class="is-line" x1="158.7" y1="129.4" x2="205.3" y2="162.6"/><line class="is-line" x1="239.1" y1="158.6" x2="288.9" y2="101.4"/><line class="is-line" x1="321.3" y1="99.2" x2="370.7" y2="142.8"/><line class="is-line" x1="405.4" y1="143.0" x2="458.6" y2="97.0"/><line class="is-light" pathLength="1" style="--i:0" x1="77.3" y1="186.8" x2="124.7" y2="133.2"/><line class="is-light" pathLength="1" style="--i:1" x1="158.7" y1="129.4" x2="205.3" y2="162.6"/><line class="is-light" pathLength="1" style="--i:2" x1="239.1" y1="158.6" x2="288.9" y2="101.4"/><line class="is-light" pathLength="1" style="--i:3" x1="321.3" y1="99.2" x2="370.7" y2="142.8"/><line class="is-light" pathLength="1" style="--i:4" x1="405.4" y1="143.0" x2="458.6" y2="97.0"/></g>
+            <g class="is-body"><g transform="translate(62 204)"><path d="M0-15Q0 0 15 0 0 0 0 15 0 0-15 0 0 0 0-15Z"/><circle r="4"/></g><g transform="translate(140 116)"><path d="M4.2-12.8A13.5 13.5 0 1 0 4.2 12.8Q-8 0 4.2-12.8Z"/></g><g transform="translate(224 176)"><circle r="8.5"/><ellipse class="o" rx="16.5" ry="5" transform="rotate(-23)"/></g><g transform="translate(304 84)"><circle r="4.5"/><circle class="o" r="12"/><circle cx="8.5" cy="-8.5" r="3"/></g><g transform="translate(388 158)"><circle cx="6" cy="6" r="6"/><path class="o" d="M2 2-12-12M8-2-1-11M-2 8-11-1"/></g><g transform="translate(476 82)"><circle r="3.6"/><path class="o" d="M4.5 0.0L5.1 1.4L5.0 3.0L4.0 4.7L2.1 6.2L-0.6 7.1L-3.7 7.2L-7.0 6.4L-10.0 4.6L-12.1 1.9L-13.1 -1.4L-12.7 -5.0L-10.6 -8.5M-4.5 0.0L-5.1 -1.4L-5.0 -3.0L-4.0 -4.7L-2.1 -6.2L0.6 -7.1L3.7 -7.2L7.0 -6.4L10.0 -4.6L12.1 -1.9L13.1 1.4L12.7 5.0L10.6 8.5"/></g></g>
+            <path class="is-flame" transform="translate(461 26) scale(1.25)" d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.3 2 1.3 3 2.5 3.5C11 8 11 5 12 2Z"/>
+          </svg>
+        </section>
+        <!-- wrapped: end -->
 
         <section class="showcase" aria-label="Achievement badges">
           <div class="section-head">

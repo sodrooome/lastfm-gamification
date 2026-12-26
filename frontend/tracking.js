@@ -25,9 +25,9 @@ function initMixpanel() {
 
 // ─── Track Wrapper ─────────────────────────────────────────────
 
-function track(eventName, properties) {
+function track(eventName, properties, options) {
   if (typeof mixpanel === "undefined") return;
-  mixpanel.track(eventName, properties);
+  mixpanel.track(eventName, properties, options);
 }
 
 // ─── Event Functions ─────────────────────────────────────────────
@@ -80,10 +80,22 @@ function trackThemeToggled(theme) {
   track("theme_toggled", { theme, page: getCurrentPage() });
 }
 
+// wrapped: start
+function trackWrappedOpen() {
+  // the click leaves the page, and a beacon still arrives after that
+  track("wrapped_open", {}, { transport: "sendBeacon" });
+}
+
+function trackWrappedSearch(result) {
+  track("wrapped_search", { result });
+}
+// wrapped: end
+
 // ─── Initialization ────────────────────────────────────────────
 
 function getCurrentPage() {
   const path = window.location.pathname;
+  if (path.includes("/wrapped/")) return "wrapped"; // wrapped
   const file = path.split("/").pop() || "";
   const name = file.replace(/\.html$/, "");
 
@@ -138,5 +150,7 @@ if (typeof window !== "undefined") {
     trackCompareRoastClicked,
     trackCompareRoastGenerated,
     trackThemeToggled,
+    trackWrappedOpen, // wrapped
+    trackWrappedSearch, // wrapped
   };
 }
