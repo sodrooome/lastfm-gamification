@@ -36,6 +36,7 @@ from exceptions import (
 )
 from datetime import datetime, timezone
 from _logging import configure_logging
+from wrapped.router import router as wrapped_router  # wrapped
 
 configure_logging()
 
@@ -53,6 +54,8 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+app.include_router(wrapped_router)  # wrapped
 
 logger = logging.getLogger(__name__)
 
@@ -89,9 +92,9 @@ async def readiness_check():
                 # avoid warning from static typing by keep the dict
                 # only stored boolean, and store the detailed error separately
                 first_checks["lastfm_api"] = False
-                first_checks_erorrs["lastfm_api"] = (
-                    f"Unexpected status code: {response.status_code}"
-                )
+                first_checks_erorrs[
+                    "lastfm_api"
+                ] = f"Unexpected status code: {response.status_code}"
     except Exception as e:
         first_checks["lastfm_api"] = False
         first_checks_erorrs["lastfm_api"] = str(e)

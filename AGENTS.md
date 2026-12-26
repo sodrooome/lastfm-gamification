@@ -156,6 +156,19 @@ npm run report    # opens the HTML report
 - Breakpoints: 900px (tablet) and 640px (mobile)
 - `share-card.js` mirrors the night-card tokens for the canvas share images; keep them in sync by hand
 
+## 2026 Wrapped (temporary event)
+
+A year-end journey at `/wrapped/?user=…`, kept in its own folders so it can be removed in one go:
+
+- `backend/wrapped/`: `GET /wrapped/2026/{username}`. Fetches at most the top 50 artists/albums/tracks (Last.fm `12month`, with exact totals from `@attr.total`), 4 quarter totals, the first scrobble of the year, last year's scrobbles up to the same day plus its top 50s (`user.getweekly*chart` takes any dates), and tags for the top 20 artists. That's 33 requests at most, 4 at a time across all visitors, cached for 6 hours. Failed parts drop their chapter instead of failing the page
+- Countries and genres come from Last.fm artist tags (`countries.py`), since Last.fm has no artist country
+- `frontend/wrapped/`: the page, plus `entry.css` for the front-page entry. It has its own CSS on top of `revamp.css` on purpose, as an exception to the single-stylesheet rule
+  - `chart.js` draws the front page's star chart, with the typed username as a constellation (decorative, no listening data)
+  - `dial.js` draws the star dial (one tick per day of the year) on canvas. It's the ground under every stop, the full constellation in the finale, and part of the share image
+  - `wrapped.js` runs the journey. One `camera` value drives the dial, flame, text and zoom-out. `stopGround()` sets the dial's shape per stop, `sizeScenes()` draws the SVG scenes standing on it (record, quarter towers, genre layers). The ground heights are mirrored as `--ground` in `wrapped.css`
+  - Three modes, `<html data-sky="sunrise|dark|night">`, saved as `wrappedSky` and separate from the site's `theme`. Sunrise and night have their own palette at the top of `wrapped.css`. The page doesn't load `theme.js`
+- **To take it down:** delete both folders, then remove everything marked `wrapped` in `backend/main.py`, `frontend/index.html` and `frontend/tracking.js`, and this section
+
 ## Development Guidelines
 
 ### Adding Features

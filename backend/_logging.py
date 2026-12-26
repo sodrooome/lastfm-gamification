@@ -38,3 +38,6 @@ def configure_logging():
     root.handlers.clear()
     root.setLevel(logging.INFO)
     root.addHandler(handler)
+
+    # httpx logs every request URL at INFO, and Last.fm's carry our API key
+    logging.getLogger("httpx").setLevel(logging.WARNING)
