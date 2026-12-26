@@ -1219,7 +1219,7 @@ a.feature:hover { transform: translateY(-2px); }
   .support-brush { animation: none; transform: skewX(-10deg); }
 }
 
-/* ── Announcement ticker (home, compare) ──
+/* ── Announcement ticker (home) ──
    Two identical sets, each at least one viewport wide, so the loop has no gap. */
 .ticker { overflow: hidden; background: var(--night); color: var(--on-night-body); font-size: 14px; line-height: 20px; }
 .ticker-track { display: flex; gap: 14px; width: max-content; padding: 10px 0; animation: rv-marquee 40s linear infinite; }
